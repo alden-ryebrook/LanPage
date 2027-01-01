@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — nl — Nederlands
+概览	Overzicht
+站点	Sites
+设置	Instellingen
+日志	Logboeken
+一键部署	Implementeren met één klik
+启动服务	Service starten
+停止服务	Service stoppen
+重启	Herstarten
+刷新	Vernieuwen
+复制	Kopiëren
+复制链接	Link kopiëren
+打开	Openen
+打开管理后台	Beheerpaneel openen
+保存设置	Instellingen opslaan
+语言	Taal
+选择语言	Taal kiezen
+服务状态	Servicestatus
+运行中	Actief
+已停止	Gestopt
+未启动	Niet gestart
+启动中…	Bezig met starten…
+站点门户	Siteportaal
+管理后台	Beheerpaneel
+管理员账号	Beheerdersnaam
+管理员密码	Beheerderswachtwoord
+访问地址	Toegangsadres
+尚未启动	Nog niet gestart
+二维码	QR-code
+网站站点	Websites
+监听端口	Luisterpoort
+监听 IP	Luister-IP
+门户标题	Portaaltitel
+门户副标题	Portaalsubtitel
+部署平台	Implementatieplatform
+访问令牌	Toegangstoken
+连接	Verbinden
+断开	Verbreken
+已连接	Verbonden
+未连接	Niet verbonden
+取消	Annuleren
+确定	OK
+保存	Opslaan
+删除	Verwijderen
+状态	Status
+操作	Acties
+打开网站文件夹	Websitemap openen
+打开数据目录	Datamap openen
+局域网访问地址	LAN-toegangsadres
+常用设置	Algemene instellingen
+重启服务	Service herstarten
+主题	Thema
+备份	Back-up
+导入	Importeren
+导出	Exporteren
+访问设置	Toegangsinstellingen
+● 运行中	● Actief
+○ 已停止	○ Gestopt
+启动局域网共享 →	LAN-deling starten →
+停止共享	Deling stoppen
+轻页	轻页 LanPage
+桌面控制台	Desktopconsole
+站点门户（手机浏览器输入这个）	Siteportaal (typ dit in de browser van je telefoon)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Beheerderswachtwoord (voor inloggen; opgeslagen in 管理员密码.txt)
+显示	Tonen
+复制账号	Gebruikersnaam kopiëren
+复制密码	Wachtwoord kopiëren
+复制密码并打开后台 →	Wachtwoord kopiëren en beheer openen →
+未检测到局域网网卡	Geen LAN-netwerkadapter gevonden
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Geen LAN-netwerkadapter gevonden. Controleer Wi‑Fi of Ethernet en klik op ‘Vernieuwen’.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	LAN-toegangsadressen (open op telefoon, tablet of andere pc in hetzelfde Wi‑Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Geïmporteerde sites (dubbelklik op een rij om in de browser te openen; meer acties op het tabblad Sites)
+本地 HTTPS	Lokale HTTPS
+站点名称	Sitenaam
+访问路径	Toegangspad
+入口文件	Startbestand
+文件目录	Map
+手机上的本地网页小站 · 多站点 + 管理后台	Kleine lokale website op je telefoon · Meerdere sites + beheerpaneel
+启动后访问地址	Adres na starten
+复制地址	Adres kopiëren
+安全声明与免责声明	Beveiligings- en disclaimer kennisgeving
+查看安全声明与免责声明	Beveiligings- en disclaimer kennisgeving bekijken
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Dit project wordt geleverd "ZOALS HET IS", zonder expliciete of impliciete garanties. Gebruik het alleen op netwerken en apparaten waarvoor je wettelijk bevoegd bent; gebruik het niet voor ongeautoriseerde toegang, aanvallen of schending van rechten van anderen. Alle risico's en gevolgen zijn voor de gebruiker; voor zover wettelijk toegestaan zijn ontwikkelaars en bijdragers niet aansprakelijk. Zie DISCLAIMER.md en SECURITY.md voor de volledige voorwaarden.

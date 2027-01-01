@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="lanpage_bg">#F5F2EB</color>
+    <color name="lanpage_accent">#1E6B58</color>
+    <color name="lanpage_ink">#18231F</color>
+</resources>

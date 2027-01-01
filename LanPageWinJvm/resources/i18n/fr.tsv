@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — fr — Français
+概览	Aperçu
+站点	Sites
+设置	Paramètres
+日志	Journaux
+一键部署	Déploiement en un clic
+启动服务	Démarrer le service
+停止服务	Arrêter le service
+重启	Redémarrer
+刷新	Actualiser
+复制	Copier
+复制链接	Copier le lien
+打开	Ouvrir
+打开管理后台	Ouvrir l’administration
+保存设置	Enregistrer les paramètres
+语言	Langue
+选择语言	Choisir la langue
+服务状态	État du service
+运行中	En cours d’exécution
+已停止	Arrêté
+未启动	Non démarré
+启动中…	Démarrage…
+站点门户	Portail du site
+管理后台	Panneau d’administration
+管理员账号	Nom d’utilisateur admin
+管理员密码	Mot de passe admin
+访问地址	Adresse d’accès
+尚未启动	Pas encore démarré
+二维码	Code QR
+网站站点	Sites web
+监听端口	Port d’écoute
+监听 IP	IP d’écoute
+门户标题	Titre du portail
+门户副标题	Sous-titre du portail
+部署平台	Plateforme de déploiement
+访问令牌	Jeton d’accès
+连接	Connecter
+断开	Déconnecter
+已连接	Connecté
+未连接	Non connecté
+取消	Annuler
+确定	OK
+保存	Enregistrer
+删除	Supprimer
+状态	État
+操作	Actions
+打开网站文件夹	Ouvrir le dossier des sites
+打开数据目录	Ouvrir le dossier des données
+局域网访问地址	Adresse d’accès LAN
+常用设置	Paramètres généraux
+重启服务	Redémarrer le service
+主题	Thème
+备份	Sauvegarde
+导入	Importer
+导出	Exporter
+访问设置	Paramètres d’accès
+● 运行中	● En cours
+○ 已停止	○ Arrêté
+启动局域网共享 →	Démarrer le partage LAN →
+停止共享	Arrêter le partage
+轻页	轻页 LanPage
+桌面控制台	Console de bureau
+站点门户（手机浏览器输入这个）	Portail du site (à saisir dans le navigateur du téléphone)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Mot de passe administrateur (pour se connecter ; enregistré dans 管理员密码.txt)
+显示	Afficher
+复制账号	Copier le nom d’utilisateur
+复制密码	Copier le mot de passe
+复制密码并打开后台 →	Copier le mot de passe et ouvrir l’admin →
+未检测到局域网网卡	Aucune carte réseau LAN détectée
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Aucune carte réseau LAN détectée. Vérifiez la connexion Wi‑Fi ou Ethernet, puis cliquez sur « Actualiser ».
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Adresses d’accès LAN (à ouvrir sur téléphone, tablette ou autre PC du même Wi‑Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Sites importés (double-cliquez sur une ligne pour ouvrir dans le navigateur ; plus d’actions dans l’onglet Sites)
+本地 HTTPS	HTTPS local
+站点名称	Nom du site
+访问路径	Chemin d’accès
+入口文件	Fichier d’entrée
+文件目录	Dossier
+手机上的本地网页小站 · 多站点 + 管理后台	Petit site web local sur votre téléphone · Multi-sites + administration
+启动后访问地址	Adresse après démarrage
+复制地址	Copier l’adresse
+安全声明与免责声明	Avis de sécurité et d’exclusion de responsabilité
+查看安全声明与免责声明	Voir l’avis de sécurité et d’exclusion de responsabilité
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Ce projet est fourni « EN L’ÉTAT », sans garantie expresse ou implicite. Utilisez-le uniquement sur des réseaux et appareils que vous êtes légalement autorisé à utiliser ; n’en faites pas un usage d’accès non autorisé, d’attaque ou d’atteinte aux droits d’autrui. Vous assumez tous les risques et conséquences ; dans la mesure permise par la loi, les développeurs et contributeurs déclinent toute responsabilité. Voir DISCLAIMER.md et SECURITY.md pour les conditions complètes.

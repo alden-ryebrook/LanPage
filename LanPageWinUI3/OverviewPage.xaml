@@ -1,0 +1,92 @@
+<Page
+    x:Class="LanPageWinUI3.OverviewPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="28,20,28,28" Spacing="16">
+            <Grid ColumnSpacing="12">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="概览" FontSize="26" FontWeight="SemiBold"/>
+                    <TextBlock Text="启动局域网服务、复制访问地址，或一键进入全部管理功能。"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" x:Name="StartBtn" Style="{StaticResource AccentButtonStyle}" Click="StartBtn_Click" Content="启动服务"/>
+                <Button Grid.Column="2" x:Name="StopBtn" Click="StopBtn_Click" Content="停止服务"/>
+                <Button Grid.Column="3" Click="RefreshBtn_Click" Content="刷新"/>
+            </Grid>
+
+            <InfoBar x:Name="MsgBar" IsOpen="False" IsClosable="True"/>
+
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="服务状态" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="StatusText" Text="—" FontSize="20" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="EndpointText" Text="—" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="BindText" Text="—" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <TextBlock x:Name="VersionText" Text="—" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="10">
+                        <TextBlock Text="访客访问地址" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock Text="门户首页" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock x:Name="PortalUrlText" Text="服务未启动" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            <Button Grid.Column="1" Content="复制" Click="CopyPortal_Click"/>
+                            <Button Grid.Column="2" Content="打开" Click="OpenPortal_Click"/>
+                        </Grid>
+                        <TextBlock Text="管理后台" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <Grid ColumnSpacing="8">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                            <TextBlock x:Name="AdminUrlText" Text="服务未启动" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                            <Button Grid.Column="1" Content="复制" Click="CopyAdmin_Click"/>
+                            <Button Grid.Column="2" Content="打开" Click="OpenAdmin_Click"/>
+                        </Grid>
+                        <TextBlock x:Name="AccountText" Text="管理员：—" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <Grid ColumnSpacing="16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="局域网访问地址" FontSize="16" FontWeight="SemiBold"/>
+                        <StackPanel x:Name="IfacesPanel" Spacing="6"/>
+                    </StackPanel>
+                </Border>
+                <Border Grid.Column="1" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                        BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                    <StackPanel Spacing="8">
+                        <TextBlock Text="站点与文件" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="SitesSummaryText" Text="—" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="SiteRootText" Text="—" TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                        <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,6,0,0">
+                            <Button Content="管理站点" Click="GoSites_Click"/>
+                            <Button Content="进入完整功能区" Click="GoFull_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

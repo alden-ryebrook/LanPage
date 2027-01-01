@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — tr — Türkçe
+概览	Genel Bakış
+站点	Siteler
+设置	Ayarlar
+日志	Günlükler
+一键部署	Tek tıkla dağıt
+启动服务	Hizmeti başlat
+停止服务	Hizmeti durdur
+重启	Yeniden başlat
+刷新	Yenile
+复制	Kopyala
+复制链接	Bağlantıyı kopyala
+打开	Aç
+打开管理后台	Yönetim panelini aç
+保存设置	Ayarları kaydet
+语言	Dil
+选择语言	Dil seç
+服务状态	Hizmet durumu
+运行中	Çalışıyor
+已停止	Durduruldu
+未启动	Başlatılmadı
+启动中…	Başlatılıyor…
+站点门户	Site portalı
+管理后台	Yönetim paneli
+管理员账号	Yönetici kullanıcı adı
+管理员密码	Yönetici parolası
+访问地址	Erişim adresi
+尚未启动	Henüz başlatılmadı
+二维码	QR kod
+网站站点	Web siteleri
+监听端口	Dinleme portu
+监听 IP	Dinleme IP’si
+门户标题	Portal başlığı
+门户副标题	Portal alt başlığı
+部署平台	Dağıtım platformu
+访问令牌	Erişim belirteci
+连接	Bağlan
+断开	Bağlantıyı kes
+已连接	Bağlı
+未连接	Bağlı değil
+取消	İptal
+确定	Tamam
+保存	Kaydet
+删除	Sil
+状态	Durum
+操作	İşlemler
+打开网站文件夹	Web sitesi klasörünü aç
+打开数据目录	Veri klasörünü aç
+局域网访问地址	LAN erişim adresi
+常用设置	Genel ayarlar
+重启服务	Hizmeti yeniden başlat
+主题	Tema
+备份	Yedekle
+导入	İçe aktar
+导出	Dışa aktar
+访问设置	Erişim ayarları
+● 运行中	● Çalışıyor
+○ 已停止	○ Durduruldu
+启动局域网共享 →	LAN paylaşımını başlat →
+停止共享	Paylaşımı durdur
+轻页	轻页 LanPage
+桌面控制台	Masaüstü konsolu
+站点门户（手机浏览器输入这个）	Site portalı (telefon tarayıcısına bunu yazın)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Yönetici parolası (giriş için; 管理员密码.txt dosyasında)
+显示	Göster
+复制账号	Kullanıcı adını kopyala
+复制密码	Parolayı kopyala
+复制密码并打开后台 →	Parolayı kopyala ve yönetimi aç →
+未检测到局域网网卡	LAN ağ bağdaştırıcısı bulunamadı
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	LAN ağ bağdaştırıcısı bulunamadı. Wi‑Fi veya Ethernet bağlantısını kontrol edip 「Yenile」 düğmesine basın.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	LAN erişim adresleri (aynı Wi‑Fi/LAN’deki telefon, tablet veya başka PC tarayıcısında açın)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	İçe aktarılan siteler (tarayıcıda açmak için satıra çift tıklayın; diğer işlemler Siteler sekmesinde)
+本地 HTTPS	Yerel HTTPS
+站点名称	Site adı
+访问路径	Erişim yolu
+入口文件	Giriş dosyası
+文件目录	Klasör
+手机上的本地网页小站 · 多站点 + 管理后台	Telefondaki küçük yerel web sitesi · Çoklu site + yönetim paneli
+启动后访问地址	Başlatma sonrası adres
+复制地址	Adresi kopyala
+安全声明与免责声明	Güvenlik ve Sorumluluk Reddi Bildirimi
+查看安全声明与免责声明	Güvenlik ve sorumluluk reddi bildirimini görüntüle
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Bu proje "OLDUĞU GİBİ", açık veya zımni hiçbir garanti olmaksızın sunulur. Yalnızca yasal olarak yetkili olduğunuz ağ ve cihazlarda kullanın; yetkisiz erişim, saldırı veya başkalarının haklarını ihlal için kullanmayın. Tüm risk ve sonuçlar kullanıcıya aittir; yasaların izin verdiği azami ölçüde geliştiriciler ve katkıda bulunanlar sorumluluk kabul etmez. Tam şartlar için DISCLAIMER.md ve SECURITY.md dosyalarına bakın.

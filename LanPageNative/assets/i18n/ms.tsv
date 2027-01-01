@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — ms — Bahasa Melayu
+概览	Gambaran keseluruhan
+站点	Laman
+设置	Tetapan
+日志	Log
+一键部署	Gunakan satu klik
+启动服务	Mulakan perkhidmatan
+停止服务	Hentikan perkhidmatan
+重启	Mulakan semula
+刷新	Muat semula
+复制	Salin
+复制链接	Salin pautan
+打开	Buka
+打开管理后台	Buka panel pentadbir
+保存设置	Simpan tetapan
+语言	Bahasa
+选择语言	Pilih bahasa
+服务状态	Status perkhidmatan
+运行中	Sedang berjalan
+已停止	Dihentikan
+未启动	Belum dimulakan
+启动中…	Sedang dimulakan…
+站点门户	Portal laman
+管理后台	Panel pentadbir
+管理员账号	Nama pengguna pentadbir
+管理员密码	Kata laluan pentadbir
+访问地址	Alamat akses
+尚未启动	Belum dimulakan
+二维码	Kod QR
+网站站点	Laman web
+监听端口	Port mendengar
+监听 IP	IP mendengar
+门户标题	Tajuk portal
+门户副标题	Sari kata portal
+部署平台	Platform penggunaan
+访问令牌	Token akses
+连接	Sambung
+断开	Putuskan sambungan
+已连接	Disambungkan
+未连接	Tidak disambungkan
+取消	Batal
+确定	OK
+保存	Simpan
+删除	Padam
+状态	Status
+操作	Tindakan
+打开网站文件夹	Buka folder laman web
+打开数据目录	Buka folder data
+局域网访问地址	Alamat akses LAN
+常用设置	Tetapan umum
+重启服务	Mulakan semula perkhidmatan
+主题	Tema
+备份	Sandaran
+导入	Import
+导出	Eksport
+访问设置	Tetapan akses
+● 运行中	● Sedang berjalan
+○ 已停止	○ Dihentikan
+启动局域网共享 →	Mulakan perkongsian LAN →
+停止共享	Hentikan perkongsian
+轻页	轻页 LanPage
+桌面控制台	Konsol desktop
+站点门户（手机浏览器输入这个）	Portal laman (taip ini dalam pelayar telefon)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Kata laluan pentadbir (untuk log masuk; disimpan dalam 管理员密码.txt)
+显示	Tunjuk
+复制账号	Salin nama pengguna
+复制密码	Salin kata laluan
+复制密码并打开后台 →	Salin kata laluan & buka pentadbir →
+未检测到局域网网卡	Tiada penyesuai rangkaian LAN dikesan
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Tiada penyesuai rangkaian LAN dikesan. Semak sambungan Wi‑Fi atau Ethernet, kemudian klik 「Muat semula」.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Alamat akses LAN (buka pada telefon, tablet atau PC lain dalam Wi‑Fi/LAN yang sama)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Laman diimport (klik dua kali baris untuk buka dalam pelayar; tindakan lain di tab Laman)
+本地 HTTPS	HTTPS setempat
+站点名称	Nama laman
+访问路径	Laluan akses
+入口文件	Fail masuk
+文件目录	Folder
+手机上的本地网页小站 · 多站点 + 管理后台	Laman web setempat kecil pada telefon · Berbilang laman + panel pentadbir
+启动后访问地址	Alamat selepas dimulakan
+复制地址	Salin alamat
+安全声明与免责声明	Notis Keselamatan & Penafian
+查看安全声明与免责声明	Lihat Notis Keselamatan & Penafian
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Projek ini disediakan "SEBAGAIMANA ADANYA", tanpa sebarang jaminan nyata atau tersirat. Gunakan hanya pada rangkaian dan peranti yang anda sah secara undang-undang; jangan gunakan untuk akses tanpa kebenaran, serangan atau pelanggaran hak orang lain. Semua risiko dan kesan ditanggung oleh pengguna; setakat yang dibenarkan undang-undang, pembangun dan penyumbang tidak bertanggungjawab. Lihat DISCLAIMER.md dan SECURITY.md untuk syarat penuh.

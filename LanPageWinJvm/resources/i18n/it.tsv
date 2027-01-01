@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — it — Italiano
+概览	Panoramica
+站点	Siti
+设置	Impostazioni
+日志	Log
+一键部署	Distribuzione con un clic
+启动服务	Avvia servizio
+停止服务	Arresta servizio
+重启	Riavvia
+刷新	Aggiorna
+复制	Copia
+复制链接	Copia link
+打开	Apri
+打开管理后台	Apri amministrazione
+保存设置	Salva impostazioni
+语言	Lingua
+选择语言	Scegli lingua
+服务状态	Stato del servizio
+运行中	In esecuzione
+已停止	Fermato
+未启动	Non avviato
+启动中…	Avvio…
+站点门户	Portale del sito
+管理后台	Pannello di amministrazione
+管理员账号	Nome utente admin
+管理员密码	Password admin
+访问地址	Indirizzo di accesso
+尚未启动	Non ancora avviato
+二维码	Codice QR
+网站站点	Siti web
+监听端口	Porta di ascolto
+监听 IP	IP di ascolto
+门户标题	Titolo del portale
+门户副标题	Sottotitolo del portale
+部署平台	Piattaforma di distribuzione
+访问令牌	Token di accesso
+连接	Connetti
+断开	Disconnetti
+已连接	Connesso
+未连接	Non connesso
+取消	Annulla
+确定	OK
+保存	Salva
+删除	Elimina
+状态	Stato
+操作	Azioni
+打开网站文件夹	Apri cartella siti web
+打开数据目录	Apri cartella dati
+局域网访问地址	Indirizzo di accesso LAN
+常用设置	Impostazioni generali
+重启服务	Riavvia servizio
+主题	Tema
+备份	Backup
+导入	Importa
+导出	Esporta
+访问设置	Impostazioni di accesso
+● 运行中	● In esecuzione
+○ 已停止	○ Fermato
+启动局域网共享 →	Avvia condivisione LAN →
+停止共享	Arresta condivisione
+轻页	轻页 LanPage
+桌面控制台	Console desktop
+站点门户（手机浏览器输入这个）	Portale del sito (inserisci nel browser del telefono)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Password amministratore (per l’accesso; salvata in 管理员密码.txt)
+显示	Mostra
+复制账号	Copia nome utente
+复制密码	Copia password
+复制密码并打开后台 →	Copia password e apri amministrazione →
+未检测到局域网网卡	Nessuna scheda di rete LAN rilevata
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Nessuna scheda di rete LAN rilevata. Verifica la connessione Wi‑Fi o Ethernet, poi premi «Aggiorna».
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Indirizzi di accesso LAN (apri da telefono, tablet o altro PC sulla stessa Wi‑Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Siti importati (doppio clic su una riga per aprire nel browser; altre azioni nella scheda Siti)
+本地 HTTPS	HTTPS locale
+站点名称	Nome del sito
+访问路径	Percorso di accesso
+入口文件	File di ingresso
+文件目录	Cartella
+手机上的本地网页小站 · 多站点 + 管理后台	Piccolo sito web locale sul telefono · Multi-sito + pannello admin
+启动后访问地址	Indirizzo dopo l’avvio
+复制地址	Copia indirizzo
+安全声明与免责声明	Avviso di sicurezza ed esclusione di responsabilità
+查看安全声明与免责声明	Visualizza avviso di sicurezza ed esclusione di responsabilità
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Questo progetto è fornito "COSÌ COM’È", senza garanzie espresse o implicite. Usalo solo su reti e dispositivi per cui sei legalmente autorizzato; non usarlo per accessi non autorizzati, attacchi o violazioni dei diritti altrui. I rischi e le conseguenze sono a carico dell’utente; nei limiti consentiti dalla legge, sviluppatori e contributori non si assumono alcuna responsabilità. Consulta DISCLAIMER.md e SECURITY.md per i termini completi.

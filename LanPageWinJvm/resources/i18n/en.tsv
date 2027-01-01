@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — en — English
+概览	Overview
+站点	Sites
+设置	Settings
+日志	Logs
+一键部署	One-click Deploy
+启动服务	Start Service
+停止服务	Stop Service
+重启	Restart
+刷新	Refresh
+复制	Copy
+复制链接	Copy Link
+打开	Open
+打开管理后台	Open Admin
+保存设置	Save Settings
+语言	Language
+选择语言	Choose Language
+服务状态	Service Status
+运行中	Running
+已停止	Stopped
+未启动	Not Started
+启动中…	Starting…
+站点门户	Site Portal
+管理后台	Admin Panel
+管理员账号	Admin Username
+管理员密码	Admin Password
+访问地址	Access URL
+尚未启动	Not Started Yet
+二维码	QR Code
+网站站点	Websites
+监听端口	Listen Port
+监听 IP	Listen IP
+门户标题	Portal Title
+门户副标题	Portal Subtitle
+部署平台	Deploy Platform
+访问令牌	Access Token
+连接	Connect
+断开	Disconnect
+已连接	Connected
+未连接	Not Connected
+取消	Cancel
+确定	OK
+保存	Save
+删除	Delete
+状态	Status
+操作	Actions
+打开网站文件夹	Open Websites Folder
+打开数据目录	Open Data Folder
+局域网访问地址	LAN Access URL
+常用设置	General Settings
+重启服务	Restart Service
+主题	Theme
+备份	Backup
+导入	Import
+导出	Export
+访问设置	Access Settings
+● 运行中	● Running
+○ 已停止	○ Stopped
+启动局域网共享 →	Start LAN Sharing →
+停止共享	Stop Sharing
+轻页	LanPage
+桌面控制台	Desktop Console
+站点门户（手机浏览器输入这个）	Site portal (enter this in a phone browser)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Admin password (for admin login, saved in 管理员密码.txt)
+显示	Show
+复制账号	Copy username
+复制密码	Copy password
+复制密码并打开后台 →	Copy password & open admin →
+未检测到局域网网卡	No LAN network adapter detected
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	No LAN network adapter detected. Check that Wi-Fi or Ethernet is connected, then click Refresh.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	LAN access addresses (open in a phone, tablet, or another computer on the same Wi-Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Imported sites (double-click a row to open in a browser; more actions on the Sites tab)
+本地 HTTPS	Local HTTPS
+站点名称	Site Name
+访问路径	Access Path
+入口文件	Entry File
+文件目录	Folder
+手机上的本地网页小站 · 多站点 + 管理后台	Local website hub on your phone · Multi-site + admin panel
+启动后访问地址	Address after start
+复制地址	Copy address
+安全声明与免责声明	Security & Disclaimer
+查看安全声明与免责声明	View Security & Disclaimer
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	This project is provided "AS IS", without any express or implied warranty. Use it only on networks and devices you are legally authorized to use; do not use it for unauthorized access, attacks, or infringement of others' rights. You bear all risks and consequences of use; to the maximum extent permitted by law, the developers and contributors accept no liability. See DISCLAIMER.md and SECURITY.md for full terms.

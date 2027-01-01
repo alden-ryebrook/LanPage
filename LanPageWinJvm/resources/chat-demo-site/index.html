@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>轻页聊天室 · 示例</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">聊</span>
+        <div>
+          <h1>轻页聊天室</h1>
+          <p class="sub">示例站点 · 消息与用户信息保存在轻页本机数据接口</p>
+        </div>
+      </div>
+      <div class="me" id="meBox" hidden>
+        <span class="dot" id="meDot"></span>
+        <span id="meName">—</span>
+        <button id="switchUserBtn" type="button">切换昵称</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="chat-card">
+        <div id="msgList" class="msg-list" aria-live="polite"></div>
+        <form id="sendForm" class="send-bar" autocomplete="off">
+          <textarea id="msgInput" rows="1" maxlength="500" placeholder="说点什么…（Enter 发送，Shift+Enter 换行）" disabled></textarea>
+          <button id="sendBtn" type="submit" disabled>发送</button>
+        </form>
+        <p id="chatError" class="error" hidden></p>
+      </section>
+
+      <aside class="side-card">
+        <div class="side-head">
+          <h2>成员</h2>
+          <span id="memberCount" class="pill">0 人</span>
+        </div>
+        <div id="memberList" class="member-list"></div>
+        <div class="side-foot">
+          <div>消息总数：<strong id="msgCount">0</strong></div>
+          <div>存储：轻页本地数据接口</div>
+          <div class="hint">聊天记录不会上传到外网；只要这台轻页设备在运行，重新打开页面仍能看到历史消息。</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="joinMask" class="join-mask">
+    <div class="join-card">
+      <h2>加入聊天室</h2>
+      <p>先给自己取一个昵称，聊天记录和成员信息会保存在这台轻页设备上。</p>
+      <label for="nickInput">昵称（2–16 个字符）</label>
+      <input id="nickInput" type="text" maxlength="16" placeholder="例如 小明" autocomplete="off">
+      <p id="joinError" class="error" hidden></p>
+      <button id="joinBtn" type="button">进入聊天室</button>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

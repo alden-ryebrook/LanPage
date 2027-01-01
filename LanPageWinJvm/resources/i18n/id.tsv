@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — id — Bahasa Indonesia
+概览	Ringkasan
+站点	Situs
+设置	Pengaturan
+日志	Log
+一键部署	Deploy sekali klik
+启动服务	Mulai layanan
+停止服务	Hentikan layanan
+重启	Mulai ulang
+刷新	Segarkan
+复制	Salin
+复制链接	Salin tautan
+打开	Buka
+打开管理后台	Buka panel admin
+保存设置	Simpan pengaturan
+语言	Bahasa
+选择语言	Pilih bahasa
+服务状态	Status layanan
+运行中	Berjalan
+已停止	Berhenti
+未启动	Belum dimulai
+启动中…	Memulai…
+站点门户	Portal situs
+管理后台	Panel admin
+管理员账号	Nama pengguna admin
+管理员密码	Kata sandi admin
+访问地址	Alamat akses
+尚未启动	Belum dimulai
+二维码	Kode QR
+网站站点	Situs web
+监听端口	Port dengarkan
+监听 IP	IP dengarkan
+门户标题	Judul portal
+门户副标题	Subjudul portal
+部署平台	Platform deploy
+访问令牌	Token akses
+连接	Hubungkan
+断开	Putuskan
+已连接	Terhubung
+未连接	Tidak terhubung
+取消	Batal
+确定	OK
+保存	Simpan
+删除	Hapus
+状态	Status
+操作	Tindakan
+打开网站文件夹	Buka folder situs web
+打开数据目录	Buka folder data
+局域网访问地址	Alamat akses LAN
+常用设置	Pengaturan umum
+重启服务	Mulai ulang layanan
+主题	Tema
+备份	Cadangkan
+导入	Impor
+导出	Ekspor
+访问设置	Pengaturan akses
+● 运行中	● Berjalan
+○ 已停止	○ Berhenti
+启动局域网共享 →	Mulai berbagi LAN →
+停止共享	Hentikan berbagi
+轻页	轻页 LanPage
+桌面控制台	Konsol desktop
+站点门户（手机浏览器输入这个）	Portal situs (ketik ini di browser ponsel)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Kata sandi admin (untuk login; disimpan di 管理员密码.txt)
+显示	Tampilkan
+复制账号	Salin nama pengguna
+复制密码	Salin kata sandi
+复制密码并打开后台 →	Salin kata sandi & buka admin →
+未检测到局域网网卡	Adaptor jaringan LAN tidak ditemukan
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Adaptor jaringan LAN tidak ditemukan. Periksa koneksi Wi‑Fi atau Ethernet, lalu klik 「Segarkan」.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Alamat akses LAN (buka di ponsel, tablet, atau PC lain pada Wi‑Fi/LAN yang sama)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Situs yang diimpor (klik dua kali baris untuk membuka di browser; aksi lain di tab Situs)
+本地 HTTPS	HTTPS lokal
+站点名称	Nama situs
+访问路径	Jalur akses
+入口文件	File masuk
+文件目录	Folder
+手机上的本地网页小站 · 多站点 + 管理后台	Situs web lokal kecil di ponsel · Multi-situs + panel admin
+启动后访问地址	Alamat setelah mulai
+复制地址	Salin alamat
+安全声明与免责声明	Pemberitahuan Keamanan & Penafian
+查看安全声明与免责声明	Lihat Pemberitahuan Keamanan & Penafian
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Proyek ini disediakan "SEBAGAIMANA ADANYA", tanpa jaminan tersurat maupun tersirat. Gunakan hanya pada jaringan dan perangkat yang Anda berwenang secara hukum; jangan gunakan untuk akses tidak sah, serangan, atau pelanggaran hak orang lain. Semua risiko dan akibat ditanggung pengguna; sejauh diizinkan hukum, pengembang dan kontributor tidak bertanggung jawab. Lihat DISCLAIMER.md dan SECURITY.md untuk ketentuan lengkap.

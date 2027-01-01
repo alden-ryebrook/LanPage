@@ -1,0 +1,1262 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1E6B58">
+<title>轻页 LanPage · 管理后台</title>
+<link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<!-- ============ 登录 ============ -->
+<main id="loginView" class="login-wrap" hidden>
+  <section class="login-card">
+    <div class="brand">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <div>
+        <h1>轻页 <span class="brand-en">LANPAGE</span></h1>
+        <p class="brand-sub">手机上的本地网页小站 · 管理后台</p>
+      </div>
+    </div>
+    <form id="loginForm" class="form" autocomplete="on" novalidate>
+      <label class="field">
+        <span>管理员账号</span>
+        <input id="loginUser" name="username" type="text" autocomplete="username" placeholder="输入后台账号（默认 admin，可在后台自定义）" required>
+      </label>
+      <label class="field">
+        <span>管理员密码</span>
+        <input id="loginPass" name="password" type="password" autocomplete="current-password" placeholder="在手机 App 的「网页管理后台」卡片里查看" required>
+      </label>
+      <div class="field" id="loginTotpField" hidden>
+        <label for="loginCode">两步验证码（TOTP，6 位数字）</label>
+        <input id="loginCode" name="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="身份验证器 App 里的 6 位数字">
+      </div>
+      <p id="loginNotice" class="notice" hidden></p>
+      <p id="loginError" class="error" role="alert" hidden></p>
+      <button id="loginBtn" class="btn btn-primary btn-block" type="submit">登录后台</button>
+    </form>
+    <p class="login-foot">首次使用请打开手机 App →「网页管理后台」卡片，可查看账号与初始密码；在 App 里可直接改密，网页端改密需再次验证当前密码。</p>
+  </section>
+</main>
+
+<!-- ============ 后台主界面 ============ -->
+<div id="dashboardView" class="dash" hidden>
+  <header class="topbar">
+    <div class="brand brand-small">
+      <span class="brand-mark">&lt;/&gt;</span>
+      <div class="brand-text">
+        <strong>轻页 <span class="brand-en">LANPAGE</span></strong>
+        <em>管理后台</em>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <input id="globalSearch" class="search-input global-search" type="search" placeholder="全局搜索（按 / 聚焦）" aria-label="全局搜索">
+      <span id="versionText" class="version-chip">v3.5.0</span>
+      <span id="adminUserChip" class="user-chip">admin</span>
+      <button id="refreshBtn" class="btn btn-ghost btn-sm" type="button">刷新</button>
+      <button id="logoutBtn" class="btn btn-ghost btn-sm" type="button">退出</button>
+      <button id="mobileMenuBtn" class="mobile-menu-btn" type="button" aria-label="打开全部菜单">☰</button>
+    </div>
+  </header>
+
+  <div id="readonlyBanner" class="readonly-banner" hidden>当前登录的是「普通用户（只读）」账号：可以查看后台各页面，但不能修改设置、站点或账号。需要修改请让管理员账号登录。</div>
+
+  <nav id="navTabs" class="tabs" role="tablist" aria-label="后台功能">
+    <button class="tab is-active" role="tab" data-tab="overview" type="button">概览</button>
+    <button class="tab" role="tab" data-tab="sites" type="button">站点</button>
+    <button class="tab" role="tab" data-tab="access" type="button">访问控制</button>
+    <button class="tab" role="tab" data-tab="data" type="button">本地数据</button>
+    <button class="tab" role="tab" data-tab="logs" type="button">访问记录</button>
+    <button class="tab" role="tab" data-tab="audit" type="button">审计</button>
+    <button class="tab" role="tab" data-tab="gate" type="button">口令与提取记录</button>
+    <button class="tab" role="tab" data-tab="https" type="button">HTTPS 与证书</button>
+    <button class="tab" role="tab" data-tab="deploy" type="button">一键部署</button>
+    <button class="tab" role="tab" data-tab="tools" type="button">网络工具</button>
+    <button class="tab" role="tab" data-tab="settings" type="button">设置</button>
+  </nav>
+
+  <main class="panels">
+    <!-- ---------- 概览 ---------- -->
+    <section id="panel-overview" class="panel is-active" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>访问地址</h2>
+          <span class="pill pill-soft">服务运行中</span>
+        </div>
+        <ul id="urlList" class="url-list"></ul>
+        <p class="hint">让对方连接同一个 Wi‑Fi，在浏览器里输入上面的地址；管理后台在地址后加 <code>/admin/</code>。开启 HTTPS 后可用 https 地址，首次使用请打开 <code>/trust</code> 安装并信任本地根证书。</p>
+        <div class="actions-row">
+          <button id="copyAllUrlsBtn" class="btn btn-ghost btn-sm" type="button">复制全部地址</button>
+          <a class="btn btn-ghost btn-sm" href="/trust" target="_blank" rel="noopener">信任引导 /trust</a>
+          <a class="btn btn-ghost btn-sm" href="/ca.crt" download>下载根证书 /ca.crt</a>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <span class="stat-label">今日请求</span>
+          <strong id="statTodayReq">0</strong>
+          <small id="statTodayReqSub">累计 0</small>
+        </div>
+        <div class="stat-tile stat-warn">
+          <span class="stat-label">今日拦截</span>
+          <strong id="statTodayBlocked">0</strong>
+          <small id="statTodayBlockedSub">累计 0</small>
+        </div>
+        <div class="stat-tile stat-blue">
+          <span class="stat-label">今日流量</span>
+          <strong id="statTodayBytes">0 B</strong>
+          <small id="statTodayBytesSub">累计 0 B</small>
+        </div>
+        <div class="stat-tile stat-gold">
+          <span class="stat-label">累计访客 IP</span>
+          <strong id="statVisitors">0</strong>
+          <small>按来源 IP 去重</small>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>安全与功能状态</h2>
+          <span class="muted">2.4.0</span>
+        </div>
+        <div id="healthGrid" class="health-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>最近 14 天请求趋势</h2>
+          <span id="trendSummary" class="muted">—</span>
+        </div>
+        <div id="trendBars" class="trend" aria-label="请求趋势"></div>
+        <div id="trendLegend" class="trend-legend"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>各站点访问统计</h2>
+          <span class="muted">按成功请求统计</span>
+        </div>
+        <div id="overviewSites" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>运行状态与设备</h2>
+          <span class="muted">性能 / 电量 / 存储 / 自检</span>
+        </div>
+        <div id="runtimeGrid" class="health-grid"></div>
+        <p id="selfCheckLine" class="hint"></p>
+        <p class="hint">测速页：<a id="speedtestLink" href="/speedtest" target="_blank" rel="noopener">/speedtest</a> · 健康检查：<a href="/healthz" target="_blank" rel="noopener">/healthz</a> · 导出：<a href="/admin/api/export?what=config" download>配置备份 JSON</a> · <a href="/admin/api/export?what=diag" download>诊断包 JSON</a></p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>24 小时访问热力（2.5.0）</h2>
+          <span class="muted">按小时累计 · 可一键重置统计</span>
+        </div>
+        <div id="hourlyHeat" class="heat-bars" aria-label="24 小时访问热力"></div>
+        <div id="hourlyLabels" class="heat-labels"></div>
+        <div class="actions-row"><button id="statsResetBtn" class="btn btn-danger-soft btn-sm" type="button">重置访问统计</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>访问排行与分布（2.5.0）</h2>
+          <span class="muted">基于当前保留的访问日志</span>
+        </div>
+        <div class="rank-grid">
+          <div><h3 class="rank-title">热门路径 Top 10</h3><div id="topPathsList" class="rank-list"></div></div>
+          <div><h3 class="rank-title">活跃 IP Top 10</h3><div id="topIpsList" class="rank-list"></div></div>
+          <div><h3 class="rank-title">热门文件 Top 10</h3><div id="topFilesList" class="rank-list"></div></div>
+          <div><h3 class="rank-title">浏览器 UA Top 5</h3><div id="topUasList" class="rank-list"></div></div>
+          <div><h3 class="rank-title">状态码分布</h3><div id="statusDistList" class="rank-list"></div></div>
+          <div><h3 class="rank-title">运行采样（近 30 分钟）</h3><div id="sampleList" class="rank-list"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>网站自检（2.5.0）</h2>
+          <button id="selfCheckRefreshBtn" class="btn btn-ghost btn-sm" type="button">重新自检</button>
+        </div>
+        <div id="selfCheckGrid" class="health-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>本地定时备份（2.5.0）</h2>
+          <span class="muted">保存在应用私有目录 backups/，含配置、访客、通行券、本地数据</span>
+        </div>
+        <p id="backupInfo" class="hint">—</p>
+        <div class="actions-row">
+          <button id="backupCreateBtn" class="btn btn-primary btn-sm" type="button">立即备份</button>
+          <button id="backupRefreshBtn" class="btn btn-ghost btn-sm" type="button">刷新列表</button>
+        </div>
+        <div id="backupList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>两步验证 TOTP（2.5.0）</h2>
+          <span id="totpStatusPill" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint">开启后，登录后台需要「账号密码 + 身份验证器 6 位动态码」（Google Authenticator / Microsoft Authenticator / 1Password 等均可），同一个验证码 30 秒内不能重复使用。</p>
+        <div id="totpBox"></div>
+        <div id="totpSetupBox" hidden>
+          <p class="hint">在身份验证器 App 里选择「手动输入密钥」，粘贴下面的密钥（类型：基于时间），然后输入 App 显示的 6 位验证码完成开启：</p>
+          <p><code id="totpSecretText"></code></p>
+          <p class="hint">手机扫码/点链接添加：<a id="totpUriLink" href="#">otpauth 链接</a></p>
+          <div class="inline-form">
+            <input id="totpEnableCode" class="search-input" type="text" inputmode="numeric" maxlength="6" placeholder="输入 6 位验证码">
+            <button id="totpEnableBtn" class="btn btn-primary btn-sm" type="button">验证并开启</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>后台登录会话（2.5.0）</h2>
+          <button id="sessionsClearBtn" class="btn btn-ghost btn-sm" type="button">注销其他全部会话</button>
+        </div>
+        <div id="sessionList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>手动临时封禁（2.5.0）</h2>
+          <span class="muted">立即封禁某个设备，到期自动解封（不受自动封禁开关影响）</span>
+        </div>
+        <form id="manualBanForm" class="inline-form" autocomplete="off">
+          <label class="field field-inline field-grow"><span>IP 地址</span>
+            <input id="manualBanIp" type="text" maxlength="15" placeholder="192.168.1.50"></label>
+          <label class="field field-inline"><span>时长（分钟）</span>
+            <input id="manualBanMin" type="number" min="1" max="1440" value="30" style="width:90px"></label>
+          <label class="field field-inline field-grow"><span>原因</span>
+            <input id="manualBanReason" type="text" maxlength="60" placeholder="可选"></label>
+          <button class="btn btn-danger-soft btn-sm" type="submit">封禁</button>
+        </form>
+        <div id="manualBanList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>最近访问（实时）</h2>
+          <span class="muted">最近 8 条</span>
+        </div>
+        <div id="recentList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head"><h2>快速开始</h2></div>
+        <div class="quick-grid">
+          <button class="btn btn-soft" type="button" data-goto="sites">管理站点与高级设置</button>
+          <button class="btn btn-soft" type="button" data-goto="access">访客名单 / 黑名单 / 通行券</button>
+          <button class="btn btn-soft" type="button" data-goto="https">HTTPS 与本地证书</button>
+          <button class="btn btn-soft" type="button" data-goto="audit">后台操作审计</button>
+          <button class="btn btn-soft" type="button" data-goto="logs">访问记录与导出</button>
+          <button class="btn btn-soft" type="button" data-goto="settings">高级设置与账号安全</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 站点 ---------- -->
+    <section id="panel-sites" class="panel" role="tabpanel">
+      <div class="card pub-card">
+        <div class="card-head">
+          <h2>发布文件 / 文件夹</h2>
+          <span class="pill pill-soft">任意文件 · 局域网分发</span>
+        </div>
+        <p class="hint">不再局限于 HTML 网站：电影、安装包、压缩包、音乐或整个文件夹都可以直接发布成 <code>/路径/</code> 站点供局域网下载。电脑版填本机绝对路径即可，<strong>原地引用</strong>不会复制文件；手机端请在 App 里用原生“引用文件夹/文件”。单个非网页文件访问站点时会自动开始下载。</p>
+        <div class="pub-grid">
+          <label class="field pub-path"><span>本机文件或文件夹路径</span>
+            <input id="pubPath" type="text" placeholder="例如 D:\电影\大片.mp4 或 /home/user/share" autocomplete="off"></label>
+          <label class="field"><span>站点名称（留空自动用文件/文件夹名）</span>
+            <input id="pubTitle" type="text" maxlength="40" placeholder="例如 电影合集"></label>
+          <label class="field"><span>发布方式</span>
+            <select id="pubMode">
+              <option value="link">原地引用（推荐，不复制；在「网站」文件夹创建快捷方式）</option>
+              <option value="copy">复制导入（独立副本，会占用轻页数据空间）</option>
+            </select></label>
+          <button id="pubBtn" class="btn btn-primary" type="button">发布为下载站点</button>
+        </div>
+        <p class="hint">快捷方式：Windows 文件夹用 NTFS 目录联接（无需管理员权限）、单文件用 <code>.lanpage-link</code> 轻量指针；Linux 用符号链接。原文件留在原地，删除站点只移除引用，不会删除原文件。</p>
+        <div id="pubResult" class="pub-result" hidden></div>
+      </div>
+
+      <div class="card queue-card">
+        <div class="card-head">
+          <h2>下载排队与自适应并发</h2>
+          <span id="dlQueuePill" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint">大于阈值的文件进入排队。同一文件同时下载数按文件大小和本机上行带宽自动计算：每路预留 20 Mbps；≥512 MB 最多 5 个并发，≥2 GB 最多 2 个，整体最多 16 个。超出后访客会进入等待页，显示前面人数、自己的序号与预计等待，轮到时自动开始下载；<code>Range</code> 拖动播放和断点续传不排队。</p>
+        <div class="dl-settings">
+          <label class="field-check"><input id="dlEnabled" type="checkbox" checked> 启用大文件下载排队</label>
+          <label class="field"><span>本机上行带宽（MB/s，1 MB/s = 8 Mbps）</span>
+            <input id="dlUplink" type="number" step="0.5" min="1" max="12500" value="12.5"></label>
+          <label class="field"><span>进入排队的大文件阈值（MB）</span>
+            <input id="dlThreshold" type="number" min="1" max="102400" value="64"></label>
+          <button id="dlSaveBtn" class="btn btn-primary btn-sm" type="button">保存队列设置</button>
+          <button id="dlRefreshBtn" class="btn btn-ghost btn-sm" type="button">刷新状态</button>
+        </div>
+        <div id="dlSamples" class="dl-samples"></div>
+        <div id="dlStats" class="dl-stats"><div class="empty">加载下载队列状态…</div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>已发布的站点与文件</h2>
+          <span id="siteCountText" class="muted">—</span>
+        </div>
+        <p class="hint">每个站点对应 <code>/路径/</code>，可以是网页，也可以是任意文件/文件夹下载站。可编辑路径/标题/默认入口、启用停用、门户显示、徽标与简介、站点访问口令、禁止下载、维护模式与提示、外部跳转、自定义 404、仅访客名单可访问、每小时请求上限、缓存时长、自定义响应头、排序、复制、刷新与删除。原地引用站点不占 App 空间，不能复制但可刷新。</p>
+        <div class="toolbar">
+          <input id="siteSearch" class="search-input" type="search" placeholder="搜索名称 / 路径 / 首页…">
+          <button id="siteSelectAllBtn" class="btn btn-ghost btn-sm" type="button">全选</button>
+          <button id="siteBatchEnableBtn" class="btn btn-soft btn-sm" type="button">批量启用</button>
+          <button id="siteBatchDisableBtn" class="btn btn-ghost btn-sm" type="button">批量停用</button>
+          <button id="siteBatchDeleteBtn" class="btn btn-danger-soft btn-sm" type="button">批量删除</button>
+          <button id="siteImportDemoBtn" class="btn btn-soft btn-sm" type="button">导入示例站</button>
+          <button id="siteImportChatBtn" class="btn btn-soft btn-sm" type="button">导入聊天室示例</button>
+        </div>
+        <div id="siteList" class="site-list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 访问控制 ---------- -->
+    <section id="panel-access" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>全局访问模式</h2>
+          <span id="accessModePill" class="pill pill-soft">—</span>
+        </div>
+        <div class="choice-grid">
+          <label class="choice">
+            <input type="radio" name="accessMode" value="open">
+            <span class="choice-body">
+              <strong>所有设备可访问</strong>
+              <small>黑名单、限速、站点口令与通行券仍然生效。</small>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="accessMode" value="allowlist">
+            <span class="choice-body">
+              <strong>仅访客名单可访问</strong>
+              <small>只有匹配下方访客名单的 IP 才能打开站点与门户（管理后台不受影响，本机始终放行）。</small>
+            </span>
+          </label>
+        </div>
+        <div class="actions-row">
+          <button id="accessModeSaveBtn" class="btn btn-primary" type="button">保存访问模式</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>最近活跃的候选访客</h2>
+          <span class="muted">未在名单/黑名单中的局域网 IP</span>
+        </div>
+        <div id="candidateList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>访客名单</h2>
+          <span class="muted">白名单 · 支持单个 IP 或 192.168.1.* 网段</span>
+        </div>
+        <form id="visitorAddForm" class="inline-form" autocomplete="off">
+          <label class="field field-inline field-grow">
+            <span>名称</span>
+            <input id="visitorName" type="text" maxlength="30" placeholder="例如 客厅平板">
+          </label>
+          <label class="field field-inline field-grow">
+            <span>IP / 网段</span>
+            <input id="visitorPattern" type="text" maxlength="40" placeholder="192.168.1.20 或 192.168.1.*">
+          </label>
+          <label class="field field-inline field-grow">
+            <span>备注</span>
+            <input id="visitorNote" type="text" maxlength="60" placeholder="可选">
+          </label>
+          <label class="field field-inline">
+            <span>临时有效（分钟，0=永久）</span>
+            <input id="visitorExpires" type="number" min="0" max="525600" value="0" style="width:130px">
+          </label>
+          <button class="btn btn-primary btn-sm" type="submit">添加访客</button>
+        </form>
+        <details class="code-details">
+          <summary>批量导入访客（每行：名称, IP, 说明，最多 200 行）</summary>
+          <textarea id="visitorImportText" rows="4" placeholder="客厅平板, 192.168.1.20, 家里人&#10;我的电脑, 192.168.1.*, 书房网段"></textarea>
+          <div class="actions-row">
+            <button id="visitorImportBtn" class="btn btn-soft btn-sm" type="button">开始导入</button>
+            <a class="btn btn-ghost btn-sm" href="/admin/api/export?what=visitors" download>导出访客/黑名单/通行券 JSON</a>
+          </div>
+          <p id="visitorImportResult" class="hint" hidden></p>
+          <p class="hint">导入支持从 Excel / CSV 复制：每行「名称, IP, 说明」，也支持制表符、分号分隔和自动跳过表头。备份：<a href="/admin/api/export?what=visitors&format=csv" download>导出访客/黑名单/通行券 CSV</a></p>
+        </details>
+        <div id="visitorList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>黑名单</h2>
+          <span class="muted">阻止指定 IP / 网段访问（本机 127.0.0.1 始终豁免）</span>
+        </div>
+        <form id="blockAddForm" class="inline-form" autocomplete="off">
+          <label class="field field-inline field-grow">
+            <span>名称</span>
+            <input id="blockName" type="text" maxlength="30" placeholder="例如 陌生设备">
+          </label>
+          <label class="field field-inline field-grow">
+            <span>IP / 网段</span>
+            <input id="blockPattern" type="text" maxlength="40" placeholder="192.168.1.99 或 192.168.1.*">
+          </label>
+          <label class="field field-inline field-grow">
+            <span>备注</span>
+            <input id="blockNote" type="text" maxlength="60" placeholder="可选">
+          </label>
+          <button class="btn btn-danger-soft btn-sm" type="submit">加入黑名单</button>
+        </form>
+        <div id="blockList" class="simple-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>临时通行券</h2>
+          <span class="muted">持有链接的人可绕过“仅名单”访问门户与站点（12 小时）</span>
+        </div>
+        <form id="ticketAddForm" class="inline-form" autocomplete="off">
+          <label class="field field-inline field-grow">
+            <span>标签</span>
+            <input id="ticketLabel" type="text" maxlength="30" placeholder="例如 朋友来访">
+          </label>
+          <label class="field field-inline">
+            <span>有效分钟</span>
+            <input id="ticketTtl" type="number" min="1" max="43200" value="120">
+          </label>
+          <label class="field field-inline">
+            <span>最多次数（0=不限）</span>
+            <input id="ticketMaxUses" type="number" min="0" max="10000" value="0">
+          </label>
+          <label class="field field-inline">
+            <span>绑定站点（可选）</span>
+            <select id="ticketSite"><option value="">全站通用</option></select>
+          </label>
+          <button class="btn btn-primary btn-sm" type="submit">生成通行券</button>
+        </form>
+        <div id="ticketJustCreated" class="ticket-new" hidden></div>
+        <div id="ticketList" class="simple-list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 本地数据 ---------- -->
+    <section id="panel-data" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>站点本地数据集</h2>
+          <span class="muted">由网页通过 <code>/api/store/&lt;路径&gt;/&lt;集合&gt;</code> 写入</span>
+        </div>
+        <div class="toolbar">
+          <select id="dataSiteSelect"></select>
+          <input id="dataSearchInput" class="search-input" type="search" placeholder="搜索记录内容…">
+          <button id="dataSearchBtn" class="btn btn-soft btn-sm" type="button">搜索</button>
+          <a id="dataExportLink" class="btn btn-ghost btn-sm" href="#" download>导出该站点数据 JSON</a>
+          <button id="dataClearAllBtn" class="btn btn-danger-soft btn-sm" type="button">清空该站点全部数据</button>
+        </div>
+        <div id="dataCollectionList" class="collection-list"></div>
+        <div id="dataRecords"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>数据配额与批量导入（2.5.0）</h2>
+          <button id="dataStatsBtn" class="btn btn-ghost btn-sm" type="button">刷新配额</button>
+        </div>
+        <div id="dataStatsBox" class="simple-list"></div>
+        <p class="hint">粘贴 JSON 数组（如 <code>[{"name":"张三","score":90}]</code>）或 CSV（第一行作为列名，如 <code>name,score</code>）导入到当前站点与所选集合；单次最多 200 条。</p>
+        <div class="inline-form">
+          <select id="dataImportCollection"></select>
+          <button id="dataImportBtn" class="btn btn-primary btn-sm" type="button">导入到所选集合</button>
+        </div>
+        <textarea id="dataImportText" rows="4" placeholder='name,score&#10;张三,90&#10;李四,85'></textarea>
+      </div>
+    </section>
+
+    <!-- ---------- 访问记录 ---------- -->
+    <section id="panel-logs" class="panel" role="tabpanel">
+      <div class="card live-card" id="liveCard">
+        <div class="card-head">
+          <h2>实时请求监视 <span id="livePulse" class="live-pulse" title="实时"></span></h2>
+          <span id="liveAdaptiveLabel" class="pill pill-soft">自适应刷新 —</span>
+        </div>
+        <p class="hint">打开本页后，只要有设备正在<strong>获取文件 / 下载 / 访问请求</strong>，这里会以 <strong>0.25–1.5 秒</strong>自适应间隔刷新：间隔根据本页与服务器之间实测的<strong>往返延迟（RTT）</strong>和每次轮询的数据量自动计算（延迟越低刷新越快）。「延迟距离等级」是按 RTT 估算的网络远近（本机 / 局域网 / 同城 / 跨网），<strong>不是精确的物理米数</strong>；识别是谁在获取，请结合来源 IP、设备型号、浏览器、访客名单名称与 UA 判断。</p>
+        <div class="live-controls">
+          <label class="live-check"><input id="liveAuto" type="checkbox" checked><span>自动刷新</span></label>
+          <label class="live-check"><input id="liveOnlyFiles" type="checkbox"><span>只看文件 / 下载</span></label>
+          <select id="liveLimit" class="live-select">
+            <option value="20">最近 20 条</option>
+            <option value="50" selected>最近 50 条</option>
+            <option value="100">最近 100 条</option>
+          </select>
+          <button id="livePauseBtn" class="btn btn-soft btn-sm" type="button">暂停</button>
+          <button id="liveClearBtn" class="btn btn-ghost btn-sm" type="button">清空最近</button>
+          <span id="liveStats" class="live-stats">连接实时监视中…</span>
+        </div>
+        <div class="live-filter-row">
+          <input id="liveDeviceSearch" class="live-input" type="search" placeholder="筛选设备：设备编号 / 系统 / IP / 浏览器">
+          <select id="liveDeviceSelect" class="live-select"><option value="">全部设备</option></select>
+          <button id="liveExpandAllBtn" class="btn btn-ghost btn-sm" type="button">全部展开</button>
+          <button id="liveCollapseAllBtn" class="btn btn-ghost btn-sm" type="button">全部折叠</button>
+          <button id="liveHiddenBtn" class="btn btn-ghost btn-sm" type="button" style="display:none">恢复已隐藏（0）</button>
+          <span class="live-filter-tip">相同设备编号（IP + 浏览器指纹相同）的记录会折叠在一起，点设备行展开或收起。</span>
+        </div>
+        <div class="live-metrics">
+          <div class="live-metric"><span>实测往返延迟 RTT</span><b id="liveRtt">—</b><em id="liveRttSub">轮询请求耗时</em></div>
+          <div class="live-metric"><span>当前刷新间隔</span><b id="liveIntervalNow">—</b><em>0.25–1.5 秒 · 延迟/数据量自适应</em></div>
+          <div class="live-metric"><span>本页轮询吞吐</span><b id="liveSpeed">—</b><em id="livePayloadSub">每次 —</em></div>
+          <div class="live-metric"><span>链路延迟距离</span><b id="liveDistance">—</b><em id="liveDistanceSub">按 RTT 估算网络等级，非物理米数</em></div>
+          <div class="live-metric"><span>正在获取 / 请求</span><b id="liveActiveNum">0</b><em>实时进行中的连接</em></div>
+          <div class="live-metric"><span>活跃设备（近 60 秒）</span><b id="liveDeviceNum">0</b><em>按 IP + UA 去重</em></div>
+        </div>
+        <div class="live-section-head"><strong>正在获取 / 请求中</strong><span id="liveActiveCount" class="pill pill-soft">0</span></div>
+        <div id="liveActiveWrap" class="live-active-list"><div class="live-empty">当前没有正在进行的请求</div></div>
+        <div class="live-section-head"><strong>最近完成</strong><span id="liveRecentCount" class="muted">—</span></div>
+        <div id="liveTableWrap" class="table-wrap live-table-wrap"><div class="live-empty">正在连接实时监视…</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>访问记录</h2>
+          <span id="logSummary" class="muted">—</span>
+        </div>
+        <div class="toolbar">
+          <select id="logSite"></select>
+          <select id="logKind">
+            <option value="">全部类型</option>
+            <option value="site">网页</option>
+            <option value="file">文件</option>
+            <option value="download">下载直链</option>
+            <option value="api">数据接口</option>
+            <option value="blocked">拦截</option>
+            <option value="ratelimit">限速</option>
+            <option value="portal">门户</option>
+            <option value="listing">目录</option>
+            <option value="miss">未找到</option>
+            <option value="other">其他</option>
+          </select>
+          <select id="logStatus">
+            <option value="">全部状态</option>
+            <option value="ok">成功（2xx/3xx）</option>
+            <option value="error">错误（4xx/5xx）</option>
+            <option value="blocked">仅拦截</option>
+            <option value="ratelimit">仅限速</option>
+          </select>
+          <input id="logSearch" class="search-input" type="search" placeholder="搜索 IP / 路径 / UA…">
+          <select id="logLimitSelect">
+            <option value="100">100 条</option>
+            <option value="200" selected>200 条</option>
+            <option value="500">500 条</option>
+            <option value="2000">2000 条</option>
+          </select>
+          <button id="logApplyBtn" class="btn btn-soft btn-sm" type="button">筛选</button>
+          <a id="logExportLink" class="btn btn-ghost btn-sm" href="/admin/api/export?what=logs" download>导出 JSON</a>
+          <a id="logExportCsvLink" class="btn btn-ghost btn-sm" href="/admin/api/export?what=logs&format=csv" download>导出 CSV</a>
+          <button id="logClearBtn" class="btn btn-danger-soft btn-sm" type="button">清空记录</button>
+        </div>
+        <div id="logTableWrap" class="table-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ---------- 审计 ---------- -->
+    <section id="panel-audit" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>后台操作审计</h2>
+          <span id="auditCountText" class="muted">—</span>
+        </div>
+        <p class="hint">记录登录、改站点设置、改密、访问控制、证书、导出、停止服务等后台关键操作。</p>
+        <div class="toolbar">
+          <input id="auditSearch" class="search-input" type="search" placeholder="搜索 IP / 动作 / 详情…">
+          <select id="auditLimit">
+            <option value="100">100 条</option>
+            <option value="200" selected>200 条</option>
+            <option value="500">500 条</option>
+          </select>
+          <button id="auditApplyBtn" class="btn btn-soft btn-sm" type="button">筛选</button>
+          <a class="btn btn-ghost btn-sm" href="/admin/api/export?what=audit" download>导出审计 JSON</a>
+          <a class="btn btn-ghost btn-sm" href="/admin/api/export?what=audit&format=csv" download>导出 CSV</a>
+          <button id="auditClearBtn" class="btn btn-danger-soft btn-sm" type="button">清空审计</button>
+        </div>
+        <div id="auditList" class="simple-list"></div>
+      </div>
+    </section>
+
+    <!-- ---------- HTTPS 与证书 ---------- -->
+    <section id="panel-gate" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>站点口令与提取码 · 输入记录</h2>
+          <span id="gateCountText" class="muted">—</span>
+        </div>
+        <p class="hint">这里记录两类访问：① 站点访问口令（在「站点 → 设置 → 站点访问口令」里设置）；② 网盘式提取码（在「站点 → 设置 → 提取码（网盘式提取）」里设置，可配置多条提取码分别对应不同文件/文件夹）。记录包含打开输入页、成功、输错、临时锁定的时间、来源 IP、浏览器标识（UA）、请求路径；提取码记录还会写明使用的提取码、对方姓名、身份 ID 和对应目标文件/文件夹。密码本身<strong>不会保存</strong>（只记录长度）；提取码是管理员在后台配置的，因此会显示在记录里。</p>
+        <div id="gateStats" class="tag-list" style="margin:8px 0 10px"></div>
+        <div class="toolbar">
+          <select id="gateSite"><option value="">全部站点</option></select>
+          <select id="gateResult">
+            <option value="">全部结果</option>
+            <option value="ok">成功（解锁 / 提取）</option>
+            <option value="fail">失败（密码 / 提取码错误）</option>
+            <option value="locked">被临时锁定</option>
+            <option value="view">打开输入页（密码页 / 提取页）</option>
+          </select>
+          <input id="gateSearch" class="search-input" type="search" placeholder="搜索 IP / 浏览器 / 站点 / 提取码 / 对方姓名 / 身份 ID / 目标…">
+          <select id="gateLimit">
+            <option value="100">100 条</option>
+            <option value="200" selected>200 条</option>
+            <option value="500">500 条</option>
+          </select>
+          <button id="gateApplyBtn" class="btn btn-soft btn-sm" type="button">筛选</button>
+          <button id="gateClearBtn" class="btn btn-danger-soft btn-sm" type="button">清空记录</button>
+        </div>
+        <div id="gateList" class="simple-list"></div>
+      </div>
+    </section>
+
+    <section id="panel-https" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>HTTPS 状态</h2>
+          <span id="tlsStatePill" class="pill pill-soft">—</span>
+        </div>
+        <div id="tlsStatus" class="simple-list"></div>
+        <div class="actions-row">
+          <a class="btn btn-primary btn-sm" href="/ca.crt" download>下载根证书 CA（ca.crt）</a>
+          <a class="btn btn-ghost btn-sm" href="/trust">打开信任引导 /trust</a>
+          <button id="tlsResignBtn" class="btn btn-soft btn-sm" type="button">重签服务器证书</button>
+          <button id="tlsResetBtn" class="btn btn-danger-soft btn-sm" type="button">重置根证书（需重新安装）</button>
+        </div>
+        <p class="hint">本地 HTTPS 使用 App 离线生成的私有 CA。浏览器默认不信任私有 CA，所以首次访问 https 会提示“不安全”；在每台要访问的设备上打开 <code>/trust</code> 安装并信任根证书后，再用 https 就不会弹警告。重置根证书后所有设备都要重新安装。</p>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2>证书信息</h2>
+          <span class="muted">由 App 本机离线签发</span>
+        </div>
+        <div id="tlsCertInfo" class="cert-info"></div>
+      </div>
+
+      <form id="tlsForm" class="card form" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>HTTPS 设置</h2>
+          <span class="muted">保存后按需自动重启服务</span>
+        </div>
+        <label class="switch-row">
+          <input id="tlsEnabled" type="checkbox">
+          <span class="switch"></span>
+          <span class="switch-text">
+            <strong>同时开启 HTTPS</strong>
+            <small>HTTP 与 HTTPS 同时监听；关闭后只保留 HTTP。</small>
+          </span>
+        </label>
+        <label class="switch-row">
+          <input id="tlsRedirect" type="checkbox">
+          <span class="switch"></span>
+          <span class="switch-text">
+            <strong>HTTP 自动跳转到 HTTPS</strong>
+            <small>访问 HTTP 的请求会被 301 到 HTTPS（/ca.crt 与 /trust 除外）。</small>
+          </span>
+        </label>
+        <label class="field">
+          <span>HTTPS 端口（1024–65535，默认 8443）</span>
+          <input id="tlsPort" type="number" inputmode="numeric" min="1024" max="65535" placeholder="8443">
+        </label>
+        <label class="field">
+          <span>自定义域名（可选，逗号或换行分隔，最多 10 个；会写入证书 SAN）</span>
+          <textarea id="tlsDomains" rows="2" placeholder="例如 lan.home, nas.lan（不含 http:// 与端口，不支持通配符）"></textarea>
+        </label>
+        <p class="hint">自定义域名只会写进证书并用于识别访问，<strong>轻页不会也不能替你修改公网 DNS</strong>：如果填的是公网域名（如 aiuse.ai），它在公网上指向别人的服务器，浏览器自然打开外网网站。想让域名访问到本机：① 在路由器自定义 DNS / 设备 hosts 里把它解析到手机 IP；② 或在下方开启「本地 DNS」并把访问设备的 DNS 改成手机 IP。</p>
+        <p id="tlsDomainWarn" class="hint" hidden></p>
+        <p id="tlsError" class="error" hidden></p>
+        <div class="actions-row">
+          <button id="tlsSaveBtn" class="btn btn-primary" type="submit">保存 HTTPS 设置</button>
+        </div>
+      </form>
+
+      <div class="card" id="dnsCard">
+        <div class="card-head">
+          <h2>本地 DNS（用自定义域名访问本机）</h2>
+          <span id="dnsStatePill" class="pill pill-soft">—</span>
+        </div>
+        <div id="dnsStatus" class="simple-list"></div>
+        <form id="dnsForm" class="form" autocomplete="off" novalidate>
+          <label class="switch-row">
+            <input id="dnsEnabled" type="checkbox">
+            <span class="switch"></span>
+            <span class="switch-text">
+              <strong>开启本地 DNS 服务</strong>
+              <small>标准 DNS 的 UDP 53 端口：把「自定义域名」以及 lanpage.lan / lanpage.local / lan.home 解析到这台手机的局域网 IP；其他域名原样转发到上游 DNS，不影响正常上网。</small>
+            </span>
+          </label>
+          <label class="field">
+            <span>DNS 监听端口（默认 53；部分手机若提示无法监听，可改成 5353——但普通设备的 DNS 设置只能连标准 53 端口）</span>
+            <input id="dnsPort" type="number" inputmode="numeric" min="1" max="65535" placeholder="53">
+          </label>
+          <label class="field">
+            <span>上游 DNS（其他域名转发到这里，逗号分隔，最多 4 个；留空使用 223.5.5.5, 119.29.29.29）</span>
+            <input id="dnsUpstream" type="text" placeholder="223.5.5.5, 119.29.29.29">
+          </label>
+          <p class="hint">用法：开启后，把要访问的设备（手机 / 电脑）的 Wi‑Fi DNS 改成这台手机的 IP（例如 <code>192.168.1.12</code>），再在浏览器输入自定义域名就会打开这台手机上的轻页。iPhone：Wi‑Fi → 配置 DNS → 手动；Android：Wi‑Fi → 修改网络 → IP 设置（或私人 DNS 不适用，请用静态 DNS）；Windows：网卡属性 → IPv4 → 使用下面的 DNS 地址。只对「自定义域名」里填写的名字本身生效（如 aiuse.ai 生效，www.aiuse.ai 需另外填写）。</p>
+          <p id="dnsPublicHint" class="hint" hidden></p>
+          <p id="dnsError" class="error" hidden></p>
+          <div class="actions-row">
+            <button id="dnsSaveBtn" class="btn btn-primary" type="submit">保存 DNS 设置</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ---------- 设置 ---------- -->
+    <section id="panel-deploy" class="panel" role="tabpanel">
+      <div class="card" id="deployAccountCard">
+        <div class="card-head">
+          <h2>公开部署（GitHub Pages / Cloudflare Pages / Netlify）</h2>
+          <span id="deployAccountPill" class="pill pill-plain">未连接</span>
+        </div>
+        <p class="hint">局域网链接只能在同一个 Wi‑Fi 下访问；连接下面任一平台账号后，可以把站点一键上传为<strong>公网任何人都能打开</strong>的网站，部署完直接给出链接，可复制或打开。令牌只保存在这台手机 App 的私有目录，不会回显到网页、审计日志或备份里。</p>
+        <label class="field">
+          <span>选择要连接的部署平台</span>
+          <select id="deployProvider">
+            <option value="github">GitHub Pages（链接：https://用户名.github.io/仓库名/）</option>
+            <option value="cloudflare">Cloudflare Pages（链接：https://项目名.pages.dev/，国内访问通常较快）</option>
+            <option value="netlify">Netlify（链接：https://站点名.netlify.app/）</option>
+          </select>
+        </label>
+        <p class="hint" id="deployProviderDesc"></p>
+        <div id="deployAccountBox" class="simple-list"></div>
+        <form id="deployConnectForm" class="form" autocomplete="off">
+          <label class="field" id="deployTokenField">
+            <span id="deployTokenLabel">访问令牌（API Token）</span>
+            <input id="deployToken" type="password" autocomplete="new-password" placeholder="粘贴访问令牌">
+          </label>
+          <label class="field" id="deployAccountIdField" hidden>
+            <span>Cloudflare Account ID（可选）</span>
+            <input id="deployAccountId" type="text" autocomplete="off" placeholder="留空则自动使用令牌里的第一个账户">
+          </label>
+          <p class="hint" id="deployTokenHint"></p>
+          <p id="deployError" class="error" hidden></p>
+          <div class="actions-row">
+            <a id="deployTokenLink" class="btn btn-ghost" href="https://github.com/settings/tokens/new?scopes=repo&description=LanPage" target="_blank" rel="noopener">打开 GitHub 生成令牌</a>
+            <button id="deployConnectBtn" class="btn btn-primary" type="submit">验证并连接</button>
+            <button id="deployDisconnectBtn" class="btn btn-danger" type="button" hidden>断开连接</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="deployUploadCard">
+        <div class="card-head">
+          <h2>一键部署站点</h2>
+          <span class="pill pill-soft" id="deployLatestPill">未部署</span>
+        </div>
+        <form id="deployForm" class="form" autocomplete="off" novalidate>
+          <label class="field">
+            <span>选择要部署的站点</span>
+            <select id="deploySite"></select>
+          </label>
+          <label class="field">
+            <span id="deployTargetLabel">仓库名（默认“站点路径-site”；同名的轻页仓库会更新为新版本，不会覆盖别人的仓库）</span>
+            <input id="deployRepo" type="text" autocomplete="off" placeholder="例如 my-site">
+          </label>
+          <label class="field">
+            <span>提交说明（可选）</span>
+            <input id="deployMessage" type="text" placeholder="Deploy from LanPage">
+          </label>
+          <label class="switch-row" id="deployPrivateRow">
+            <input id="deployPrivate" type="checkbox">
+            <span class="switch"></span>
+            <span class="switch-text">
+              <strong>部署为私有仓库</strong>
+              <small>默认关闭（公开仓库，免费）。GitHub Pages 在私有仓库上通常需要 GitHub Pro 等付费套餐；公开仓库的站点任何人都能访问。</small>
+            </span>
+          </label>
+          <p class="hint" id="deployUploadHint">每次部署都是完整快照：隐藏文件（.git、.env 等）和密钥文件不会上传；单文件 ≤ 20MB、总共 ≤ 45MB、最多 1500 个文件。首次部署后通常 1–3 分钟生效。</p>
+          <p id="deployUploadError" class="error" hidden></p>
+          <div class="actions-row">
+            <button id="deployBtn" class="btn btn-primary" type="submit">一键上传并部署</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" id="deployHistoryCard">
+        <div class="card-head">
+          <h2>部署记录</h2>
+          <span class="pill pill-soft" id="deployHistoryCount">0</span>
+        </div>
+        <div id="deployHistory" class="simple-list"><p class="hint">还没有部署记录。</p></div>
+      </div>
+    </section>
+
+    <!-- ---------- 网络工具 ---------- -->
+    <section id="panel-tools" class="panel" role="tabpanel">
+      <div class="card">
+        <div class="card-head">
+          <h2>局域网测速工具</h2>
+          <span id="toolsSpeedState" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint">测速页会在当前浏览器（客户端）与运行轻页的这台机器（服务器）之间测试「下载 + 上传」真实速度，并支持 Mbps / MB/s / Gbps / GB/s / KB/s 单位随时切换。上传测速数据只在内存中读取，不写入磁盘。</p>
+        <div class="actions-row">
+          <a id="toolsSpeedLink" class="btn btn-primary" href="/speedtest" target="_blank" rel="noopener">打开测速页 /speedtest</a>
+          <button id="toolsSpeedEnableBtn" class="btn btn-soft" type="button">一键开启测速页</button>
+          <button id="toolsSpeedDisableBtn" class="btn btn-ghost" type="button">关闭测速页</button>
+        </div>
+        <p id="toolsSpeedHint" class="hint"></p>
+      </div>
+      <div class="card" id="nasCard">
+        <div class="card-head">
+          <h2>NAS 模式 · 局域网文件服务器</h2>
+          <span id="nasState" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint">把手机 / 电脑当作局域网 NAS：开启后会在本机创建共享文件夹 <code>NAS</code>，同一 Wi‑Fi 下的设备打开 <code>/nas/</code> 用后台账号密码登录，即可浏览、上传、下载文件，并支持在线预览（图片/音频/视频/压缩包）与哈希校验。仅限局域网访问，公网 IP 会被拒绝；管理员可新建/改名/删除，普通用户仅可浏览、下载、上传。</p>
+        <p class="hint">共享文件夹：<code id="nasFolderPath">—</code> · 访问地址：<a id="nasLink" href="/nas/" target="_blank" rel="noopener">/nas/</a></p>
+        <div class="actions-row">
+          <button id="nasEnableBtn" class="btn btn-primary" type="button">开启 NAS 模式</button>
+          <button id="nasDisableBtn" class="btn btn-ghost" type="button">关闭 NAS 模式</button>
+          <button id="nasCopyBtn" class="btn btn-ghost" type="button">复制 /nas/ 地址</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2>IP 通道与端口检测</h2>
+          <span class="muted">本机各网卡 IP × 常见端口</span>
+        </div>
+        <p class="hint">检测每个本机 IP 的常见端口（80、443、8080、8443 与当前服务端口）是否开放、是否为轻页服务，并判断「只输入 IP、不带端口号（80 端口）」能否直接访问。可额外填写要检测的端口（逗号分隔，最多 12 个）。</p>
+        <div class="toolbar">
+          <input id="netdiagPorts" class="search-input" type="text" placeholder="额外检测端口，例如 80, 8080, 9000">
+          <button id="netdiagRunBtn" class="btn btn-primary" type="button">开始检测</button>
+        </div>
+        <div id="netdiagResult" class="simple-list"><div class="empty">点击「开始检测」查看结果。</div></div>
+      </div>
+
+      <!-- 3.2.0 防火墙 -->
+      <div class="card" id="firewallCard">
+        <div class="card-head">
+          <h2>防火墙 · 防 DDoS / 恶意扫描</h2>
+          <span id="firewallState" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint">应用层防护：限制单个 IP 的请求频率与新建连接频率、限制全站并发连接、拦截常见扫描/路径穿越路径；60 秒内连续触发 3 次会自动临时封禁该 IP。本机回环（127.0.0.1）始终放行，避免把自己锁在外面。它不能替代路由器或系统防火墙，真正的 SYN Flood 等链路层攻击仍需在网络设备上处理。</p>
+        <div class="fw-metrics">
+          <div class="live-metric"><span>已拦截总数</span><b id="fwStatBlocked">—</b></div>
+          <div class="live-metric"><span>请求洪水</span><b id="fwStatRate">—</b></div>
+          <div class="live-metric"><span>连接洪水</span><b id="fwStatConn">—</b></div>
+          <div class="live-metric"><span>恶意扫描</span><b id="fwStatScan">—</b></div>
+          <div class="live-metric"><span>并发超限</span><b id="fwStatMax">—</b></div>
+          <div class="live-metric"><span>自动封禁</span><b id="fwStatBan">—</b></div>
+          <div class="live-metric"><span>当前并发连接</span><b id="fwStatActive">—</b></div>
+          <div class="live-metric"><span>封禁中 IP</span><b id="fwStatBans">—</b></div>
+        </div>
+        <div class="form-grid fw-form" style="margin-top:12px">
+          <label class="field field-check" style="align-self:end;min-height:40px">
+            <input id="fwEnabled" type="checkbox">
+            <span>启用应用层防火墙</span>
+          </label>
+          <label class="field">
+            <span>单 IP 每 10 秒请求上限（20–5000）</span>
+            <input id="fwReq" type="number" inputmode="numeric" min="20" max="5000" step="10" placeholder="240">
+          </label>
+          <label class="field">
+            <span>单 IP 每 10 秒新建连接上限（10–2000）</span>
+            <input id="fwConn" type="number" inputmode="numeric" min="10" max="2000" step="10" placeholder="120">
+          </label>
+          <label class="field">
+            <span>全站并发连接上限（32–4096）</span>
+            <input id="fwMaxConn" type="number" inputmode="numeric" min="32" max="4096" step="16" placeholder="512">
+          </label>
+          <label class="field">
+            <span>自动封禁时长（分钟，1–1440）</span>
+            <input id="fwBanMin" type="number" inputmode="numeric" min="1" max="1440" placeholder="10">
+          </label>
+        </div>
+        <div class="actions-row">
+          <button id="fwSaveBtn" class="btn btn-primary" type="button">保存防火墙设置</button>
+          <button id="fwRefreshBtn" class="btn btn-ghost" type="button">刷新状态</button>
+          <button id="fwClearBtn" class="btn btn-ghost" type="button">清空拦截事件</button>
+        </div>
+        <p id="firewallMsg" class="hint"></p>
+        <h3 class="tools-subhead">当前封禁的 IP</h3>
+        <div id="fwBans" class="simple-list"><div class="empty">暂无封禁记录。</div></div>
+        <h3 class="tools-subhead">最近拦截事件（最多 240 条）</h3>
+        <div id="fwEvents" class="simple-list"><div class="empty">暂无拦截事件。</div></div>
+      </div>
+
+      <!-- 3.2.0 被 Ping 监测（入站 ICMP）+ 主动 Ping 测试 -->
+      <div class="card" id="pingCard">
+        <div class="card-head">
+          <h2>被 Ping 监测 · 谁在 Ping 本机</h2>
+          <span id="pingMonitorState" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint"><strong>当同一局域网的其他设备 ping 本机 IP 时</strong>，这里会记录是谁在 ping：来源 IP、目标 IP、包大小、ICMP 标识符与序号、到达时间；连续 ping（8 秒内同来源同目标）自动合并成一条并显示次数。页面每 2 秒自动刷新，无需手动点刷新。</p>
+        <p class="hint">入站 ICMP 由系统内核处理，普通程序看不到，需要抓包权限：<strong>Windows</strong> 点下方「以管理员权限启用监听」并在 UAC 弹窗点「是」（或直接以管理员身份运行本程序）；<strong>Linux/macOS</strong> 需安装 <code>tcpdump</code>，桌面环境可点「以管理员权限启用监听」弹出授权框，或命令行用 <code>sudo ./lanpage serve</code>；Android 除 root 外通常不可用，会显示原因。</p>
+        <div class="ping-block-box" id="pingBlockBox">
+          <div class="ping-block-head">
+            <strong>阻止其他设备 Ping 本机</strong>
+            <span id="pingBlockState" class="pill pill-soft">—</span>
+          </div>
+          <p id="pingBlockMsg" class="hint">类似系统防火墙：收到别人 ping 本机就直接拒绝（对方显示请求超时）。默认开启，随时可以在这里手动关闭。</p>
+          <label class="ping-block-switch">
+            <input id="pingBlockToggle" type="checkbox">
+            <span>开启「阻止其他设备 Ping 本机」</span>
+          </label>
+        </div>
+        <p id="pingMonitorMsg" class="hint">—</p>
+        <div class="actions-row">
+          <button id="pingElevateBtn" class="btn btn-primary" type="button" hidden>以管理员权限启用监听</button>
+          <button id="pingRestartBtn" class="btn btn-ghost" type="button">重启监听</button>
+          <button id="pingStopBtn" class="btn btn-ghost" type="button">停止监听</button>
+          <button id="pingRefreshBtn" class="btn btn-ghost" type="button">刷新</button>
+          <button id="pingClearBtn" class="btn btn-ghost" type="button">清空全部日志</button>
+        </div>
+        <p class="hint">说明：对方设备屏幕上那句「来自 xx 的回复…」文字在对方设备本地，本机无法读取；本机记录的是实际收到的 ICMP Echo Request 解码内容，并注明系统已自动回复 Echo Reply。</p>
+        <h3 class="tools-subhead">谁在 Ping 本机（入站 ICMP 记录）</h3>
+        <div id="pingInboundList" class="simple-list"><div class="empty">还没有收到别人 ping 本机的记录。先确认上方监听状态为「正在监听入站 Ping」。</div></div>
+
+        <h3 class="tools-subhead">主动 Ping 测试（本机 → 目标）</h3>
+        <p class="hint">这里用于本机主动去 ping 别的设备，显示最小/平均/最大/抖动/TTL/丢包与完整原始 ping 文本；日志会记下操作账号与来源 IP。</p>
+        <div class="form-grid">
+          <label class="field">
+            <span>Ping 目标（IP 或域名）</span>
+            <input id="pingTarget" type="text" placeholder="例如 192.168.1.1 或 www.baidu.com" maxlength="253" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>次数（1–10）</span>
+            <input id="pingCount" type="number" inputmode="numeric" min="1" max="10" value="4">
+          </label>
+        </div>
+        <div class="actions-row">
+          <button id="pingRunBtn" class="btn btn-primary" type="button">开始 Ping</button>
+        </div>
+        <div id="pingResult" class="ping-result" hidden></div>
+        <h3 class="tools-subhead">本机发起的 Ping 日志（最多 240 条）</h3>
+        <div id="pingLogs" class="simple-list"><div class="empty">还没有本机发起的 Ping 记录。</div></div>
+      </div>
+
+      <!-- 3.2.0 局域网测距 -->
+      <div class="card" id="distanceCard">
+        <div class="card-head">
+          <h2>局域网设备测距（RTT 物理公式）</h2>
+          <span id="distanceState" class="pill pill-soft">—</span>
+        </div>
+        <p class="hint"><strong>物理模型：</strong>单程传播时间 <code>t = (RTT最小 − 固定开销基线) ÷ 2</code>，距离 <code>d = 信号速度 v × t</code>；网线/光纤中信号约 2.0×10⁸ m/s，Wi‑Fi 空气中约 2.9979×10⁸ m/s。</p>
+        <p class="hint"><strong>诚实说明：</strong>普通 ping 的 RTT 绝大部分是协议栈、网卡、Wi‑Fi 排队耗时（10 米网线的真实传播时间只有约 0.00005 ms），所以只靠 RTT 得不到「米级准确距离」。本工具输出公式估算值、由抖动折算的误差 ±、光速上限（即使零开销距离也不可能超过它）和置信度；当抖动 ≥ 传播延迟时直接标为「无法分辨」。真正的米级定位需要 Wi‑Fi RTT（802.11mc）、UWB 或双端 AR 协作——单端摄像头/VR 无法知道另一台设备的位置。仅支持同一局域网地址，公网 IP 一律拒绝。</p>
+        <div class="form-grid">
+          <label class="field">
+            <span>目标局域网 IP（可从下拉选最近访问过的设备）</span>
+            <input id="distanceIp" type="text" list="distanceIpList" placeholder="例如 192.168.1.20，或 127.0.0.1 测本机（0 米）" maxlength="45" autocomplete="off">
+            <datalist id="distanceIpList"></datalist>
+          </label>
+          <label class="field">
+            <span>链路介质</span>
+            <select id="distanceMedium">
+              <option value="wifi">Wi‑Fi / 空气（约 1.0c，299792458 m/s）</option>
+              <option value="copper">网线 / 双绞线（约 0.67c，2.0×10⁸ m/s）</option>
+              <option value="fiber">光纤（约 0.67c，2.0×10⁸ m/s）</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>固定开销基线（ms，可填本机回环 RTT 校准，默认 0）</span>
+            <input id="distanceBaseline" type="number" inputmode="decimal" min="0" max="1000" step="0.01" value="0">
+          </label>
+          <label class="field">
+            <span>Ping 次数（2–10，用于计算抖动）</span>
+            <input id="distanceCount" type="number" inputmode="numeric" min="2" max="10" value="6">
+          </label>
+        </div>
+        <div class="actions-row">
+          <button id="distanceRunBtn" class="btn btn-primary" type="button">开始测量</button>
+          <button id="distanceLocalBtn" class="btn btn-ghost" type="button">用本机 127.0.0.1 测（0 米）</button>
+        </div>
+        <div id="distanceResult" class="distance-result"><div class="empty">填写局域网内另一台设备的 IP，点击「开始测量」。</div></div>
+      </div>
+    </section>
+
+    <section id="panel-settings" class="panel" role="tabpanel">
+      <form id="serverForm" class="card form" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>服务与监听</h2>
+          <span class="muted">修改端口/监听地址后自动重启</span>
+        </div>
+        <label class="field">
+          <span>HTTP 访问端口（1024–65535）</span>
+          <input id="serverPort" type="number" inputmode="numeric" min="1024" max="65535" placeholder="8080">
+        </label>
+        <div class="field">
+          <span>监听 IP 地址</span>
+          <div id="bindOptions" class="radio-list"></div>
+        </div>
+        <label class="field">
+          <span>手动指定 IP（仅在上方选择“手动指定 IP…”时生效）</span>
+          <input id="manualIpInput" type="text" placeholder="例如 192.168.1.23">
+        </label>
+        <p id="serverError" class="error" hidden></p>
+        <div class="actions-row">
+          <button id="serverSaveBtn" class="btn btn-primary" type="submit">保存服务设置</button>
+        </div>
+      </form>
+
+      <form id="portalForm" class="card form" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>门户外观</h2>
+          <span class="muted">首页的标题、公告、页脚与主题色</span>
+        </div>
+        <label class="field">
+          <span>门户标题（1–40 字符）</span>
+          <input id="portalTitle" type="text" maxlength="40">
+        </label>
+        <label class="field">
+          <span>门户副标题（最多 80 字符，可留空）</span>
+          <input id="portalSubtitle" type="text" maxlength="80">
+        </label>
+        <label class="field">
+          <span>门户公告（最多 200 字符，可留空）</span>
+          <textarea id="portalAnnouncement" rows="2" maxlength="200" placeholder="例如：今晚 22:00 后维护"></textarea>
+        </label>
+        <label class="field">
+          <span>门户页脚（最多 80 字符，可留空）</span>
+          <input id="portalFooter" type="text" maxlength="80" placeholder="例如：家里的小站 · 请勿外传">
+        </label>
+        <label class="field">
+          <span>门户主题色</span>
+          <select id="portalTheme">
+            <option value="green">松绿（默认）</option>
+            <option value="indigo">靛蓝</option>
+            <option value="brick">砖红</option>
+            <option value="amber">琥珀</option>
+          </select>
+        </label>
+        <label class="switch-row">
+          <input id="portalEnabled" type="checkbox">
+          <span class="switch"></span>
+          <span class="switch-text">
+            <strong>启用站点门户首页</strong>
+            <small>关闭后访问根路径显示 404，仍可直接访问各站点路径。</small>
+          </span>
+        </label>
+        <label class="switch-row">
+          <input id="directoryListing" type="checkbox">
+          <span class="switch"></span>
+          <span class="switch-text">
+            <strong>允许显示目录文件列表</strong>
+            <small>站点没有默认入口时显示文件列表；关闭后只显示门户卡片。</small>
+          </span>
+        </label>
+        <p id="portalError" class="error" hidden></p>
+        <div class="actions-row">
+          <button id="portalSaveBtn" class="btn btn-primary" type="submit">保存门户与外观</button>
+        </div>
+      </form>
+
+      <form id="advancedForm" class="card form" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>高级设置</h2>
+          <span class="muted">启动方式 / 限速 / 登录安全</span>
+        </div>
+        <label class="field">
+          <span>打开 App 时的启动方式</span>
+          <select id="startupMode">
+            <option value="auto">自动启动</option>
+            <option value="confirm">先设置再启动（默认）</option>
+            <option value="manual">仅手动启动</option>
+          </select>
+        </label>
+        <div class="form-grid">
+          <label class="field">
+            <span>每 IP 每分钟请求上限（0=不限，0–600）</span>
+            <input id="globalRateLimit" type="number" min="0" max="600">
+          </label>
+          <label class="field">
+            <span>数据接口每 IP 每分钟写入上限（0=不限，0–600）</span>
+            <input id="storeWriteLimit" type="number" min="0" max="600">
+          </label>
+          <label class="field">
+            <span>后台登录失败锁定次数（3–10）</span>
+            <input id="loginMaxFails" type="number" min="3" max="10">
+          </label>
+          <label class="field">
+            <span>登录锁定时长（1–30 分钟）</span>
+            <input id="loginLockMinutes" type="number" min="1" max="30">
+          </label>
+          <label class="field">
+            <span>后台会话超时（15–720 分钟）</span>
+            <input id="sessionTimeoutMinutes" type="number" min="15" max="720">
+          </label>
+          <label class="field">
+            <span>访问日志保留条数（50–2000）</span>
+            <input id="logLimitInput" type="number" min="50" max="2000" step="50">
+          </label>
+        </div>
+        <label class="switch-row">
+          <input id="frameProtect" type="checkbox">
+          <span class="switch"></span>
+          <span class="switch-text">
+            <strong>禁止其他网站用 iframe 嵌入</strong>
+            <small>为站点响应加上 X-Frame-Options: SAMEORIGIN。</small>
+          </span>
+        </label>
+        <div class="card-head" style="margin-top:6px"><h2>性能与运维（2.4.0）</h2><span class="muted">连接 / 缓存 / 自动停止 / 告警</span></div>
+        <div class="form-grid">
+          <label class="field"><span>工作线程数（4–32，默认 8；改后自动重启）</span><input id="workerThreads" type="number" min="4" max="32"></label>
+          <label class="field"><span>单 IP 并发连接上限（0=不限，0–64）</span><input id="maxConnPerIp" type="number" min="0" max="64"></label>
+          <label class="field"><span>日志保留天数（0=永久，最多 365 天）</span><input id="logKeepDays" type="number" min="0" max="365"></label>
+          <label class="field"><span>免限速 IP（逗号分隔，最多 20 条，如 192.168.1.5）</span><input id="rateLimitExempt" type="text" maxlength="300" placeholder="192.168.1.5, 192.168.1.*"></label>
+          <label class="field"><span>自动封禁阈值（1 分钟内 4xx 次数，5–200）</span><input id="autoBanThreshold" type="number" min="5" max="200"></label>
+          <label class="field"><span>自动封禁时长（1–1440 分钟）</span><input id="autoBanMinutes" type="number" min="1" max="1440"></label>
+          <label class="field"><span>每日定时停止服务（HH:mm，留空=不启用）</span><input id="dailyStopTime" type="text" maxlength="5" placeholder="23:30"></label>
+          <label class="field"><span>空闲自动停止（分钟，0=不启用）</span><input id="idleStopMinutes" type="number" min="0" max="1440"></label>
+          <label class="field"><span>低存储告警阈值（MB，0=不提醒）</span><input id="lowSpaceMb" type="number" min="0" max="102400"></label>
+        </div>
+        <div class="adv-grid">
+          <label class="field-check"><input id="speedtestEnabled" type="checkbox"> 开启 /speedtest 局域网测速页</label>
+          <label class="field-check"><input id="healthzEnabled" type="checkbox"> 开启 /healthz 健康检查</label>
+          <label class="field-check"><input id="autoBanEnabled" type="checkbox"> 自动临时封禁高频错误请求 IP</label>
+        </div>
+        <div class="card-head" style="margin-top:6px"><h2>安全 / 访问 / 运维（2.5.0）</h2><span class="muted">白名单 / 维护模式 / 限速 / 备份 / 主题色</span></div>
+        <div class="form-grid">
+          <label class="field"><span>后台访问 IP 白名单（逗号分隔，最多 20 条；留空=不限制；本机始终允许）</span><input id="adminAllowlist" type="text" maxlength="300" placeholder="192.168.1.10, 192.168.1.*"></label>
+          <label class="field"><span>单连接限速（KB/s，0=不限，最大 1000000）</span><input id="bandwidthKbps" type="number" min="0" max="1000000"></label>
+          <label class="field"><span>每 IP 每日请求上限（0=不限，最大 1000000）</span><input id="dailyIpLimit" type="number" min="0" max="1000000"></label>
+          <label class="field"><span>自动备份时间（HH:mm，配合下方「每日自动备份」）</span><input id="backupTime" type="text" maxlength="5" placeholder="03:00"></label>
+          <label class="field"><span>自动备份保留份数（1–30）</span><input id="backupKeep" type="number" min="1" max="30"></label>
+          <label class="field"><span>门户自定义主色（#RRGGBB，留空使用配色方案）</span><input id="portalAccent" type="text" maxlength="7" placeholder="#1E6B58"></label>
+        </div>
+        <label class="field"><span>全局维护模式提示文案（最多 200 字符）</span><input id="globalMaintenanceMsg" type="text" maxlength="200" placeholder="例如：今晚升级路由器，稍后恢复"></label>
+        <label class="field"><span>UA 黑名单关键字（每行一个或逗号分隔，最多 30 个；命中即 403，如 Bytespider）</span><textarea id="uaBlocklist" rows="2" placeholder="python-requests&#10;scrapy"></textarea></label>
+        <label class="field"><span>全局额外响应头（每行“名称: 值”，最多 5 条；对所有响应生效）</span><textarea id="globalHeaders" rows="2" placeholder="Cross-Origin-Resource-Policy: same-site"></textarea></label>
+        <div class="adv-grid">
+          <label class="field-check"><input id="globalMaintenance" type="checkbox"> 开启全局维护模式（访客名单、通行券与本机豁免）</label>
+          <label class="field-check"><input id="sensitiveGuard" type="checkbox"> 拦截 .git / .env / 私钥等敏感文件（404）</label>
+          <label class="field-check"><input id="strictMethods" type="checkbox"> 严格方法校验（异常方法计入封禁与日志）</label>
+          <label class="field-check"><input id="logNoUa" type="checkbox"> 访问日志不记录 User-Agent（隐私）</label>
+          <label class="field-check"><input id="backupEnabled" type="checkbox"> 每日自动备份</label>
+        </div>
+        <p id="advError" class="error" hidden></p>
+        <div class="actions-row">
+          <button id="advSaveBtn" class="btn btn-primary" type="submit">保存高级设置</button>
+          <button id="advResetBtn" class="btn btn-ghost" type="button">恢复高级设置默认值</button>
+        </div>
+      </form>
+
+      <form id="accountForm" class="card form" autocomplete="off" novalidate>
+        <div class="card-head">
+          <h2>主管理员账号与密码（可自定义用户名）</h2>
+          <span class="muted">网页端需再次验证当前密码</span>
+        </div>
+        <p class="hint">在手机 App 里改密不需要旧密码；在网页端改密必须先输入当前密码验证本人身份。保存后所有已登录设备都会退出，需要用新密码重新登录。</p>
+        <label class="field">
+          <span>当前密码（必填，用于验证身份）</span>
+          <input id="accountCurrent" type="password" maxlength="64" autocomplete="current-password" placeholder="输入当前后台密码">
+        </label>
+        <label class="field">
+          <span>主管理员用户名（2–24 位字母、数字、点、下划线或短横线；可自定义，不再固定 admin）</span>
+          <input id="accountUser" type="text" maxlength="24" autocomplete="username" placeholder="例如 admin 或 你的名字">
+        </label>
+        <label class="field">
+          <span>新密码（4–32 位可见字符，不含空格；建议混合大小写、数字与符号；留空表示不修改密码）</span>
+          <input id="accountPass" type="password" maxlength="32" autocomplete="new-password" placeholder="留空表示不修改密码">
+        </label>
+        <div id="passStrength" class="strength"></div>
+        <label class="field">
+          <span>再次输入新密码</span>
+          <input id="accountPass2" type="password" maxlength="32" autocomplete="new-password" placeholder="再输入一次">
+        </label>
+        <p id="accountError" class="error" hidden></p>
+        <div class="actions-row">
+          <button id="accountSaveBtn" class="btn btn-primary" type="submit">验证并保存账号设置</button>
+        </div>
+      </form>
+
+
+      <div class="card" id="accountsCard">
+        <div class="card-head">
+          <h2>后台账号管理（多账号 + 角色）</h2>
+          <span class="muted">管理员 / 普通用户（只读）</span>
+        </div>
+        <p class="hint">可以添加多个后台账号并指定角色：「管理员」拥有全部权限；「普通用户」为只读账号，只能查看后台页面，不能修改任何设置、站点、账号或执行部署。主管理员账号可在上方表单里自定义用户名与密码。</p>
+        <div id="accountsList" class="simple-list"><div class="empty">正在加载账号…</div></div>
+        <div class="form-grid" style="margin-top:12px">
+          <label class="field"><span>用户名（2–24 位字母、数字、_ . -）</span><input id="newAcctUser" type="text" maxlength="24" autocomplete="off" placeholder="例如 bob"></label>
+          <label class="field"><span>初始密码（4–32 位可见字符，不含空格）</span><input id="newAcctPass" type="password" maxlength="32" autocomplete="new-password" placeholder="设置初始密码"></label>
+          <label class="field"><span>角色</span><select id="newAcctRole"><option value="user">普通用户（只读）</option><option value="admin">管理员（全部权限）</option></select></label>
+        </div>
+        <p id="accountsError" class="error" hidden></p>
+        <div class="actions-row">
+          <button id="accountsAddBtn" class="btn btn-primary" type="button">添加账号</button>
+        </div>
+      </div>
+
+      <div class="card danger-card">
+        <div class="card-head"><h2>停止服务</h2></div>
+        <p class="hint">停止后所有站点、管理后台都无法访问，需要回到手机 App 里重新启动；手机 App 前台通知也会同时消失。</p>
+        <div class="actions-row">
+          <button id="stopBtn" class="btn btn-danger" type="button">停止局域网服务</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>轻页 LanPage · 手机上的本地网页小站</span>
+    <span id="footVersion"></span>
+  </footer>
+
+  <!-- 手机端底部导航（桌面端隐藏；窗口缩窄时自动切换为手机 UI） -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav" aria-label="手机端导航">
+    <button type="button" data-mtab="overview"><span>🏠</span><em>概览</em></button>
+    <button type="button" data-mtab="sites"><span>🗂</span><em>站点</em></button>
+    <button type="button" data-mtab="tools"><span>🛠</span><em>网络工具</em></button>
+    <button type="button" data-mtab="settings"><span>⚙️</span><em>设置</em></button>
+    <button type="button" id="mobileMoreBtn"><span>☰</span><em>更多</em></button>
+  </nav>
+</div>
+
+<!-- 手机端抽屉菜单（全部后台栏目） -->
+<div id="mobileDrawer" class="mobile-drawer" hidden>
+  <div class="mobile-drawer-backdrop" data-mobile-close="1"></div>
+  <aside class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="后台全部栏目">
+    <div class="mobile-drawer-head">
+      <div class="brand brand-small"><span class="brand-mark">&lt;/&gt;</span><div class="brand-text"><strong>轻页 <span class="brand-en">LANPAGE</span></strong><em>管理后台</em></div></div>
+      <button id="mobileDrawerClose" class="btn btn-ghost btn-sm" type="button">关闭</button>
+    </div>
+    <div id="mobileDrawerUser" class="mobile-drawer-user"></div>
+    <div id="mobileDrawerTabs" class="drawer-tabs"></div>
+    <button id="mobileDrawerLogout" class="btn btn-ghost btn-block" type="button">退出登录</button>
+  </aside>
+</div>
+
+<!-- ============ 服务已停止 ============ -->
+<main id="stoppedView" class="login-wrap" hidden>
+  <section class="login-card stopped-card">
+    <div class="brand">
+      <span class="brand-mark" style="background:#F3E7E0;color:#A24B35">&lt;/&gt;</span>
+      <div>
+        <h1>服务已停止</h1>
+        <p class="brand-sub">手机上的局域网小站已经关闭</p>
+      </div>
+    </div>
+    <p class="hint">想继续共享网页，请打开手机上的「轻页」App，点「启动局域网共享」。如果是刚在网页里改了端口，请用新端口访问；也可以点下面的按钮重新连接后台。</p>
+    <button id="retryConnectBtn" class="btn btn-primary btn-block" type="button">重新连接后台</button>
+    <p id="retryHint" class="muted" hidden></p>
+  </section>
+</main>
+
+<!-- ============ 弹窗与提示 ============ -->
+<div id="modalRoot" class="modal-root" hidden>
+  <div id="modalBackdrop" class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <h3 id="modalTitle"></h3>
+    <div id="modalBody" class="modal-body"></div>
+    <p id="modalError" class="error" hidden></p>
+    <div id="modalActions" class="modal-actions"></div>
+  </div>
+</div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/admin/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — de — Deutsch
+概览	Übersicht
+站点	Websites
+设置	Einstellungen
+日志	Protokolle
+一键部署	Ein-Klick-Bereitstellung
+启动服务	Dienst starten
+停止服务	Dienst stoppen
+重启	Neu starten
+刷新	Aktualisieren
+复制	Kopieren
+复制链接	Link kopieren
+打开	Öffnen
+打开管理后台	Admin öffnen
+保存设置	Einstellungen speichern
+语言	Sprache
+选择语言	Sprache wählen
+服务状态	Dienststatus
+运行中	Wird ausgeführt
+已停止	Gestoppt
+未启动	Nicht gestartet
+启动中…	Wird gestartet…
+站点门户	Site-Portal
+管理后台	Admin-Bereich
+管理员账号	Admin-Benutzername
+管理员密码	Admin-Passwort
+访问地址	Zugriffsadresse
+尚未启动	Noch nicht gestartet
+二维码	QR-Code
+网站站点	Websites
+监听端口	Listen-Port
+监听 IP	Listen-IP
+门户标题	Portal-Titel
+门户副标题	Portal-Untertitel
+部署平台	Bereitstellungsplattform
+访问令牌	Zugriffstoken
+连接	Verbinden
+断开	Trennen
+已连接	Verbunden
+未连接	Nicht verbunden
+取消	Abbrechen
+确定	OK
+保存	Speichern
+删除	Löschen
+状态	Status
+操作	Aktionen
+打开网站文件夹	Website-Ordner öffnen
+打开数据目录	Datenordner öffnen
+局域网访问地址	LAN-Zugriffsadresse
+常用设置	Allgemeine Einstellungen
+重启服务	Dienst neu starten
+主题	Design
+备份	Sicherung
+导入	Importieren
+导出	Exportieren
+访问设置	Zugriffseinstellungen
+● 运行中	● Läuft
+○ 已停止	○ Gestoppt
+启动局域网共享 →	LAN-Freigabe starten →
+停止共享	Freigabe stoppen
+轻页	轻页 LanPage
+桌面控制台	Desktop-Konsole
+站点门户（手机浏览器输入这个）	Site-Portal (im Handy-Browser eingeben)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Admin-Passwort (für die Anmeldung; gespeichert in 管理员密码.txt)
+显示	Anzeigen
+复制账号	Benutzernamen kopieren
+复制密码	Passwort kopieren
+复制密码并打开后台 →	Passwort kopieren und Admin öffnen →
+未检测到局域网网卡	Kein LAN-Netzwerkadapter gefunden
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Kein LAN-Netzwerkadapter gefunden. Prüfe WLAN oder Ethernet und klicke auf „Aktualisieren“.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	LAN-Zugriffsadressen (im Handy, Tablet oder anderen PC im selben WLAN/LAN öffnen)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Importierte Sites (Zeile doppelklicken zum Öffnen im Browser; weitere Aktionen im Reiter „Sites“)
+本地 HTTPS	Lokales HTTPS
+站点名称	Site-Name
+访问路径	Zugriffspfad
+入口文件	Einstiegsdatei
+文件目录	Ordner
+手机上的本地网页小站 · 多站点 + 管理后台	Kleine lokale Website auf dem Handy · Mehrere Sites + Admin
+启动后访问地址	Adresse nach dem Start
+复制地址	Adresse kopieren
+安全声明与免责声明	Sicherheits- und Haftungshinweis
+查看安全声明与免责声明	Sicherheits- und Haftungshinweis anzeigen
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Dieses Projekt wird „WIE BESEHEN“ ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Nutzen Sie es nur in rechtlich autorisierten Netzwerken und auf autorisierten Geräten; kein unbefugter Zugriff, keine Angriffe und keine Verletzung von Rechten Dritter. Risiken und Folgen trägt der Nutzer; im gesetzlich zulässigen Umfang haften Entwickler und Mitwirkende nicht. Vollständige Bedingungen siehe DISCLAIMER.md und SECURITY.md.

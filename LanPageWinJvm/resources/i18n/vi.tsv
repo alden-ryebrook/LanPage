@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — vi — Tiếng Việt
+概览	Tổng quan
+站点	Trang web
+设置	Cài đặt
+日志	Nhật ký
+一键部署	Triển khai một chạm
+启动服务	Khởi động dịch vụ
+停止服务	Dừng dịch vụ
+重启	Khởi động lại
+刷新	Làm mới
+复制	Sao chép
+复制链接	Sao chép liên kết
+打开	Mở
+打开管理后台	Mở trang quản trị
+保存设置	Lưu cài đặt
+语言	Ngôn ngữ
+选择语言	Chọn ngôn ngữ
+服务状态	Trạng thái dịch vụ
+运行中	Đang chạy
+已停止	Đã dừng
+未启动	Chưa khởi động
+启动中…	Đang khởi động…
+站点门户	Cổng trang web
+管理后台	Trang quản trị
+管理员账号	Tên quản trị viên
+管理员密码	Mật khẩu quản trị
+访问地址	Địa chỉ truy cập
+尚未启动	Chưa khởi động
+二维码	Mã QR
+网站站点	Trang web
+监听端口	Cổng lắng nghe
+监听 IP	IP lắng nghe
+门户标题	Tiêu đề cổng
+门户副标题	Phụ đề cổng
+部署平台	Nền tảng triển khai
+访问令牌	Mã truy cập
+连接	Kết nối
+断开	Ngắt kết nối
+已连接	Đã kết nối
+未连接	Chưa kết nối
+取消	Hủy
+确定	OK
+保存	Lưu
+删除	Xóa
+状态	Trạng thái
+操作	Thao tác
+打开网站文件夹	Mở thư mục trang web
+打开数据目录	Mở thư mục dữ liệu
+局域网访问地址	Địa chỉ truy cập LAN
+常用设置	Cài đặt chung
+重启服务	Khởi động lại dịch vụ
+主题	Giao diện
+备份	Sao lưu
+导入	Nhập
+导出	Xuất
+访问设置	Cài đặt truy cập
+● 运行中	● Đang chạy
+○ 已停止	○ Đã dừng
+启动局域网共享 →	Bắt đầu chia sẻ LAN →
+停止共享	Dừng chia sẻ
+轻页	轻页 LanPage
+桌面控制台	Bảng điều khiển máy tính
+站点门户（手机浏览器输入这个）	Cổng trang web (nhập vào trình duyệt điện thoại)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Mật khẩu quản trị (dùng để đăng nhập; lưu trong 管理员密码.txt)
+显示	Hiện
+复制账号	Sao chép tên đăng nhập
+复制密码	Sao chép mật khẩu
+复制密码并打开后台 →	Sao chép mật khẩu và mở quản trị →
+未检测到局域网网卡	Không tìm thấy card mạng LAN
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Không tìm thấy card mạng LAN. Hãy kiểm tra kết nối Wi‑Fi hoặc Ethernet rồi nhấn 「Làm mới」.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Địa chỉ truy cập LAN (mở trên điện thoại, máy tính bảng hoặc PC khác cùng Wi‑Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Trang đã nhập (nhấp đúp một dòng để mở trong trình duyệt; thao tác khác ở tab Trang web)
+本地 HTTPS	HTTPS cục bộ
+站点名称	Tên trang
+访问路径	Đường dẫn truy cập
+入口文件	Tệp vào
+文件目录	Thư mục
+手机上的本地网页小站 · 多站点 + 管理后台	Trang web cục bộ nhỏ trên điện thoại · Nhiều trang + quản trị
+启动后访问地址	Địa chỉ sau khi khởi động
+复制地址	Sao chép địa chỉ
+安全声明与免责声明	Thông báo an toàn & miễn trừ trách nhiệm
+查看安全声明与免责声明	Xem thông báo an toàn & miễn trừ trách nhiệm
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Dự án được cung cấp "NGUYÊN TRẠNG", không kèm bất kỳ bảo đảm rõ ràng hay ngụ ý nào. Chỉ sử dụng trên mạng và thiết bị mà bạn được phép hợp pháp; không dùng để truy cập trái phép, tấn công hoặc xâm phạm quyền của người khác. Người dùng tự chịu mọi rủi ro và hậu quả; trong phạm vi pháp luật cho phép, nhà phát triển và người đóng góp không chịu trách nhiệm. Xem DISCLAIMER.md và SECURITY.md để biết đầy đủ điều khoản.

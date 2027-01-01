@@ -1,0 +1,92 @@
+﻿轻页 LanPage · Linux 版 0.0.1
+局域网静态网站 + 网页管理后台（与手机版 0.0.1 / Windows 版功能持平）
+================================================================
+
+一、解压与启动
+--------------
+  tar -xzf LanPage-Linux-0.0.1.tar.gz
+  cd LanPage-Linux-0.0.1
+
+  ./lanpage-gui       图形界面版（需要桌面环境）
+  ./lanpage           命令行版；不带参数 = serve（启动服务）
+  ./lanpage help      查看全部命令
+
+命令行版常用命令（与 Windows 版 LanPage-CMD 相同）：
+  ./lanpage serve [-p 8080] [--data 目录] [-d 网站文件夹...]
+  ./lanpage status | urls | stop | sites
+  ./lanpage add <文件夹> [--name 名称]
+  ./lanpage remove <站点>
+  ./lanpage password [--reset]
+  ./lanpage accounts [list|add|role|passwd|delete]   多账号管理（管理员 / 普通用户只读）
+  ./lanpage import-demo chat|demo                    导入示例聊天室 / 示例网站
+  ./lanpage netdiag [--ports 80,443]                 各 IP 通道与端口检测（含不带端口号访问）
+  ./lanpage config --port 8080 --title 标题
+  ./lanpage deploy [list|connect ...|run ...|history|disconnect ...]
+  ./lanpage gui | version | help
+
+自带 Java 运行时（runtime/，Temurin JRE 21 Linux x64），不需要另外安装 Java。
+网站放在本目录的「网站」文件夹里（每个子文件夹 = 一个站点，含 index.html），
+启动时自动导入并同步；数据保存在「LanPage数据」目录。
+
+
+【0.0.1 新增（与手机版 / Windows 版一致）】
+  · 防火墙（防 DDoS / 恶意扫描）：后台「网络工具」可开关，配置单 IP 每 10 秒请求上限、新建连接上限、
+    全站并发上限、自动封禁时长；拦截常见扫描/路径穿越，60 秒内 3 次触发自动临时封禁；显示统计、封禁列表
+    （可解除）与最近 240 条事件；127.0.0.1 回环放行；普通用户只读。应用层防护，不替代 ufw/firewalld。
+  · 被 Ping 监测 · 谁在 Ping 本机（后台「网络工具」顶部）：同一局域网设备 ping 本机时记录来源 IP、目标、
+    包大小、ICMP id、序号、时间；8 秒内连续 ping 自动合并并显示次数；页面每 2 秒自动刷新；展示实际收到的
+    ICMP Echo Request 解码文本并注明系统已回复 Echo Reply（对方屏幕上的回复文字在对方设备上，本机读不到）。
+    入站监听需要 tcpdump + CAP_NET_RAW：sudo apt install tcpdump 后，桌面环境点「以管理员权限启用监听」
+    （经 pkexec 弹授权框），或用 root 运行 sudo ./lanpage serve / sudo ./lanpage-gui，或
+    sudo setcap cap_net_raw,cap_net_admin+ep "$PWD/runtime/bin/java" 后再启动（tcpdump 自身也需权限）。
+    无权限/未安装时界面明确显示原因，不影响其它功能。主动 Ping 测试与完整原始输出日志仍可用。
+  · 局域网设备测距：按 d = v × (RTT最小 − 基线) ÷ 2 计算，Wi-Fi 空气 v=299792458 m/s、网线/光纤 2.0×10⁸ m/s；
+    输出单程传播时间、抖动误差 ±、光速上限、置信度；抖动 ≥ 传播延迟时标「无法分辨」，结果仅数量级参考，
+    不是米级准确距离（普通 ping RTT 主要来自协议栈/网卡/Wi-Fi 排队）；米级需 Wi-Fi RTT / UWB / 双端 AR；
+    单端摄像头/VR 无法定位另一台设备；仅支持局域网 IP，公网 IP 返回 400。
+
+【0.0.1 新增（与手机版 / Windows 版一致）】
+  · 实时请求监视：后台「访问记录」顶部实时卡片，有设备正在获取文件 / 访问时 0.25～1.5 秒自适应刷新
+    （按实测 RTT 与轮询数据量计算）；显示正在获取列表（IP、网络类型、设备标签与型号、浏览器、访客名、UA、
+    路径、已发送字节、进度条、瞬时 / 平均速度、耗时）和最近完成 180 条；支持只看文件 / 下载、20/50/100 条、
+    暂停 / 继续、清空最近（普通用户只读不可清空）；链路距离按 RTT 估计网络等级（非物理米数）。
+
+【3.0.0 新增（与手机版 / Windows 版一致）】
+  · 在线查看器：图片图集、音频播放器（歌单/进度/音量/标签/封面）、视频边下边播、PDF、文本；
+    ZIP 压缩包只读查看（条目不能单独下载，可下载整包）；文件右键/⋯ 查 MD5 / SHA-1 / SHA-256；
+  · NAS 模式：后台「网络工具」开启后共享文件夹在程序目录 「NAS」（与 lanpage 同级），
+    访问 http://本机IP/nas/ 登录使用；管理员可新建/改名/删除，普通用户仅浏览/下载/上传；仅局域网可访问；
+  · 手机端后台界面：后台网页在 ≤760px 自动切换手机布局（底部导航 + 抽屉），窗口缩窄同样生效。
+
+二、80 端口（直接输 IP 不用端口号）
+----------------------------------
+Linux 普通用户不能监听 1024 以下端口：若用普通用户启动，80 端口失败会自动改用 8080
+（地址带 :8080）。想用纯 IP 访问，二选一：
+  1) 用 root 运行：sudo ./lanpage serve
+  2) 给自带 java 授权（只需一次）：
+     sudo setcap 'cap_net_bind_service=+ep' "$PWD/runtime/bin/java"
+     然后普通用户重新运行 ./lanpage serve 或 ./lanpage-gui
+
+三、功能（与手机版 / Windows 版相同）
+------------------------------------
+  · 多站点、门户页、访问记录、访问限制、HTTPS 自签名证书；
+  · 每站点自定义域名（通配 Host 路由）与绑定本机 IP；后台多账号（管理员/普通用户只读，主管理员可改名）；
+  · 网站测速（上传/下载、延迟、单位切换 Mbps/MB/s/Gbps/GB/s/KB/s）；IP/端口检测与不带端口号访问检测；
+  · 示例聊天室一键导入（保存聊天记录与用户信息）；
+  · 站点访问密码门 + 密码记录（成功/失败/被锁定、来源 IP、UA）；
+  · 一键部署到 GitHub Pages / Cloudflare Pages / Netlify，生成公网链接，可复制/打开；
+  · 本地 DNS（局域网域名，默认 UDP 53，可改端口与上游 DNS）；
+  · 图形界面：概览 / 站点 / 设置 / 一键部署 / 日志；「复制密码并打开后台」会复制密码并打开浏览器，
+    登录时需自己粘贴密码。
+
+四、防火墙提示
+--------------
+  ufw：  sudo ufw allow 80/tcp && sudo ufw allow 8080/tcp && sudo ufw allow 8443/tcp && sudo ufw allow 53/udp
+  firewalld： sudo firewall-cmd --permanent --add-port=80/tcp --add-port=8080/tcp --add-port=8443/tcp --add-port=53/udp && sudo firewall-cmd --reload
+
+五、注意
+--------
+  · 图形界面需要图形桌面（X11/Wayland，安装有 GTK/X11）；如果中文显示为方块，请安装中文字体：
+    sudo apt install fonts-noto-cjk   （或 dnf install google-noto-sans-cjk-fonts）
+  · 纯命令行版不需要桌面环境。
+  · 关闭图形窗口会停止服务；命令行版按 Ctrl+C 停止（或用 ./lanpage stop）。

@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — es — Español
+概览	Descripción general
+站点	Sitios
+设置	Configuración
+日志	Registros
+一键部署	Despliegue en un clic
+启动服务	Iniciar servicio
+停止服务	Detener servicio
+重启	Reiniciar
+刷新	Actualizar
+复制	Copiar
+复制链接	Copiar enlace
+打开	Abrir
+打开管理后台	Abrir panel de administración
+保存设置	Guardar configuración
+语言	Idioma
+选择语言	Elegir idioma
+服务状态	Estado del servicio
+运行中	En ejecución
+已停止	Detenido
+未启动	No iniciado
+启动中…	Iniciando…
+站点门户	Portal del sitio
+管理后台	Panel de administración
+管理员账号	Usuario administrador
+管理员密码	Contraseña de administrador
+访问地址	Dirección de acceso
+尚未启动	Aún no iniciado
+二维码	Código QR
+网站站点	Sitios web
+监听端口	Puerto de escucha
+监听 IP	IP de escucha
+门户标题	Título del portal
+门户副标题	Subtítulo del portal
+部署平台	Plataforma de despliegue
+访问令牌	Token de acceso
+连接	Conectar
+断开	Desconectar
+已连接	Conectado
+未连接	No conectado
+取消	Cancelar
+确定	Aceptar
+保存	Guardar
+删除	Eliminar
+状态	Estado
+操作	Acciones
+打开网站文件夹	Abrir carpeta de sitios web
+打开数据目录	Abrir carpeta de datos
+局域网访问地址	Dirección de acceso LAN
+常用设置	Configuración general
+重启服务	Reiniciar servicio
+主题	Tema
+备份	Copia de seguridad
+导入	Importar
+导出	Exportar
+访问设置	Configuración de acceso
+● 运行中	● En ejecución
+○ 已停止	○ Detenido
+启动局域网共享 →	Iniciar uso compartido en LAN →
+停止共享	Detener uso compartido
+轻页	轻页 LanPage
+桌面控制台	Consola de escritorio
+站点门户（手机浏览器输入这个）	Portal del sitio (escribe esto en el navegador del móvil)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Contraseña de administrador (para acceder al panel; guardada en 管理员密码.txt)
+显示	Mostrar
+复制账号	Copiar usuario
+复制密码	Copiar contraseña
+复制密码并打开后台 →	Copiar contraseña y abrir panel →
+未检测到局域网网卡	No se detectó adaptador de red LAN
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	No se detectó adaptador de red LAN. Comprueba la conexión Wi‑Fi o Ethernet y pulsa «Actualizar».
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Direcciones de acceso LAN (ábrelas en el móvil, tablet u otro PC de la misma Wi‑Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Sitios importados (doble clic en una fila para abrir en el navegador; más acciones en la pestaña Sitios)
+本地 HTTPS	HTTPS local
+站点名称	Nombre del sitio
+访问路径	Ruta de acceso
+入口文件	Archivo de entrada
+文件目录	Carpeta
+手机上的本地网页小站 · 多站点 + 管理后台	Pequeño sitio web local en tu móvil · Varios sitios + panel de administración
+启动后访问地址	Dirección tras iniciar
+复制地址	Copiar dirección
+安全声明与免责声明	Aviso de seguridad y exención de responsabilidad
+查看安全声明与免责声明	Ver aviso de seguridad y exención de responsabilidad
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Este proyecto se proporciona "TAL CUAL", sin garantía expresa ni implícita. Úselo solo en redes y dispositivos para los que tenga autorización legal; no lo use para acceso no autorizado, ataques o violación de derechos de terceros. El usuario asume todos los riesgos y consecuencias; en la medida máxima permitida por la ley, los desarrolladores y colaboradores no asumen responsabilidad. Consulte DISCLAIMER.md y SECURITY.md para los términos completos.

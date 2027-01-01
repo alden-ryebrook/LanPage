@@ -1,0 +1,83 @@
+# LanPage 0.0.1 i18n — pl — Polski
+概览	Przegląd
+站点	Strony
+设置	Ustawienia
+日志	Logi
+一键部署	Wdrażanie jednym kliknięciem
+启动服务	Uruchom usługę
+停止服务	Zatrzymaj usługę
+重启	Uruchom ponownie
+刷新	Odśwież
+复制	Kopiuj
+复制链接	Kopiuj link
+打开	Otwórz
+打开管理后台	Otwórz panel administracyjny
+保存设置	Zapisz ustawienia
+语言	Język
+选择语言	Wybierz język
+服务状态	Stan usługi
+运行中	Działa
+已停止	Zatrzymana
+未启动	Nie uruchomiona
+启动中…	Uruchamianie…
+站点门户	Portal strony
+管理后台	Panel administracyjny
+管理员账号	Nazwa administratora
+管理员密码	Hasło administratora
+访问地址	Adres dostępu
+尚未启动	Jeszcze nie uruchomiono
+二维码	Kod QR
+网站站点	Strony internetowe
+监听端口	Port nasłuchiwania
+监听 IP	IP nasłuchiwania
+门户标题	Tytuł portalu
+门户副标题	Podtytuł portalu
+部署平台	Platforma wdrażania
+访问令牌	Token dostępu
+连接	Połącz
+断开	Rozłącz
+已连接	Połączono
+未连接	Nie połączono
+取消	Anuluj
+确定	OK
+保存	Zapisz
+删除	Usuń
+状态	Stan
+操作	Akcje
+打开网站文件夹	Otwórz folder stron
+打开数据目录	Otwórz folder danych
+局域网访问地址	Adres dostępu LAN
+常用设置	Ustawienia ogólne
+重启服务	Uruchom ponownie usługę
+主题	Motyw
+备份	Kopia zapasowa
+导入	Importuj
+导出	Eksportuj
+访问设置	Ustawienia dostępu
+● 运行中	● Działa
+○ 已停止	○ Zatrzymana
+启动局域网共享 →	Rozpocznij udostępnianie LAN →
+停止共享	Zatrzymaj udostępnianie
+轻页	轻页 LanPage
+桌面控制台	Konsola pulpitu
+站点门户（手机浏览器输入这个）	Portal strony (wpisz w przeglądarce telefonu)
+管理员密码（登录后台用，保存在 管理员密码.txt）	Hasło administratora (do logowania; zapisane w 管理员密码.txt)
+显示	Pokaż
+复制账号	Kopiuj nazwę użytkownika
+复制密码	Kopiuj hasło
+复制密码并打开后台 →	Kopiuj hasło i otwórz panel →
+未检测到局域网网卡	Nie wykryto karty sieciowej LAN
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	Nie wykryto karty sieciowej LAN. Sprawdź połączenie Wi‑Fi lub Ethernet i kliknij „Odśwież”.
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	Adresy dostępu LAN (otwórz na telefonie, tablecie lub innym PC w tej samej sieci Wi‑Fi/LAN)
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	Zaimportowane strony (kliknij dwukrotnie wiersz, aby otworzyć w przeglądarce; inne akcje na karcie Strony)
+本地 HTTPS	Lokalny HTTPS
+站点名称	Nazwa strony
+访问路径	Ścieżka dostępu
+入口文件	Plik wejściowy
+文件目录	Folder
+手机上的本地网页小站 · 多站点 + 管理后台	Mała lokalna strona w telefonie · Wiele stron + panel administracyjny
+启动后访问地址	Adres po uruchomieniu
+复制地址	Kopiuj adres
+安全声明与免责声明	Oświadczenie o bezpieczeństwie i wyłączenie odpowiedzialności
+查看安全声明与免责声明	Zobacz oświadczenie o bezpieczeństwie i wyłączenie odpowiedzialności
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	Projekt jest udostępniany "TAK JAK JEST", bez jakichkolwiek gwarancji wyraźnych lub dorozumianych. Używaj go tylko w sieciach i na urządzeniach, do których masz legalne uprawnienie; nie używaj go do nieautoryzowanego dostępu, ataków ani naruszania praw innych osób. Wszelkie ryzyko i skutki ponosi użytkownik; w maksymalnym zakresie dozwolonym przez prawo twórcy i współtwórcy nie ponoszą odpowiedzialności. Pełne warunki w DISCLAIMER.md i SECURITY.md.
