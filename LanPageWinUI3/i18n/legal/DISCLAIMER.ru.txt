@@ -1,0 +1,12 @@
+Уведомление о безопасности и отказ от ответственности
+
+Проект предоставляется «КАК ЕСТЬ», без явных или подразумеваемых гарантий. Используйте его только в сетях и на устройствах, на которые у вас есть законное разрешение; запрещены несанкционированный доступ, атаки и нарушение прав других лиц. Все риски и последствия несёт пользователь; в максимально допускаемой законом степени разработчики и участники ответственности не несут. Полные условия см. в DISCLAIMER.md и SECURITY.md.
+
+LanPage Security Statement & Disclaimer
+
+1. This software and source code are provided "AS IS", without any express or implied warranty, including but not limited to availability, security, stability, error-free operation, non-infringement, or fitness for a particular purpose.
+2. Use this software only on networks, devices, and websites that you own or are legally authorized to manage, for static-file sharing, file management, and network diagnostics. Unauthorized access, scanning, attacks, bypassing access controls, data theft, privacy violations, or any unlawful activity are strictly prohibited.
+3. You are solely responsible for complying with applicable laws and regulations, ISP terms, and organizational policies, and for the content you publish, credentials, ports, firewall rules, HTTPS certificates, and public deployments.
+4. All risks, data loss, service interruption, device damage, information disclosure, network attacks, administrative penalties, civil liability, or criminal liability arising from use are borne by the user. To the maximum extent permitted by law, the developers and contributors accept no liability for direct, indirect, incidental, special, or punitive damages.
+5. Nothing in this notice excludes or limits liability that cannot be excluded or limited by law; if any provision is held invalid, the remaining provisions remain in effect.
+6. By downloading, installing, running, or using this software, you acknowledge that you have read, understood, and agree to this notice. Full terms are in the repository's DISCLAIMER.md and SECURITY.md.

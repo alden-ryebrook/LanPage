@@ -1,0 +1,3119 @@
+# LanPage 0.0.2 i18n — zh-TW
+概览	概覽
+站点	站點
+设置	設定
+日志	日誌
+一键部署	一鍵部署
+启动服务	啟動服務
+停止服务	停止服務
+重启	重新啟動
+刷新	重新整理
+复制	複製
+复制链接	複製連結
+打开	開啟
+打开管理后台	開啟管理後台
+保存设置	儲存設定
+语言	語言
+选择语言	選擇語言
+服务状态	服務狀態
+运行中	執行中
+已停止	已停止
+未启动	未啟動
+启动中…	啟動中…
+站点门户	站點入口
+管理后台	管理後台
+管理员账号	管理員帳號
+管理员密码	管理員密碼
+访问地址	存取位址
+尚未启动	尚未啟動
+二维码	二維碼
+网站站点	網站站點
+监听端口	監聽埠
+监听 IP	監聽 IP
+门户标题	入口標題
+门户副标题	入口副標題
+部署平台	部署平台
+访问令牌	存取權杖
+连接	連線
+断开	中斷連線
+已连接	已連線
+未连接	未連線
+取消	取消
+确定	確定
+保存	儲存
+删除	刪除
+状态	狀態
+操作	操作
+打开网站文件夹	開啟網站資料夾
+打开数据目录	開啟資料目錄
+局域网访问地址	區域網路存取位址
+常用设置	常用設定
+重启服务	重新啟動服務
+主题	主題
+备份	備份
+导入	匯入
+导出	匯出
+访问设置	存取設定
+● 运行中	● 執行中
+○ 已停止	○ 已停止
+启动局域网共享 →	啟動區域網路共享 →
+停止共享	停止共享
+轻页	輕頁
+桌面控制台	桌面控制台
+站点门户（手机浏览器输入这个）	站點入口（手機瀏覽器輸入這個）
+管理员密码（登录后台用，保存在 管理员密码.txt）	管理員密碼（登入後台用，儲存在 管理員密碼.txt）
+显示	顯示
+复制账号	複製帳號
+复制密码	複製密碼
+复制密码并打开后台 →	複製密碼並開啟後台 →
+未检测到局域网网卡	未偵測到區域網路網卡
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	未偵測到區域網路網卡：請確認電腦已連接 Wi-Fi 或網路線，然後點「重新整理」。
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	區域網路存取位址（同一 Wi-Fi / 區域網路內，用手機、平板、其他電腦的瀏覽器開啟）
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	已匯入站點（雙擊某一行用瀏覽器開啟；更多操作在「站點」頁）
+本地 HTTPS	本機 HTTPS
+站点名称	站點名稱
+访问路径	存取路徑
+入口文件	入口檔案
+文件目录	檔案目錄
+手机上的本地网页小站 · 多站点 + 管理后台	手機上的本地網頁小站 · 多站點 + 管理後台
+启动后访问地址	啟動後存取位址
+复制地址	複製位址
+安全声明与免责声明	安全聲明與免責聲明
+查看安全声明与免责声明	查看安全聲明與免責聲明
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	本專案按「現狀」提供，不作任何明示或默示擔保。請僅在合法授權的網路與裝置上使用，禁止未經授權的存取、攻擊或侵害他人權益。使用風險與後果由使用者自行承擔；在法律允許的最大範圍內，開發者與貢獻者不承擔任何責任。完整條款見倉庫 DISCLAIMER.md 與 SECURITY.md。
+        按 Ctrl+C 停止服务。	        按 Ctrl+C 停止服務。
+        普通用户运行时 80 端口会被拒绝并自动改用 8080（地址带 :8080）。	        普通使用者執行時 80 埠會被拒絕並自動改用 8080（地址帶 :8080）。
+       文件：	       檔案：
+       文件：${File(b.sitesDir, s.id).absolutePath}	       檔案：${File(b.sitesDir, s.id).absolutePath}
+       （和手机版同一个后台：站点、访问记录、访问密码与输密记录、一键部署、本地 DNS、HTTPS 等都能用）	       （和手機版同一個後臺：站點、訪問記錄、訪問密碼與輸密記錄、一鍵部署、本地 DNS、HTTPS 等都能用）
+     sudo setcap 'cap_net_bind_service=+ep' \"$home/runtime/bin/java\"   然后重新启动。	     sudo setcap 'cap_net_bind_service=+ep' \"$home/runtime/bin/java\"   然後重新啟動。
+     仅本机     ${urlFor(	     僅本機     ${urlFor(
+     其他网卡   ${urlFor(it.ip, port, 	     其他網絡卡   ${urlFor(it.ip, port, 
+     本地 DNS   ${dns.ip.ifBlank { primaryIp ?: 	     本地 DNS   ${dns.ip.ifBlank { primaryIp ?: 
+     本地 DNS   未启动：	     本地 DNS   未啟動：
+     本地 DNS   未启动：${dns.error}	     本地 DNS   未啟動：${dns.error}
+     管理后台   ${urlFor(primaryIp, port, 	     管理後臺   ${urlFor(primaryIp, port, 
+    ${DeployProviders.label(pv).padEnd(18)} 已连接 · ${acc.login}${if (acc.name.isNotBlank()) 	    ${DeployProviders.label(pv).padEnd(18)} 已連線 · ${acc.login}${if (acc.name.isNotBlank()) 
+    ${DeployProviders.label(pv).padEnd(18)} 未连接	    ${DeployProviders.label(pv).padEnd(18)} 未連線
+    1. 同一 Wi-Fi 下的手机/电脑浏览器直接输入上面的 ★ 站点门户地址（默认 80 端口，不用输端口号）	    1. 同一 Wi-Fi 下的手機/電腦瀏覽器直接輸入上面的 ★ 站點門戶地址（預設 80 埠，不用輸埠號）
+    2. 打开 ${urlFor(primaryIp ?: 	    2. 開啟 ${urlFor(primaryIp ?: 
+    3. 添加网站：把网站文件夹放进「网站」文件夹后重启本程序；或命令行：LanPage-CMD.exe add D:\\我的网站	    3. 新增網站：把網站資料夾放進「網站」資料夾後重啟本程式；或命令列：LanPage-CMD.exe add D:\\我的網站
+    ·    与手机版同一套后台	    ·    與手機版同一套後臺
+    ·    网站目录：${File(home, 	    ·    網站目錄：${File(home, 
+    ★ 站点门户   ${urlFor(primaryIp, port, 	    ★ 站點門戶   ${urlFor(primaryIp, port, 
+    先停止它：LanPage-CMD.exe stop    或换一个数据目录：--data <目录>	    先停止它：LanPage-CMD.exe stop    或換一個資料目錄：--data <目錄>
+    可以换个端口试试：LanPage-CMD.exe serve -p 8080	    可以換個埠試試：LanPage-CMD.exe serve -p 8080
+    启动服务后，同一 Wi-Fi 下打开 http://电脑IP/	    啟動服務後，同一 Wi-Fi 下開啟 http://電腦IP/
+    启动服务后，同一 Wi-Fi 下打开 http://电脑IP/${site.slug}/ 即可体验。	    啟動服務後，同一 Wi-Fi 下開啟 http://電腦IP/${site.slug}/ 即可體驗。
+    实际监听 	    實際監聽 
+    密码：	    密碼：
+    密码：$newPass	    密碼：$newPass
+    当前账号：	    當前賬號：
+    当前账号：${acc.login}${if (acc.name.isNotBlank()) 	    當前賬號：${acc.login}${if (acc.name.isNotBlank()) 
+    本地 DNS    ${if (dns.enabled) 	    本地 DNS    ${if (dns.enabled) 
+    本地 HTTPS  ${if (snap.httpsEnabled) 	    本地 HTTPS  ${if (snap.httpsEnabled) 
+    监听方式    	    監聽方式    
+    监听方式    ${describeBind(snap.bindMode, snap.manualIp)}    实际监听 ${snap.bindIp}	    監聽方式    ${describeBind(snap.bindMode, snap.manualIp)}    實際監聽 ${snap.bindIp}
+    监听端口    	    監聽埠    
+    监听端口    ${snap.port}    （80 = 直接输入 IP 访问）	    監聽埠    ${snap.port}    （80 = 直接輸入 IP 訪問）
+    访问地址    	    訪問地址    
+    访问地址    $portal   ·   $admin	    訪問地址    $portal   ·   $admin
+    账号：	    賬號：
+    账号：${c.user}	    賬號：${c.user}
+    这是可保存聊天记录与用户信息的示例聊天室（后台数据集合 messages / users）。	    這是可儲存聊天記錄與使用者資訊的示例聊天室（後臺資料集合 messages / users）。
+    门户副标题  	    門戶副標題  
+    门户副标题  ${snap.portalSubtitle}	    門戶副標題  ${snap.portalSubtitle}
+    门户标题    	    門戶標題    
+    门户标题    ${snap.portalTitle}	    門戶標題    ${snap.portalTitle}
+    （80 = 直接输入 IP 访问）	    （80 = 直接輸入 IP 訪問）
+    （服务端内核 	    （服務端核心 
+    （服务端内核 ${DesktopBackend.KERNEL_VERSION}，与手机版同一套服务端与后台页面）	    （服務端核心 ${DesktopBackend.KERNEL_VERSION}，與手機版同一套服務端與後臺頁面）
+   后台 	   後臺 
+   （已保存到：${File(dataDir, 	   （已儲存到：${File(dataDir, 
+  ! --bind 只能是 auto 或 loopback（手动指定 IP 用：--bind manual --manual-ip 192.168.1.5）	  ! --bind 只能是 auto 或 loopback（手動指定 IP 用：--bind manual --manual-ip 192.168.1.5）
+  ! 不支持的部署平台：	  ! 不支援的部署平臺：
+  ! 不支持的部署平台：$provider（可选 github / cloudflare / netlify）	  ! 不支援的部署平臺：$provider（可選 github / cloudflare / netlify）
+  ! 保存失败：	  ! 儲存失敗：
+  ! 保存失败：${out.error}	  ! 儲存失敗：${out.error}
+  ! 删除失败：	  ! 刪除失敗：
+  ! 删除失败：$err	  ! 刪除失敗：$err
+  ! 后台界面资源加载失败：	  ! 後臺介面資源載入失敗：
+  ! 后台界面资源加载失败：${t.message ?: t.javaClass.simpleName}	  ! 後臺介面資源載入失敗：${t.message ?: t.javaClass.simpleName}
+  ! 导入「	  ! 匯入「
+  ! 导入「$baseName」失败：$err	  ! 匯入「$baseName」失敗：$err
+  ! 导入「${folder.name}」失败：$err	  ! 匯入「${folder.name}」失敗：$err
+  ! 导入失败：${err ?: 	  ! 匯入失敗：${err ?: 
+  ! 已经有一个轻页服务在运行（PID 	  ! 已經有一個輕頁服務在執行（PID 
+  ! 已经有一个轻页服务在运行（PID ${existing.pid}，${existing.primaryUrl}）。	  ! 已經有一個輕頁服務在執行（PID ${existing.pid}，${existing.primaryUrl}）。
+  ! 指定的网站文件夹不存在，已跳过：	  ! 指定的網站資料夾不存在，已跳過：
+  ! 指定的网站文件夹不存在，已跳过：${folder.absolutePath}	  ! 指定的網站資料夾不存在，已跳過：${folder.absolutePath}
+  ! 文件夹不存在：	  ! 資料夾不存在：
+  ! 文件夹不存在：${folder.absolutePath}	  ! 資料夾不存在：${folder.absolutePath}
+  ! 无法解析快捷方式「	  ! 無法解析快捷方式「
+  ! 无法解析快捷方式「$label」	  ! 無法解析快捷方式「$label」
+  ! 服务正在运行：请先 stop，再 add，最后重新 serve（也可以把文件夹放进「网站」目录后重启）。	  ! 服務正在執行：請先 stop，再 add，最後重新 serve（也可以把資料夾放進「網站」目錄後重啟）。
+  ! 服务正在运行：请先 stop，再 import-demo，然后重新 serve（也可以直接在管理后台「站点」里一键导入，无需重启）。	  ! 服務正在執行：請先 stop，再 import-demo，然後重新 serve（也可以直接在管理後臺「站點」裡一鍵匯入，無需重啟）。
+  ! 服务正在运行：请先 stop，再 remove，最后重新 serve。	  ! 服務正在執行：請先 stop，再 remove，最後重新 serve。
+  ! 服务正在运行：请先 stop，再执行 sites scan，然后重新 serve。	  ! 服務正在執行：請先 stop，再執行 sites scan，然後重新 serve。
+  ! 服务正在运行：请先 stop，改完再 serve（或直接在管理后台「设置」里改，会自动重启）。	  ! 服務正在執行：請先 stop，改完再 serve（或直接在管理後臺「設定」裡改，會自動重啟）。
+  ! 服务正在运行：请先 stop，改完再 serve，新的账号设置才会生效。	  ! 服務正在執行：請先 stop，改完再 serve，新的賬號設定才會生效。
+  ! 未找到站点：	  ! 未找到站點：
+  ! 未找到站点：$ref （用 sites 命令查看列表）	  ! 未找到站點：$ref （用 sites 命令檢視列表）
+  ! 未找到站点：$siteRef（用 sites 查看列表）	  ! 未找到站點：$siteRef（用 sites 檢視列表）
+  ! 未能停止进程 	  ! 未能停止程序 
+  ! 未能停止进程 ${rs.pid}，请手动结束它。	  ! 未能停止程序 ${rs.pid}，請手動結束它。
+  ! 站点文件目录不存在：	  ! 站點檔案目錄不存在：
+  ! 站点文件目录不存在：${dir.absolutePath}	  ! 站點檔案目錄不存在：${dir.absolutePath}
+  ! 端口 80 无法监听：	  ! 埠 80 無法監聽：
+  ! 端口 80 无法监听：$err	  ! 埠 80 無法監聽：$err
+  ! 端口号不合法	  ! 埠號不合法
+  ! 缺少访问令牌。GitHub 需要带 repo 权限的 Personal Access Token。	  ! 缺少訪問令牌。GitHub 需要帶 repo 許可權的 Personal Access Token。
+  ! 还没有连接 	  ! 還沒有連線 
+  ! 还没有连接 $label 账号，请先执行：deploy connect $provider <令牌>	  ! 還沒有連線 $label 賬號，請先執行：deploy connect $provider <令牌>
+  ! 连接失败（网络不通或服务不可达）：	  ! 連線失敗（網路不通或服務不可達）：
+  ! 连接失败（网络不通或服务不可达）：${t.javaClass.simpleName}${t.message?.let { 	  ! 連線失敗（網路不通或服務不可達）：${t.javaClass.simpleName}${t.message?.let { 
+  ! 连接失败：${out.error ?: 	  ! 連線失敗：${out.error ?: 
+  ! 部署失败（网络不通或服务不可达）：	  ! 部署失敗（網路不通或服務不可達）：
+  ! 部署失败（网络不通或服务不可达）：${t.javaClass.simpleName}${t.message?.let { 	  ! 部署失敗（網路不通或服務不可達）：${t.javaClass.simpleName}${t.message?.let { 
+  ! 部署失败：${outcome.error ?: 	  ! 部署失敗：${outcome.error ?: 
+  ! 部署模块不可用：无法写入数据目录（	  ! 部署模組不可用：無法寫入資料目錄（
+  ! 部署模块不可用：无法写入数据目录（${dataDir().absolutePath}）	  ! 部署模組不可用：無法寫入資料目錄（${dataDir().absolutePath}）
+  ! 重启失败：	  ! 重啟失敗：
+  ! 重启失败：$e	  ! 重啟失敗：$e
+  ${i + 1}. ${s.title}   →  /${s.slug}/   入口：${s.entry ?: 	  ${i + 1}. ${s.title}   →  /${s.slug}/   入口：${s.entry ?: 
+  ·  局域网静态网站 + 网页管理后台	  ·  區域網靜態網站 + 網頁管理後臺
+  → 不带端口号即可访问的地址：	  → 不帶埠號即可訪問的地址：
+  → 暂无 IP 能不带端口号直接访问：请把服务端口设为 80（需管理员/root 权限且未被占用），或改用域名/反向代理。	  → 暫無 IP 能不帶埠號直接訪問：請把服務埠設為 80（需管理員/root 許可權且未被佔用），或改用域名/反向代理。
+  → 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请关闭占用 80 端口的程序后重启本程序。	  → 本次自動改用埠 8080（訪問地址會帶 :8080）。想用純 IP 訪問，請關閉佔用 80 埠的程式後重啟本程式。
+  → 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请用 root 运行，或执行：	  → 本次自動改用埠 8080（訪問地址會帶 :8080）。想用純 IP 訪問，請用 root 執行，或執行：
+  ↻ 服务已按新设置重启。	  ↻ 服務已按新設定重啟。
+  ▸ 轻页 LanPage 	  ▸ 輕頁 LanPage 
+  ▸ 轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}  ·  局域网静态网站 + 网页管理后台	  ▸ 輕頁 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}  ·  區域網靜態網站 + 網頁管理後臺
+  ✓ 已保存：端口 	  ✓ 已儲存：埠 
+  ✓ 已保存：端口 ${s2.port}，监听 ${describeBind(s2.bindMode, s2.manualIp)}（${s2.bindIp}），标题「${s2.portalTitle}」	  ✓ 已儲存：埠 ${s2.port}，監聽 ${describeBind(s2.bindMode, s2.manualIp)}（${s2.bindIp}），標題「${s2.portalTitle}」
+  ✓ 已修改主管理员密码：	  ✓ 已修改主管理員密碼：
+  ✓ 已修改主管理员密码：${cur.user}（同步到「管理员密码.txt」）	  ✓ 已修改主管理員密碼：${cur.user}（同步到「管理員密碼.txt」）
+  ✓ 已修改密码：	  ✓ 已修改密碼：
+  ✓ 已修改密码：${cur.user}	  ✓ 已修改密碼：${cur.user}
+  ✓ 已修改角色：	  ✓ 已修改角色：
+  ✓ 已修改角色：${cur.user} → ${AccountRoles.label(role)}	  ✓ 已修改角色：${cur.user} → ${AccountRoles.label(role)}
+  ✓ 已删除账号：	  ✓ 已刪除賬號：
+  ✓ 已删除账号：$user	  ✓ 已刪除賬號：$user
+  ✓ 已导入「	  ✓ 已匯入「
+  ✓ 已导入「${site.title}」 →  /${site.slug}/	  ✓ 已匯入「${site.title}」 →  /${site.slug}/
+  ✓ 已新增账号：	  ✓ 已新增賬號：
+  ✓ 已新增账号：$user（${AccountRoles.label(role)}）	  ✓ 已新增賬號：$user（${AccountRoles.label(role)}）
+  仅本机     ${urlFor(	  僅本機     ${urlFor(
+  保存位置：${File(dataDir(), 	  儲存位置：${File(dataDir(), 
+  修改示例：config --port 80 --title \"我的实验室\" --bind auto	  修改示例：config --port 80 --title \"我的實驗室\" --bind auto
+  入口文件：${site.entry ?: 	  入口檔案：${site.entry ?: 
+  公网链接：	  公網連結：
+  公网链接：$url	  公網連結：$url
+  其他网卡   ${urlFor(it.ip, snap.port, 	  其他網絡卡   ${urlFor(it.ip, snap.port, 
+  其它设置（HTTPS / DNS / 访问控制等）请在管理后台或 GUI「设置」里修改。	  其它設定（HTTPS / DNS / 訪問控制等）請在管理後臺或 GUI「設定」裡修改。
+  后台已请求停止服务，程序退出。	  後臺已請求停止服務，程式退出。
+  后台账号 	  後臺賬號 
+  后台账号 ${list.size} 个（数据目录：${dataDir().absolutePath}）	  後臺賬號 ${list.size} 個（資料目錄：${dataDir().absolutePath}）
+  启动时间   	  啟動時間   
+  启动时间   ${fmt.format(Date(rs.startedAt))}	  啟動時間   ${fmt.format(Date(rs.startedAt))}
+  启动服务   LanPage-CMD.exe serve	  啟動服務   LanPage-CMD.exe serve
+  在手机 / 其他电脑的浏览器打开（需与本机在同一 Wi-Fi / 局域网）：	  在手機 / 其他電腦的瀏覽器開啟（需與本機在同一 Wi-Fi / 區域網）：
+  已停止轻页服务（PID 	  已停止輕頁服務（PID 
+  已停止轻页服务（PID ${rs.pid}）。	  已停止輕頁服務（PID ${rs.pid}）。
+  已写入：${File(dataDir(), 	  已寫入：${File(dataDir(), 
+  已删除站点：	  已刪除站點：
+  已删除站点：${site.title}（/${site.slug}/）。源文件夹没有被删除；若它来自「网站」目录，之后不会自动重新导入。	  已刪除站點：${site.title}（/${site.slug}/）。原始檔夾沒有被刪除；若它來自「網站」目錄，之後不會自動重新匯入。
+  已导入站点 	  已匯入站點 
+  已导入站点     	  已匯入站點     
+  已导入站点     ${sites.size} 个	  已匯入站點     ${sites.size} 個
+  已导入站点     （还没有站点：把一个含 index.html 的网站文件夹放进上面的「网站」文件夹，再重启本程序）	  已匯入站點     （還沒有站點：把一個含 index.html 的網站資料夾放進上面的「網站」資料夾，再重啟本程式）
+  已导入站点 ${sites.size} 个（数据目录：${dataDir().absolutePath}）	  已匯入站點 ${sites.size} 個（資料目錄：${dataDir().absolutePath}）
+  已导入站点：	  已匯入站點：
+  已导入站点：${site.title}  →  /${site.slug}/	  已匯入站點：${site.title}  →  /${site.slug}/
+  已扫描 	  已掃描 
+  已扫描 ${root.absolutePath}：新增/更新 $n 个站点	  已掃描 ${root.absolutePath}：新增/更新 $n 個站點
+  已断开 	  已斷開 
+  已断开 ${DeployProviders.label(pv)} 账号，令牌已从本机删除。	  已斷開 ${DeployProviders.label(pv)} 賬號，令牌已從本機刪除。
+  已重置管理后台密码：	  已重置管理後臺密碼：
+  当前设置（	  當前設定（
+  当前设置（${dataDir().absolutePath}）：	  當前設定（${dataDir().absolutePath}）：
+  快捷指令：回车=重新显示地址  o=打开后台  w=打开门户  p=显示密码  r=重启服务  q=退出	  快捷指令：回車=重新顯示地址  o=開啟後臺  w=開啟門戶  p=顯示密碼  r=重啟服務  q=退出
+  怎么用：	  怎麼用：
+  或执行：add <文件夹>	  或執行：add <資料夾>
+  提示：${if (running) 	  提示：${if (running) 
+  数据目录   	  資料目錄   
+  数据目录       	  資料目錄       
+  数据目录       ${dataDir.absolutePath}	  資料目錄       ${dataDir.absolutePath}
+  数据目录   ${dataDir().absolutePath}	  資料目錄   ${dataDir().absolutePath}
+  数据目录：	  資料目錄：
+  数据目录：${dataDir.absolutePath}    ·    网站目录：${File(home, 	  資料目錄：${dataDir.absolutePath}    ·    網站目錄：${File(home, 
+  新增：accounts add <用户名> <密码> [admin|user]；改角色：accounts role <用户名> <admin|user>；改密码：accounts passwd <用户名> <新密码>；删除：accounts delete <用户名>	  新增：accounts add <使用者名稱> <密碼> [admin|user]；改角色：accounts role <使用者名稱> <admin|user>；改密碼：accounts passwd <使用者名稱> <新密碼>；刪除：accounts delete <使用者名稱>
+  日志同时写入 数据目录\\lanpage-gui.log	  日誌同時寫入 資料目錄\\lanpage-gui.log
+  最近部署记录：	  最近部署記錄：
+  服务未在运行。	  服務未在執行。
+  未知指令。回车=刷新地址，o=打开后台，w=打开门户，p=显示密码，r=重启，q=退出	  未知指令。回車=重新整理地址，o=開啟後臺，w=開啟門戶，p=顯示密碼，r=重啟，q=退出
+  正在检测本机各 IP 的通道与端口（最多约 	  正在檢測本機各 IP 的通道與埠（最多約 
+  正在检测本机各 IP 的通道与端口（最多约 ${(timeoutMs / 1000.0 + 1).toInt()} 秒）…	  正在檢測本機各 IP 的通道與埠（最多約 ${(timeoutMs / 1000.0 + 1).toInt()} 秒）…
+  正在部署「	  正在部署「
+  正在部署「${site.title}」到 $label${if (target.isNotBlank()) 	  正在部署「${site.title}」到 $label${if (target.isNotBlank()) 
+  正在验证 	  正在驗證 
+  正在验证 ${DeployProviders.label(pv)} 令牌…	  正在驗證 ${DeployProviders.label(pv)} 令牌…
+  监听       	  監聽       
+  监听       ${rs.bindIp}:${rs.port}	  監聽       ${rs.bindIp}:${rs.port}
+  站点门户   	  站點門戶   
+  站点门户   $portal	  站點門戶   $portal
+  站点门户   ${rs.primaryUrl}	  站點門戶   ${rs.primaryUrl}
+  端口 	  埠 
+  端口 ${p.port}：$mark\n	  埠 ${p.port}：$mark\n
+  管理后台   	  管理後臺   
+  管理后台   $admin	  管理後臺   $admin
+  管理后台   ${rs.adminUrl}	  管理後臺   ${rs.adminUrl}
+  管理后台   ${urlFor(	  管理後臺   ${urlFor(
+  管理后台密码   	  管理後臺密碼   
+  管理后台密码   ${creds.pass}	  管理後臺密碼   ${creds.pass}
+  管理后台密码：	  管理後臺密碼：
+  管理后台密码：${c.pass}	  管理後臺密碼：${c.pass}
+  管理后台账号   	  管理後臺賬號   
+  管理后台账号   ${creds.user}	  管理後臺賬號   ${creds.user}
+  管理后台账号：	  管理後臺賬號：
+  管理后台账号：${c.user}	  管理後臺賬號：${c.user}
+  网站来源       ${File(home, 	  網站來源       ${File(home, 
+  说明：Linux 下监听 80 端口需要 root 或给 java 授予 CAP_NET_BIND_SERVICE 能力；	  說明：Linux 下監聽 80 埠需要 root 或給 java 授予 CAP_NET_BIND_SERVICE 能力；
+  说明：首次运行如弹出 Windows 防火墙提示，请勾选「专用网络」并点「允许访问」。	  說明：首次執行如彈出 Windows 防火牆提示，請勾選「專用網路」並點「允許訪問」。
+  账号：	  賬號：
+  账号：${c.user}    密码：${c.pass}	  賬號：${c.user}    密碼：${c.pass}
+  轻页 LanPage 服务：○ 未在运行	  輕頁 LanPage 服務：○ 未在執行
+  轻页 LanPage 服务：● 运行中（PID 	  輕頁 LanPage 服務：● 執行中（PID 
+  轻页 LanPage 服务：● 运行中（PID ${rs.pid}）	  輕頁 LanPage 服務：● 執行中（PID ${rs.pid}）
+  还没有站点。把含 index.html 的网站文件夹放进：${File(homeDir(), 	  還沒有站點。把含 index.html 的網站資料夾放進：${File(homeDir(), 
+  还没有部署记录。	  還沒有部署記錄。
+  部署记录（	  部署記錄（
+  部署记录（${list.size} 条）：	  部署記錄（${list.size} 條）：
+  部署记录：暂无	  部署記錄：暫無
+  部署账号连接状态：	  部署賬號連線狀態：
+  重新 serve 后生效：站内访问 http://电脑IP/	  重新 serve 後生效：站內訪問 http://電腦IP/
+  重新 serve 后生效：站内访问 http://电脑IP/${site.slug}/	  重新 serve 後生效：站內訪問 http://電腦IP/${site.slug}/
+  重新运行 serve 后生效。	  重新執行 serve 後生效。
+  重置密码：password --reset	  重置密碼：password --reset
+  （服务未在运行；以下为按当前设置计算的地址，启动后生效）	  （服務未在執行；以下為按當前設定計算的地址，啟動後生效）
+  （服务正在运行：新密码立即生效；旧的后台登录会话可点「退出」后重新登录）	  （服務正在執行：新密碼立即生效；舊的後臺登入會話可點「退出」後重新登入）
+  （未能自动打开浏览器，请手动访问：	  （未能自動開啟瀏覽器，請手動訪問：
+  （未能自动打开浏览器，请手动访问：$url）	  （未能自動開啟瀏覽器，請手動訪問：$url）
+  （首次部署可能需要 1–3 分钟生效；可复制到手机浏览器访问）	  （首次部署可能需要 1–3 分鐘生效；可複製到手機瀏覽器訪問）
+ / 共 	 / 共 
+ / 密码 	 / 密碼 
+ / 最大 	 / 最大 
+ / 本地 DNS :	 / 本地 DNS :
+ / 本地 DNS :$dnsListenIp:${dnsServer?.port}	 / 本地 DNS :$dnsListenIp:${dnsServer?.port}
+ / 本地 DNS :${dnsServer?.boundPort}	 / 本地 DNS :${dnsServer?.boundPort}
+ <strong>该站点已禁止下载文件，仅可直接预览的内容可打开。</strong>	 <strong>該站點已禁止下載檔案，僅可直接預覽的內容可開啟。</strong>
+ <令牌>	 <令牌>
+ KB 上限	 KB 上限
+ MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。	 MB）。複製匯入需要額外空間，建議改用“引用資料夾/檔案”，不會複製檔案、不佔空間。
+ MB），今日已用完，明天会自动恢复。	 MB），今日已用完，明天會自動恢復。
+ MB，这个文件（	 MB，這個檔案（
+ ms、基线 	 ms、基線 
+ ms、抖动 	 ms、抖動 
+ ms（最小 	 ms（最小 
+ ms）不大于测量抖动（	 ms）不大於測量抖動（
+ ms，可作为「固定开销基线」参考。	 ms，可作為「固定開銷基線」參考。
+ }} 有效期=${if (minutes == 0L) 	 }} 有效期=${if (minutes == 0L) 
+ }} 页面=${landing.ifBlank { 	 }} 頁面=${landing.ifBlank { 
+ }}。请换用对应 IP 的地址访问。	 }}。請換用對應 IP 的地址訪問。
+ }}（可再次点击「以管理员权限启用监听」）	 }}（可再次點選「以管理員許可權啟用監聽」）
+ · ${sum.files} 个文件 · ${formatBytes(sum.bytes)}	 · ${sum.files} 個檔案 · ${formatBytes(sum.bytes)}
+ · Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台	 · Kotlin + C++ · 原地引用 + HTTPS + 網頁管理後臺
+ · 分支 	 · 分支 
+ · 密码 	 · 密碼 
+ · 尚未被访问	 · 尚未被訪問
+ · 已占用 	 · 已佔用 
+ · 已禁止下载	 · 已禁止下載
+ · 已被占用\n	 · 已被佔用\n
+ · 推荐	 · 推薦
+ · 提交 	 · 提交 
+ · 数据目录：	 · 資料目錄：
+ · 显示 	 · 顯示 
+ · 显示 {result.Items.Count} 个	 · 顯示 {result.Items.Count} 個
+ · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 	 · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 
+ · 有效期至 	 · 有效期至 
+ · 桌面控制台  v	 · 桌面控制檯  v
+ · 点击下载	 · 點選下載
+ · 点按打开应用	 · 點按開啟應用
+ · 目标 	 · 目標 
+ · 空闲（本机未监听）	 · 空閒（本機未監聽）
+ · 访问 	 · 訪問 
+ · 访问 ${info.requests} 次	 · 訪問 ${info.requests} 次
+ · 部署 	 · 部署 
+ → 本机 	 → 本機 
+ 不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。	 不是區域網地址。NAS 檔案伺服器只允許同一個 Wi-Fi / 區域網內的裝置訪問。
+ 个	 個
+ 个 HTML	 個 HTML
+ 个 HTML）· ${if (info.size > 0) formatBytes(info.size) else 	 個 HTML）· ${if (info.size > 0) formatBytes(info.size) else 
+ 个 HTML，共 	 個 HTML，共 
+ 个 ICMP Echo Request（	 個 ICMP Echo Request（
+ 个其他设备上的会话	 個其他裝置上的會話
+ 个唯一文件）…	 個唯一檔案）…
+ 个字符	 個字元
+ 个字符或包含控制字符	 個字元或包含控制字元
+ 个字符，且不能包含控制字符	 個字元，且不能包含控制字元
+ 个字符，且不能换行	 個字元，且不能換行
+ 个文件	 個檔案
+ 个文件 · 	 個檔案 · 
+ 个文件</p>	 個檔案</p>
+ 个文件到 Cloudflare Pages（	 個檔案到 Cloudflare Pages（
+ 个文件未获得长期读取权限，已跳过。	 個檔案未獲得長期讀取許可權，已跳過。
+ 个文件（	 個檔案（
+ 个文件）…	 個檔案）…
+ 个文件，上传 	 個檔案，上傳 
+ 个文件，其中 	 個檔案，其中 
+ 个文件，点击选择	 個檔案，點選選擇
+ 个文件，部署 	 個檔案，部署 
+ 个文件：	 個檔案：
+ 个站点	 個站點
+ 个站点</span></header>	 個站點</span></header>
+ 个站点全部可用	 個站點全部可用
+ 个站点的文件不可用（授权失效或被移除）	 個站點的檔案不可用（授權失效或被移除）
+ 个站点（原地引用 	 個站點（原地引用 
+ 个结果	 個結果
+ 个隐藏或无法读取的文件	 個隱藏或無法讀取的檔案
+ 个（数据目录：	 個（資料目錄：
+ 个）	 個）
+ 个），一键部署最多支持 	 個），一鍵部署最多支援 
+ 个，其余未导入	 個，其餘未匯入
+ 个，复制导入 	 個，複製匯入 
+ 个，总大小 	 個，總大小 
+ 个，部署 	 個，部署 
+ 个；序号 seq：	 個；序號 seq：
+ 主题=	 主題=
+ 仅名单=	 僅名單=
+ 令牌	 令牌
+ 令牌…	 令牌…
+ 令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。	 令牌，下次部署需要重新貼上；已經部署出去的網站不受影響，仍可正常訪問。
+ 写限速=	 寫限速=
+ 分 	 分 
+ 分钟没有访问，自动停止	 分鐘沒有訪問，自動停止
+ 分钟（	 分鐘（
+ 副本	 副本
+ 即可访问。	 即可訪問。
+ 口令=	 口令=
+ 只保存在本机 App 私有目录，不会显示在日志或备份里	 只儲存在本機 App 私有目錄，不會顯示在日誌或備份裡
+ 地址不合法：	 地址不合法：
+ 字节	 位元組
+ 字节\n	 位元組\n
+ 字节（含 IP/ICMP 头）；最小 	 位元組（含 IP/ICMP 頭）；最小 
+ 字节）	 位元組）
+ 封禁=	 封禁=
+ 已启动（图形界面）。数据目录：	 已啟動（圖形介面）。資料目錄：
+ 已复制	 已複製
+ 已被其他站点使用	 已被其他站點使用
+ 已被其他站点使用（每个地址只能给一个站点）	 已被其他站點使用（每個地址只能給一個站點）
+ 已达上限（	 已達上限（
+ 已连接 · 	 已連線 · 
+ 开放，现在不在开放时段，请稍后再访问。	 開放，現在不在開放時段，請稍後再訪問。
+ 当前未连接	 當前未連線
+ 按步骤安装。注意必须装进「CA 证书」分类，不能装成「VPN 和应用」，装完要把浏览器彻底关掉重开；\n	 按步驟安裝。注意必須裝進「CA 證書」分類，不能裝成「VPN 和應用」，裝完要把瀏覽器徹底關掉重開；\n
+ 提取码=	 提取碼=
+ 数据：	 資料：
+ 数据：${dataDir.absolutePath}	 資料：${dataDir.absolutePath}
+ 无效，应为 1–65535	 無效，應為 1–65535
+ 最多 	 最多 
+ 未连接	 未連線
+ 本地数据 JSON	 本地資料 JSON
+ 条	 條
+ 条提取码	 條提取碼
+ 条本地行为数据	 條本地行為資料
+ 条记录	 條記錄
+ 条输入密码 / 解锁记录	 條輸入密碼 / 解鎖記錄
+ 条），请先在后台清理	 條），請先在後臺清理
+ 条）：	 條）：
+ 条，跳过 	 條，跳過 
+ 条：${err ?: 	 條：${err ?: 
+ 标签=${cur.label.ifBlank { 	 標籤=${cur.label.ifBlank { 
+ 标签=${cur?.label ?: 	 標籤=${cur?.label ?: 
+ 标签=${label.ifBlank { 	 標籤=${label.ifBlank { 
+ 次	 次
+ 次密码，已临时锁定 	 次密碼，已臨時鎖定 
+ 次提取码，已临时锁定 	 次提取碼，已臨時鎖定 
+ 次访问</span>	 次訪問</span>
+ 次请求，请 	 次請求，請 
+ 次错误请求（最后状态 	 次錯誤請求（最後狀態 
+ 次）	 次）
+ 次），已达到上限。	 次），已達到上限。
+ 次，你的设备今天已达到上限（IP：	 次，你的裝置今天已達到上限（IP：
+ 次，请约 	 次，請約 
+ 次，超过上限 	 次，超過上限 
+ 次，还可尝试 	 次，還可嘗試 
+ 次：	 次：
+ 没有响应 ping（${ping.error ?: 	 沒有響應 ping（${ping.error ?: 
+ 由系统管理，不能自定义	 由系統管理，不能自定義
+ 登录成功	 登入成功
+ 的 ICMP Echo Request（对方正在 ping 本机）\n	 的 ICMP Echo Request（對方正在 ping 本機）\n
+ 的值不合法或超过 200 个字符	 的值不合法或超過 200 個字元
+ 的回复…」。\n	 的回覆…」。\n
+ 的访问令牌	 的訪問令牌
+ 秒	 秒
+ 秒后再试	 秒後再試
+ 秒后再试。	 秒後再試。
+ 秒）…	 秒）…
+ 端口（${if (isTls) 	 埠（${if (isTls) 
+ 端口：	 埠：
+ 等	 等
+ 类型的文件。	 型別的檔案。
+ 维护=	 維護=
+ 行${if (siteFilter.isEmpty()) 	 行${if (siteFilter.isEmpty()) 
+ 行备注超过 	 行備註超過 
+ 行对应文件/文件夹路径不合法：	 行對應檔案/資料夾路徑不合法：
+ 行对方姓名超过 	 行對方姓名超過 
+ 行提取码「	 行提取碼「
+ 行提取码为空或超过 	 行提取碼為空或超過 
+ 行身份 ID 超过 	 行身份 ID 超過 
+ 行重复	 行重複
+ 行）	 行）
+ 行：${error ?: 	 行：${error ?: 
+ 行：缺少 IP 或网段（格式：名称, IP, 说明）	 行：缺少 IP 或網段（格式：名稱, IP, 說明）
+ 请求=	 請求=
+ 账号	 賬號
+ 账号（	 賬號（
+ 账号，令牌已从本机删除。	 賬號，令牌已從本機刪除。
+ 账号，请先执行：deploy connect 	 賬號，請先執行：deploy connect 
+ 账号？	 賬號？
+ 超过一键部署上限 	 超過一鍵部署上限 
+ 超过单个文件上限 	 超過單個檔案上限 
+ 跳转=	 跳轉=
+ 退出登录	 退出登入
+ 重复	 重複
+ 锁定=	 鎖定=
+ 限速=	 限速=
+ 集合 	 集合 
+ 项不是合法的对象或值	 項不是合法的物件或值
+ 项（可在管理后台调大「目录最多显示条数」）。</p>	 項（可在管理後臺調大「目錄最多顯示條數」）。</p>
+ 项）：\n	 項）：\n
+ 项，按当前限制只显示前 	 項，按當前限制只顯示前 
+ （用 sites 命令查看列表）	 （用 sites 命令檢視列表）
+! --bind 只能是 auto 或 loopback（手动指定 IP 用：--bind manual --manual-ip 192.168.1.5）	! --bind 只能是 auto 或 loopback（手動指定 IP 用：--bind manual --manual-ip 192.168.1.5）
+! 不支持的部署平台：	! 不支援的部署平臺：
+! 保存失败：	! 儲存失敗：
+! 删除失败：	! 刪除失敗：
+! 后台界面资源加载失败：	! 後臺介面資源載入失敗：
+! 导入「	! 匯入「
+! 导入失败：${err ?:	! 匯入失敗：${err ?:
+! 已经有一个轻页服务在运行（PID	! 已經有一個輕頁服務在執行（PID
+! 指定的网站文件夹不存在，已跳过：	! 指定的網站資料夾不存在，已跳過：
+! 文件夹不存在：	! 資料夾不存在：
+! 无法解析快捷方式「	! 無法解析快捷方式「
+! 服务正在运行：请先 stop，再 add，最后重新 serve（也可以把文件夹放进「网站」目录后重启）。	! 服務正在執行：請先 stop，再 add，最後重新 serve（也可以把資料夾放進「網站」目錄後重啟）。
+! 服务正在运行：请先 stop，再 import-demo，然后重新 serve（也可以直接在管理后台「站点」里一键导入，无需重启）。	! 服務正在執行：請先 stop，再 import-demo，然後重新 serve（也可以直接在管理後臺「站點」裡一鍵匯入，無需重啟）。
+! 服务正在运行：请先 stop，再 remove，最后重新 serve。	! 服務正在執行：請先 stop，再 remove，最後重新 serve。
+! 服务正在运行：请先 stop，再执行 sites scan，然后重新 serve。	! 服務正在執行：請先 stop，再執行 sites scan，然後重新 serve。
+! 服务正在运行：请先 stop，改完再 serve（或直接在管理后台「设置」里改，会自动重启）。	! 服務正在執行：請先 stop，改完再 serve（或直接在管理後臺「設定」裡改，會自動重啟）。
+! 服务正在运行：请先 stop，改完再 serve，新的账号设置才会生效。	! 服務正在執行：請先 stop，改完再 serve，新的賬號設定才會生效。
+! 未找到站点：	! 未找到站點：
+! 未能停止进程	! 未能停止程序
+! 站点文件目录不存在：	! 站點檔案目錄不存在：
+! 端口 80 无法监听：	! 埠 80 無法監聽：
+! 端口号不合法	! 埠號不合法
+! 缺少访问令牌。GitHub 需要带 repo 权限的 Personal Access Token。	! 缺少訪問令牌。GitHub 需要帶 repo 許可權的 Personal Access Token。
+! 还没有连接	! 還沒有連線
+! 连接失败（网络不通或服务不可达）：	! 連線失敗（網路不通或服務不可達）：
+! 连接失败：${out.error ?:	! 連線失敗：${out.error ?:
+! 部署失败（网络不通或服务不可达）：	! 部署失敗（網路不通或服務不可達）：
+! 部署失败：${outcome.error ?:	! 部署失敗：${outcome.error ?:
+! 部署模块不可用：无法写入数据目录（	! 部署模組不可用：無法寫入資料目錄（
+! 重启失败：	! 重啟失敗：
+$configured（已失效）	$configured（已失效）
+$curUser（普通用户）尝试执行 $action	$curUser（普通使用者）嘗試執行 $action
+$estWaitSec 秒	$estWaitSec 秒
+$ip · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 	$ip · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 
+$label 地址不合法：$t（填 192.168.1.5 或 192.168.1.*）	$label 地址不合法：$t（填 192.168.1.5 或 192.168.1.*）
+$label 已复制	$label 已複製
+$label 最多 $max 条	$label 最多 $max 條
+$minS 字节	$minS 位元組
+$minS–$maxS 字节	$minS–$maxS 位元組
+$name · 推荐	$name · 推薦
+$note $netlifyName（${files.size} 个文件，上传 $uploaded 个，部署 ${deployId.take(8)}）。公网链接：$publicUrl	$note $netlifyName（${files.size} 個檔案，上傳 $uploaded 個，部署 ${deployId.take(8)}）。公網連結：$publicUrl
+$note $owner/$repoName（分支 $branch，${entries.size} 个文件$skipNote，提交 ${commitSha.take(7)}）。公网链接：$url	$note $owner/$repoName（分支 $branch，${entries.size} 個檔案$skipNote，提交 ${commitSha.take(7)}）。公網連結：$url
+$note $projectName（${files.size} 个文件，部署 ${depId.take(8)}）。公网链接：$url	$note $projectName（${files.size} 個檔案，部署 ${depId.take(8)}）。公網連結：$url
+$target ${minutes} 分钟（$reason）	$target ${minutes} 分鐘（$reason）
+$u 退出登录	$u 退出登入
+$unavailable 个站点的文件不可用（授权失效或被移除）	$unavailable 個站點的檔案不可用（授權失效或被移除）
+$url · 点按打开应用	$url · 點按開啟應用
+${AccountRoles.label(result.role)} ${result.user} 登录成功	${AccountRoles.label(result.role)} ${result.user} 登入成功
+${DeployProviders.label(pv)} 当前未连接	${DeployProviders.label(pv)} 當前未連線
+${cur.slug}/$lid 标签=${cur.label.ifBlank { 	${cur.slug}/$lid 標籤=${cur.label.ifBlank { 
+${cur?.slug ?: mount.slug}/$lid 标签=${cur?.label ?: 	${cur?.slug ?: mount.slug}/$lid 標籤=${cur?.label ?: 
+${estWaitSec / 60} 分 ${estWaitSec % 60} 秒	${estWaitSec / 60} 分 ${estWaitSec % 60} 秒
+${hist.size} 条	${hist.size} 條
+${list.size} 个站点	${list.size} 個站點
+${mount.slug}/${link.id} 标签=${label.ifBlank { 	${mount.slug}/${link.id} 標籤=${label.ifBlank { 
+${mount.slug}：启用=${next.enabled} 维护=${next.maintenance} 口令=${next.passwordSet} 提取码=${next.extractActive}/${next.extractCodes.size} 仅名单=${next.allowlistOnly}	${mount.slug}：啟用=${next.enabled} 維護=${next.maintenance} 口令=${next.passwordSet} 提取碼=${next.extractActive}/${next.extractCodes.size} 僅名單=${next.allowlistOnly}
+${mountsSnap.size} 个站点全部可用	${mountsSnap.size} 個站點全部可用
+${rec.repo} · 分支 ${rec.branch} · 提交 ${rec.commit.take(7)}	${rec.repo} · 分支 ${rec.branch} · 提交 ${rec.commit.take(7)}
+%.1f 秒	%.1f 秒
+%.1f 米	%.1f 米
+%.2f 公里（%.0f 米）	%.2f 公里（%.0f 米）
+%.2f 米	%.2f 米
+(?i)(?:time|时间)\\s*([=<])\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ms	(?i)(?:time|時間)\\s*([=<])\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ms
+).absolutePath}   （放网站文件夹到这里，重启后自动导入/同步）	).absolutePath}   （放網站資料夾到這裡，重啟後自動匯入/同步）
+)}   （自签名证书，可在后台查看 CA 证书）	)}   （自簽名證書，可在後臺檢視 CA 證書）
+)} 进入管理后台，手动输入上面的账号和密码登录	)} 進入管理後臺，手動輸入上面的賬號和密碼登入
+)}。请在手机「轻页」App 的其他设置里调整或清空白名单。	)}。請在手機「輕頁」App 的其他設定裡調整或清空白名單。
+)}），当前设备不在其中。	)}），當前裝置不在其中。
+)}），当前访问命中的本机地址是 ${localIp.ifEmpty {	)}），當前訪問命中的本機地址是 ${localIp.ifEmpty {
+)}），当前访问命中的本机地址是 ${localIp.ifEmpty { 	)}），當前訪問命中的本機地址是 ${localIp.ifEmpty { 
+, Locale.ROOT).format(Date(opts.expiresAt))} 到期，现已自动关闭。	, Locale.ROOT).format(Date(opts.expiresAt))} 到期，現已自動關閉。
+,\"appName\":\"轻页 LanPage\",\"user\":	,\"appName\":\"輕頁 LanPage\",\"user\":
+,\"app\":{\"name\":\"轻页 LanPage\",\"version\":	,\"app\":{\"name\":\"輕頁 LanPage\",\"version\":
+/   入口：${s.entry ?:	/   入口：${s.entry ?:
+/   入口：${s.entry ?: 	/   入口：${s.entry ?: 
+/ · 局域网访问	/ · 區域網訪問
+/ 共	/ 共
+/ 即可体验。	/ 即可體驗。
+/ 可直接访问轻页（无需端口号）\n	/ 可直接訪問輕頁（無需埠號）\n
+/ 密码	/ 密碼
+/ 已被其他站点使用	/ 已被其他站點使用
+/ 已被其他站点用作别名	/ 已被其他站點用作別名
+/ 已被其他站点用作访问路径	/ 已被其他站點用作訪問路徑
+/ 无法直接访问：80 端口未开放；需要输入端口号 http://	/ 無法直接訪問：80 埠未開放；需要輸入埠號 http://
+/ 最大	/ 最大
+/ 本地 DNS :	/ 本地 DNS :
+/ 的 80 端口被其他程序占用，不是轻页；请访问 http://	/ 的 80 埠被其他程式佔用，不是輕頁；請訪問 http://
+/${site.slug}/ · 局域网访问	/${site.slug}/ · 區域網訪問
+/10秒 总并发=	/10秒 總併發=
+/10秒 连接=	/10秒 連線=
+/</div><div class=\"meta\">文件夹	/</div><div class=\"meta\">資料夾
+/\">返回目录 →</a></footer>	/\">返回目錄 →</a></footer>
+/\">返回站点 →</a></p></div></body></html>	/\">返回站點 →</a></p></div></body></html>
+/admin/\n复制信任引导：https://	/admin/\n複製信任引導：https://
+/admin/（信任证书后可用）	/admin/（信任證書後可用）
+/runtime/bin/java\"   然后重新启动。	/runtime/bin/java\"   然後重新啟動。
+/（已开启本地数据接口）	/（已開啟本地資料介面）
+/（来源：	/（來源：
+/）\n\n删除后这个路径会立即无法访问，App 私有目录里该站点已复制导入的网页文件也会被清除，不会影响手机里原来的文件。	/）\n\n刪除後這個路徑會立即無法訪問，App 私有目錄裡該站點已複製匯入的網頁檔案也會被清除，不會影響手機裡原來的檔案。
+/）。源文件夹没有被删除；若它来自「网站」目录，之后不会自动重新导入。	/）。原始檔夾沒有被刪除；若它來自「網站」目錄，之後不會自動重新匯入。
+/）吗？\n\n· 只删除轻页里的站点副本与记录，不会删除你的源文件夹。\n· 如果它来自「网站」目录，删除后不会再次自动导入（想恢复可重新用「导入网站文件夹」）。	/）嗎？\n\n· 只刪除輕頁裡的站點副本與記錄，不會刪除你的原始檔夾。\n· 如果它來自「網站」目錄，刪除後不會再次自動匯入（想恢復可重新用「匯入網站資料夾」）。
+/）是原地引用站点。\n\n删除后这个路径会立即无法访问，App 只会移除授权记录，不会删除或修改手机里原来的文件夹和文件。	/）是原地引用站點。\n\n刪除後這個路徑會立即無法訪問，App 只會移除授權記錄，不會刪除或修改手機裡原來的資料夾和檔案。
+/）的全部网页文件上传到 GitHub Pages，并生成任何人都能访问的公网链接（https://用户名.github.io/仓库名/）。\n当前账号：@	/）的全部網頁檔案上傳到 GitHub Pages，並生成任何人都能訪問的公網連結（https://使用者名稱.github.io/倉庫名/）。\n當前賬號：@
+/）的全部网页文件以 Direct Upload 方式上传到 Cloudflare Pages，并生成任何人都能访问的公网链接（https://项目名.pages.dev/）。\n当前账号：	/）的全部網頁檔案以 Direct Upload 方式上傳到 Cloudflare Pages，並生成任何人都能訪問的公網連結（https://專案名.pages.dev/）。\n當前賬號：
+/）的全部网页文件直接上传到 Netlify，并生成任何人都能访问的公网链接（https://站点名.netlify.app/）。\n当前账号：	/）的全部網頁檔案直接上傳到 Netlify，並生成任何人都能訪問的公網連結（https://站點名.netlify.app/）。\n當前賬號：
+1 分钟内	1 分鐘內
+1 分钟内 	1 分鐘內 
+1 分钟内 $count 次错误请求（最后状态 $status）	1 分鐘內 $count 次錯誤請求（最後狀態 $status）
+1 分钟内连续触发防火墙	1 分鐘內連續觸發防火牆
+1 分钟内连续触发防火墙 	1 分鐘內連續觸發防火牆 
+1 分钟内连续触发防火墙 ${q.size} 次：$banReason	1 分鐘內連續觸發防火牆 ${q.size} 次：$banReason
+1. 同一 Wi-Fi 下的手机/电脑浏览器直接输入上面的 ★ 站点门户地址（默认 80 端口，不用输端口号）	1. 同一 Wi-Fi 下的手機/電腦瀏覽器直接輸入上面的 ★ 站點門戶地址（預設 80 埠，不用輸埠號）
+1. 点“打开 Cloudflare 创建令牌”，在浏览器里登录或注册 Cloudflare。\n	1. 點“開啟 Cloudflare 建立令牌”，在瀏覽器裡登入或註冊 Cloudflare。\n
+1. 点“打开 GitHub 生成令牌”，在浏览器里登录或注册 GitHub。\n	1. 點“開啟 GitHub 生成令牌”，在瀏覽器裡登入或註冊 GitHub。\n
+1. 点“打开 Netlify 生成令牌”，在浏览器里登录或注册 Netlify。\n	1. 點“開啟 Netlify 生成令牌”，在瀏覽器裡登入或註冊 Netlify。\n
+10 秒内新建连接	10 秒內新建連線
+10 秒内新建连接 	10 秒內新建連線 
+10 秒内新建连接 ${q.size} 次，超过上限 ${cfg.perIpConnectionsPer10s}（疑似连接洪水）	10 秒內新建連線 ${q.size} 次，超過上限 ${cfg.perIpConnectionsPer10s}（疑似連線洪水）
+10 秒内请求	10 秒內請求
+10 秒内请求 	10 秒內請求 
+10 秒内请求 ${q.size} 次，超过上限 ${cfg.perIpRequestsPer10s}（疑似请求洪水）	10 秒內請求 ${q.size} 次，超過上限 ${cfg.perIpRequestsPer10s}（疑似請求洪水）
+100% 丢失	100% 丟失
+127.0.0.1 / ::1 是本机回环地址，数据不离开当前设备，因此距离为 0 米；请填写同一局域网内另一台设备的 IP 来测距。	127.0.0.1 / ::1 是本機迴環地址，資料不離開當前裝置，因此距離為 0 米；請填寫同一區域網內另一臺裝置的 IP 來測距。
+2. 创建 API 令牌（Custom token）：权限选 Account → Cloudflare Pages → Edit 和 Account → Account Settings → Read。\n	2. 建立 API 令牌（Custom token）：許可權選 Account → Cloudflare Pages → Edit 和 Account → Account Settings → Read。\n
+2. 在 Personal access tokens 页面点 New access token，复制生成的令牌。\n	2. 在 Personal access tokens 頁面點 New access token，複製生成的令牌。\n
+2. 在令牌页面勾选 repo 权限，点底部的 Generate new token，复制生成的令牌（ghp_… 开头）。\n	2. 在令牌頁面勾選 repo 許可權，點底部的 Generate new token，複製生成的令牌（ghp_… 開頭）。\n
+2. 打开 ${urlFor(primaryIp ?:	2. 開啟 ${urlFor(primaryIp ?:
+3. 回到轻页，把令牌粘贴到下面（Account ID 可留空，自动使用第一个账户），点“验证并连接”。\n\n	3. 回到輕頁，把令牌貼上到下面（Account ID 可留空，自動使用第一個賬戶），點“驗證並連線”。\n\n
+3. 回到轻页，把令牌粘贴到下面，点“验证并连接”。\n\n	3. 回到輕頁，把令牌貼上到下面，點“驗證並連線”。\n\n
+3. 添加网站：把网站文件夹放进「网站」文件夹后重启本程序；或命令行：LanPage-CMD.exe add D:\\我的网站	3. 新增網站：把網站資料夾放進「網站」資料夾後重啟本程式；或命令列：LanPage-CMD.exe add D:\\我的網站
+;font-weight:700\">提取码</label>	;font-weight:700\">提取碼</label>
+;font-weight:700\">访问密码</label>	;font-weight:700\">訪問密碼</label>
+;margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入密码；忘记密码请联系站点管理员。</p>	;margin:0;text-align:center\">驗證透過後，這臺裝置 12 小時內無需重複輸入密碼；忘記密碼請聯絡站點管理員。</p>
+;margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入；如无法提取请联系分享人。</p>	;margin:0;text-align:center\">驗證透過後，這臺裝置 12 小時內無需重複輸入；如無法提取請聯絡分享人。</p>
+;margin:10px 0 0\">根证书 SHA-256 指纹：</p><span class=\"fp\">	;margin:10px 0 0\">根證書 SHA-256 指紋：</p><span class=\"fp\">
+;margin:8px 0 0\">服务器证书 SHA-256 指纹：</p><span class=\"fp\">	;margin:8px 0 0\">伺服器證書 SHA-256 指紋：</p><span class=\"fp\">
+;margin:8px 0 0\">服务器证书包含的地址：	;margin:8px 0 0\">伺服器證書包含的地址：
+<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>LanPage NAS</title></head><body><h2>LanPage NAS</h2><p>NAS 页面资源未加载。</p></body></html>	<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>LanPage NAS</title></head><body><h2>LanPage NAS</h2><p>NAS 頁面資源未載入。</p></body></html>
+</a> / 搜索</p>	</a> / 搜尋</p>
+</b> 个下载任务<br>你是第 <b id=\"lpPosText\">	</b> 個下載任務<br>你是第 <b id=\"lpPosText\">
+</b> 个，预计等待约 <b id=\"lpWait\">	</b> 個，預計等待約 <b id=\"lpWait\">
+</p><h1>目录	</p><h1>目錄
+</p><h1>目录 	</p><h1>目錄 
+</span> 个（按文件大小与本机上行带宽自动计算）</div>	</span> 個（按檔案大小與本機上行頻寬自動計算）</div>
+</span> 人</div>	</span> 人</div>
+</strong> · HTTPS 地址：<code>	</strong> · HTTPS 地址：<code>
+</strong><small>位</small></div>	</strong><small>位</small></div>
+</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 轻页 ·	</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 輕頁 ·
+</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 轻页 · 	</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 輕頁 · 
+</style></head><body><div class=\"wrap\"><p class=\"sub\"><a href=\"/\">门户</a> / <a href=\"/	</style></head><body><div class=\"wrap\"><p class=\"sub\"><a href=\"/\">門戶</a> / <a href=\"/
+<a class=\"btn\" href=\"/ca.crt\">下载根证书 lanpage-ca.crt</a>	<a class=\"btn\" href=\"/ca.crt\">下載根證書 lanpage-ca.crt</a>
+<a class=\"btn\" href=\"/ca.crt\">下载根证书 lanpage-ca.crt</a> 	<a class=\"btn\" href=\"/ca.crt\">下載根證書 lanpage-ca.crt</a> 
+<a class=\"lanpage-back\" href=\"/\" title=\"返回轻页门户\">← 返回门户</a>	<a class=\"lanpage-back\" href=\"/\" title=\"返回輕頁門戶\">← 返回門戶</a>
+<a href=\"/admin/\">管理后台 →</a>	<a href=\"/admin/\">管理後臺 →</a>
+<a href=\"/trust\">HTTPS 证书信任引导</a> ·	<a href=\"/trust\">HTTPS 證書信任引導</a> ·
+<a href=\"/trust\">HTTPS 证书信任引导</a> · 	<a href=\"/trust\">HTTPS 證書信任引導</a> · 
+<button class=\"btn\" type=\"submit\">验证并访问</button>	<button class=\"btn\" type=\"submit\">驗證並訪問</button>
+<div class=\"block\"><h2>Windows</h2><ol class=\"steps\"><li>下载 <code>lanpage-ca.crt</code>，双击打开 →「安装证书」。</li><li>选择「本地计算机」或「当前用户」→「将所有的证书都放入下列存储」→ 浏览并选择「受信任的根证书颁发机构」→ 完成。</li><li>重启浏览器后打开 HTTPS 地址（Chrome / Edge 会直接信任；Firefox 可在设置中开启“使用操作系统证书存储”或手动导入）。</li></ol></div>	<div class=\"block\"><h2>Windows</h2><ol class=\"steps\"><li>下載 <code>lanpage-ca.crt</code>，雙擊開啟 →「安裝證書」。</li><li>選擇「本地計算機」或「當前使用者」→「將所有的證書都放入下列儲存」→ 瀏覽並選擇「受信任的根證書頒發機構」→ 完成。</li><li>重啟瀏覽器後開啟 HTTPS 地址（Chrome / Edge 會直接信任；Firefox 可在設定中開啟“使用作業系統證書儲存”或手動匯入）。</li></ol></div>
+<div class=\"block\"><h2>iPhone / iPad</h2><ol class=\"steps\"><li>用 Safari 打开本页并点「下载根证书」，在弹窗里允许下载描述文件。</li><li>打开「设置 → 已下载描述文件」安装它；再到「设置 → 通用 → 关于本机 → 证书信任设置」，为 LanPage Local Root CA 打开完全信任开关。</li><li>回到 Safari 重新打开 HTTPS 地址。</li></ol></div>	<div class=\"block\"><h2>iPhone / iPad</h2><ol class=\"steps\"><li>用 Safari 開啟本頁並點「下載根證書」，在彈窗裡允許下載描述檔案。</li><li>開啟「設定 → 已下載描述檔案」安裝它；再到「設定 → 通用 → 關於本機 → 證書信任設定」，為 LanPage Local Root CA 開啟完全信任開關。</li><li>回到 Safari 重新開啟 HTTPS 地址。</li></ol></div>
+<div class=\"block\"><h2>macOS</h2><ol class=\"steps\"><li>下载并双击 <code>lanpage-ca.crt</code>，把证书加入“系统”钥匙串。</li><li>在钥匙串访问里双击「LanPage Local Root CA」→ 信任 → 设为「始终信任」。</li><li>重启 Safari / Chrome 后打开 HTTPS 地址。</li></ol></div>	<div class=\"block\"><h2>macOS</h2><ol class=\"steps\"><li>下載並雙擊 <code>lanpage-ca.crt</code>，把證書加入“系統”鑰匙串。</li><li>在鑰匙串訪問裡雙擊「LanPage Local Root CA」→ 信任 → 設為「始終信任」。</li><li>重啟 Safari / Chrome 後開啟 HTTPS 地址。</li></ol></div>
+<div class=\"brand\"><i class=\"dot\"></i>LanPage · 轻页 · 下载排队</div>	<div class=\"brand\"><i class=\"dot\"></i>LanPage · 輕頁 · 下載排隊</div>
+<div class=\"card\" style=\"margin-top:14px\"><div class=\"block\"><h2>2. 把根证书安装为受信任证书</h2>	<div class=\"card\" style=\"margin-top:14px\"><div class=\"block\"><h2>2. 把根證書安裝為受信任證書</h2>
+<div class=\"card\" style=\"margin-top:14px\"><h2>常见问题</h2><ol class=\"steps\">	<div class=\"card\" style=\"margin-top:14px\"><h2>常見問題</h2><ol class=\"steps\">
+<div class=\"card\"><h2>HTTPS 还没有开启</h2>	<div class=\"card\"><h2>HTTPS 還沒有開啟</h2>
+<div class=\"empty\"><div class=\"ic\">&lt;/&gt;</div><h2>还没有发布任何站点</h2>	<div class=\"empty\"><div class=\"ic\">&lt;/&gt;</div><h2>還沒有釋出任何站點</h2>
+<div class=\"empty\">没有找到包含「	<div class=\"empty\">沒有找到包含「
+<div class=\"empty\">输入关键词后按回车开始搜索。</div>	<div class=\"empty\">輸入關鍵詞後按回車開始搜尋。</div>
+<div class=\"ring\"><small>当前排第</small><strong id=\"lpPos\">	<div class=\"ring\"><small>當前排第</small><strong id=\"lpPos\">
+<div class=\"row\"><span class=\"meta\">这个目录是空的。</span></div>	<div class=\"row\"><span class=\"meta\">這個目錄是空的。</span></div>
+<div class=\"status\" id=\"lpStatus\">正在等待空闲下载通道…</div>	<div class=\"status\" id=\"lpStatus\">正在等待空閒下載通道…</div>
+<div>同文件并发上限：<span id=\"lpLimit\">	<div>同檔案併發上限：<span id=\"lpLimit\">
+<div>当前排队人数：<span id=\"lpWaiting\">	<div>當前排隊人數：<span id=\"lpWaiting\">
+<div>排序规则：先到先得，同一文件按队列顺序依次放行</div>	<div>排序規則：先到先得，同一檔案按佇列順序依次放行</div>
+<footer class=\"foot\"><span>LanPage · 轻页 · 本地 HTTPS</span><a href=\"/\">返回站点门户 →</a></footer>	<footer class=\"foot\"><span>LanPage · 輕頁 · 本地 HTTPS</span><a href=\"/\">返回站點門戶 →</a></footer>
+<footer class=\"foot\"><span>由手机「轻页」渲染 · 只读静态文件</span><a href=\"/	<footer class=\"foot\"><span>由手機「輕頁」渲染 · 只讀靜態檔案</span><a href=\"/
+<h1 style=\"font-size:21px;margin:0 0 6px\">此网站受到保护</h1>	<h1 style=\"font-size:21px;margin:0 0 6px\">此網站受到保護</h1>
+<h1>下载请求较多，正在为你排队</h1>	<h1>下載請求較多，正在為你排隊</h1>
+<h1>站内搜索</h1>	<h1>站內搜尋</h1>
+<h2>1. 下载根证书</h2>	<h2>1. 下載根證書</h2>
+<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 本地 HTTPS</p><h1>让浏览器信任本地 HTTPS 证书</h1>	<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 本地 HTTPS</p><h1>讓瀏覽器信任本地 HTTPS 證書</h1>
+<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 轻页</p><h1>	<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 輕頁</p><h1>
+<html><body style='width:380px'><b>密码已复制到剪贴板</b>，并已用浏览器打开管理后台。	<html><body style='width:380px'><b>密碼已複製到剪貼簿</b>，並已用瀏覽器開啟管理後臺。
+<html><body style='width:380px'>· 关闭窗口会停止服务并退出。<br>· 站点来自程序旁的「网站」文件夹（每个子文件夹一个站点），也可以在「站点」页从任意文件夹导入。</body></html>	<html><body style='width:380px'>· 關閉視窗會停止服務並退出。<br>· 站點來自程式旁的「網站」資料夾（每個子資料夾一個站點），也可以在「站點」頁從任意資料夾匯入。</body></html>
+<html><body style='width:380px'>服务还没启动：<b>密码已复制到剪贴板</b>。请先点左侧「启动服务」，再点本按钮打开管理后台。</body></html>	<html><body style='width:380px'>服務還沒啟動：<b>密碼已複製到剪貼簿</b>。請先點左側「啟動服務」，再點本按鈕開啟管理後臺。</body></html>
+<html><body style='width:380px'>点它会把后台密码复制到剪贴板，并用默认浏览器打开管理后台登录页。	<html><body style='width:380px'>點它會把後臺密碼複製到剪貼簿，並用預設瀏覽器開啟管理後臺登入頁。
+<html>GitHub 需要带 <b>repo</b> 权限的 Personal Access Token（令牌仅保存在本机 数据目录\\deploy，不会回显）。<br>Cloudflare 需要 <b>Account → Cloudflare Pages → Edit</b> 权限的 API 令牌；账户 ID 留空会自动取第一个账户。</html>	<html>GitHub 需要帶 <b>repo</b> 許可權的 Personal Access Token（令牌僅儲存在本機 資料目錄\\deploy，不會回顯）。<br>Cloudflare 需要 <b>Account → Cloudflare Pages → Edit</b> 許可權的 API 令牌；賬戶 ID 留空會自動取第一個賬戶。</html>
+<html>把含 index.html 的网站文件夹放进程序旁的「网站」目录，再点「重新扫描」即可导入 / 同步更新。	<html>把含 index.html 的網站資料夾放程序序旁的「網站」目錄，再點「重新掃描」即可匯入 / 同步更新。
+<input id=\"dirFilter\" class=\"filter\" type=\"search\" placeholder=\"筛选当前目录的文件名…\" value=\"	<input id=\"dirFilter\" class=\"filter\" type=\"search\" placeholder=\"篩選當前目錄的檔名…\" value=\"
+<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid	<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"請輸入訪問密碼\" style=\"border:1px solid
+<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid 	<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"請輸入訪問密碼\" style=\"border:1px solid 
+<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid ${p.border};border-radius:12px;padding:11px 12px;font-size:15px;color:${p.ink};background:#fff;width:100%;box-sizing:border-box\">	<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"請輸入訪問密碼\" style=\"border:1px solid ${p.border};border-radius:12px;padding:11px 12px;font-size:15px;color:${p.ink};background:#fff;width:100%;box-sizing:border-box\">
+<input id=\"siteSearch\" class=\"search\" type=\"search\" placeholder=\"搜索站点名称、路径或简介…\" aria-label=\"搜索站点\">	<input id=\"siteSearch\" class=\"search\" type=\"search\" placeholder=\"搜尋站點名稱、路徑或簡介…\" aria-label=\"搜尋站點\">
+<label for=\"lanpage-code\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">提取码</label>	<label for=\"lanpage-code\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">提取碼</label>
+<label for=\"lanpage-pass\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">访问密码</label>	<label for=\"lanpage-pass\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">訪問密碼</label>
+<li><strong>关于自定义域名（如 aiuse.ai）：</strong>它只是写进证书的“名字”，轻页不会也不能替你修改公网 DNS。域名在公网指向别人的服务器时，浏览器当然打开的是外网网站。想让域名访问到这台手机有两种办法：① 在路由器自定义 DNS / 设备的 hosts 文件里把该域名指向手机 IP；② 在后台「HTTPS 与证书 → 本地 DNS」开启本地 DNS，把访问设备的 DNS 改成这台手机的 IP，再把域名填进「自定义域名」。</li>	<li><strong>關於自定義域名（如 aiuse.ai）：</strong>它只是寫進證書的“名字”，輕頁不會也不能替你修改公網 DNS。域名在公網指向別人的伺服器時，瀏覽器當然開啟的是外網網站。想讓域名訪問到這臺手機有兩種辦法：① 在路由器自定義 DNS / 裝置的 hosts 檔案裡把該域名指向手機 IP；② 在後臺「HTTPS 與證書 → 本地 DNS」開啟本地 DNS，把訪問裝置的 DNS 改成這臺手機的 IP，再把域名填進「自定義域名」。</li>
+<li><strong>必须选「CA 证书」安装，不要选「VPN 和应用」</strong>（选错分类 Chrome 不会信任它）：<br>· 小米 / HyperOS：设置 → 更多设置 → 系统安全 → 加密与凭据 → 安装证书 → CA 证书<br>· 华为 / 荣耀：设置 → 安全 → 更多安全设置 → 加密和凭据 → 从存储设备安装 → CA 证书<br>· OPPO / vivo / 一加 / 真我：设置 → 安全（或隐私）→ 系统安全 → 加密与凭据 → 安装证书 → CA 证书<br>· 原生 Android / 三星：设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书（可在设置里直接搜索“CA 证书”）</li>	<li><strong>必須選「CA 證書」安裝，不要選「VPN 和應用」</strong>（選錯分類 Chrome 不會信任它）：<br>· 小米 / HyperOS：設定 → 更多設定 → 系統安全 → 加密與憑據 → 安裝證書 → CA 證書<br>· 華為 / 榮耀：設定 → 安全 → 更多安全設定 → 加密和憑據 → 從儲存裝置安裝 → CA 證書<br>· OPPO / vivo / 一加 / 真我：設定 → 安全（或隱私）→ 系統安全 → 加密與憑據 → 安裝證書 → CA 證書<br>· 原生 Android / 三星：設定 → 安全 → 加密與憑據 → 安裝證書 → CA 證書（可在設定裡直接搜尋“CA 證書”）</li>
+<li>不安装根证书也能用 HTTPS，只是浏览器会提示“证书不受信任”；点“继续访问”后同样可以打开页面。</li>	<li>不安裝根證書也能用 HTTPS，只是瀏覽器會提示“證書不受信任”；點“繼續訪問”後同樣可以開啟頁面。</li>
+<li>仍然提示不受信任时：多数是装进了「VPN 和应用用户证书」——先删掉它，再按第 2 步重装到「CA 证书」；无痕模式、隐私空间 / 应用分身不会读取用户证书，请用普通窗口访问。</li></ol></div>	<li>仍然提示不受信任時：多數是裝進了「VPN 和應用使用者證書」——先刪掉它，再按第 2 步重灌到「CA 證書」；無痕模式、隱私空間 / 應用分身不會讀取使用者證書，請用普通視窗訪問。</li></ol></div>
+<li>从多任务里把浏览器<strong>彻底划掉再重新打开</strong> <code>	<li>從多工裡把瀏覽器<strong>徹底劃掉再重新開啟</strong> <code>
+<li>如果点了「重置根证书」，旧根证书立即失效，所有设备都需要重新下载安装新的根证书。</li>	<li>如果點了「重置根證書」，舊根證書立即失效，所有裝置都需要重新下載安裝新的根證書。</li>
+<li>想让浏览器不再弹警告，<strong>每个要访问的设备都要各自安装一次根证书</strong>；只在手机上装了，电脑 / 别的手机仍会提示。</li>	<li>想讓瀏覽器不再彈警告，<strong>每個要訪問的裝置都要各自安裝一次根證書</strong>；只在手機上裝了，電腦 / 別的手機仍會提示。</li>
+<li>手机换了 Wi‑Fi、IP 变化后，到后台「HTTPS 与证书」点「重签服务器证书」，再用新地址访问即可；根证书不用重装。</li>	<li>手機換了 Wi‑Fi、IP 變化後，到後臺「HTTPS 與證書」點「重籤伺服器證書」，再用新地址訪問即可；根證書不用重灌。</li>
+<li>证书只对证书信息里列出的地址有效：手机 IP 变了或访问了没写进「自定义域名」的名字，会再次提示不受信任——到后台「HTTPS 与证书」重签服务器证书即可（根证书不用重装）。</li>	<li>證書只對證書資訊裡列出的地址有效：手機 IP 變了或訪問了沒寫進「自定義域名」的名字，會再次提示不受信任——到後臺「HTTPS 與證書」重籤伺服器證書即可（根證書不用重灌）。</li>
+<li>选择刚下载的 <code>lanpage-ca.crt</code>，按提示确认安装（可能需要输入锁屏密码）。</li>	<li>選擇剛下載的 <code>lanpage-ca.crt</code>，按提示確認安裝（可能需要輸入鎖屏密碼）。</li>
+<li>验证是否成功：设置 → 安全 → 加密与凭据 → 受信任的凭据 →「用户」标签，应能看到 <code>LanPage Local Root CA</code>。</li>	<li>驗證是否成功：設定 → 安全 → 加密與憑據 → 受信任的憑據 →「使用者」標籤，應能看到 <code>LanPage Local Root CA</code>。</li>
+<nav class=\"crumbs\" aria-label=\"面包屑导航\"><a href=\"/\">门户</a>	<nav class=\"crumbs\" aria-label=\"麵包屑導航\"><a href=\"/\">門戶</a>
+<ol class=\"steps\"><li>在本页点「下载根证书」（文件名 <code>lanpage-ca.crt</code>）。</li>	<ol class=\"steps\"><li>在本頁點「下載根證書」（檔名 <code>lanpage-ca.crt</code>）。</li>
+<p class=\"foot\" style=\"justify-content:center\"><span>LanPage · 轻页 · 局域网小站</span></p></div></body></html>	<p class=\"foot\" style=\"justify-content:center\"><span>LanPage · 輕頁 · 區域網小站</span></p></div></body></html>
+<p class=\"foot\"><span>LanPage · 轻页 · 站内搜索</span><a href=\"/	<p class=\"foot\"><span>LanPage · 輕頁 · 站內搜尋</span><a href=\"/
+<p class=\"foot\">由手机「轻页」在局域网共享 · 只读静态文件</p>	<p class=\"foot\">由手機「輕頁」在區域網共享 · 只讀靜態檔案</p>
+<p class=\"hint\">请保持此页面打开。轮到你时会自动开始下载，无需手动刷新。</p>	<p class=\"hint\">請保持此頁面開啟。輪到你時會自動開始下載，無需手動重新整理。</p>
+<p class=\"lead\" style=\"margin:6px 0 0\">只安装一次即可；重新打开 HTTPS 后，同一 Wi‑Fi 下的其他设备也需要各自安装这个根证书。</p></div>	<p class=\"lead\" style=\"margin:6px 0 0\">只安裝一次即可；重新開啟 HTTPS 後，同一 Wi‑Fi 下的其他裝置也需要各自安裝這個根證書。</p></div>
+<p class=\"lead\" style=\"margin:6px 0 10px\">这是这台手机本地生成的根证书（CA），只用于给本机局域网小站签发证书。下载后请核对下面的指纹再安装。</p>	<p class=\"lead\" style=\"margin:6px 0 10px\">這是這臺手機本地生成的根證書（CA），只用於給本機區域網小站簽發證書。下載後請核對下面的指紋再安裝。</p>
+<p class=\"lead\" style=\"margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#FFF4E5;color:#8A4B00\">看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”= 这台设备还没有信任轻页根证书。按下面步骤装一次即可。如果就在运行轻页的这台手机上访问，可直接打开轻页 App →「HTTPS 证书与信任引导」→「安装根证书到本机」一键调起系统安装界面。</p>	<p class=\"lead\" style=\"margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#FFF4E5;color:#8A4B00\">看到“你的連線不是專用連線 / NET::ERR_CERT_AUTHORITY_INVALID”= 這臺裝置還沒有信任輕頁根證書。按下面步驟裝一次即可。如果就在執行輕頁的這臺手機上訪問，可直接開啟輕頁 App →「HTTPS 證書與信任引導」→「安裝根證書到本機」一鍵調起系統安裝介面。</p>
+<p class=\"lead\" style=\"margin:8px 0 0\">请先在手机 App 或管理后台的「HTTPS 与证书」里开启 HTTPS。开启后回到本页即可下载根证书。</p></div>	<p class=\"lead\" style=\"margin:8px 0 0\">請先在手機 App 或管理後臺的「HTTPS 與證書」裡開啟 HTTPS。開啟後回到本頁即可下載根證書。</p></div>
+<p class=\"lead\">下面这些站点都运行在这台手机上。点开卡片即可访问；其他 HTML 页面也可以直接用 <code>/站点路径/</code> 互相链接。文本与图片可直接在浏览器打开，其他文件会提供下载。</p>	<p class=\"lead\">下面這些站點都執行在這臺手機上。點開卡片即可訪問；其他 HTML 頁面也可以直接用 <code>/站點路徑/</code> 互相連結。文字與圖片可直接在瀏覽器開啟，其他檔案會提供下載。</p>
+<p class=\"lead\">前面还有 <b id=\"lpAhead\">	<p class=\"lead\">前面還有 <b id=\"lpAhead\">
+<p class=\"more\">本目录共有	<p class=\"more\">本目錄共有
+<p class=\"more\">本目录共有 	<p class=\"more\">本目錄共有 
+<p class=\"sub\" style=\"margin:0\">请输入访问密码后再进行访问。</p>	<p class=\"sub\" style=\"margin:0\">請輸入訪問密碼後再進行訪問。</p>
+<p class=\"sub\">Markdown 在线预览 · <a href=\"	<p class=\"sub\">Markdown 線上預覽 · <a href=\"
+<p class=\"sub\">在「	<p class=\"sub\">在「
+<p class=\"sub\">找到	<p class=\"sub\">找到
+<p class=\"sub\">找到 	<p class=\"sub\">找到 
+<p class=\"sub\">把下面的根证书安装为设备的受信任证书，之后访问 HTTPS 地址就不会再出现“不安全”警告。</p></div></header>	<p class=\"sub\">把下面的根證書安裝為裝置的受信任證書，之後訪問 HTTPS 地址就不會再出現“不安全”警告。</p></div></header>
+<p class=\"tip\">排序：	<p class=\"tip\">排序：
+<p class=\"tip\">点击文件可在线预览：图片图集、音频播放器（歌单/进度/歌手/专辑封面）、视频边下边播、PDF、文本与压缩包目录查看；<strong>右键文件（手机长按或点 ⋯）可检查 MD5 / SHA-1 / SHA-256 哈希</strong>。压缩包内文件只读不可单独下载，可下载整个压缩包。需要直接下载时在地址后加 <code>?download=1</code>，或把路径改成 <code>/dl/站点/文件</code>。	<p class=\"tip\">點選檔案可線上預覽：圖片圖集、音訊播放器（歌單/進度/歌手/專輯封面）、影片邊下邊播、PDF、文字與壓縮包目錄檢視；<strong>右鍵檔案（手機長按或點 ⋯）可檢查 MD5 / SHA-1 / SHA-256 雜湊</strong>。壓縮包內檔案只讀不可單獨下載，可下載整個壓縮包。需要直接下載時在地址後加 <code>?download=1</code>，或把路徑改成 <code>/dl/站點/檔案</code>。
+<p id=\"filterEmpty\" class=\"tip\" hidden>没有匹配的文件。</p>	<p id=\"filterEmpty\" class=\"tip\" hidden>沒有匹配的檔案。</p>
+<p id=\"searchEmpty\" class=\"lead\" style=\"margin-top:14px\" hidden>没有找到匹配的站点。</p>	<p id=\"searchEmpty\" class=\"lead\" style=\"margin-top:14px\" hidden>沒有找到匹配的站點。</p>
+<p style=\"font-size:12.5px;color:${p.muted};margin:10px 0 0\">根证书 SHA-256 指纹：</p><span class=\"fp\">	<p style=\"font-size:12.5px;color:${p.muted};margin:10px 0 0\">根證書 SHA-256 指紋：</p><span class=\"fp\">
+<p style=\"font-size:12.5px;color:${p.muted};margin:8px 0 0\">服务器证书 SHA-256 指纹：</p><span class=\"fp\">	<p style=\"font-size:12.5px;color:${p.muted};margin:8px 0 0\">伺服器證書 SHA-256 指紋：</p><span class=\"fp\">
+<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入密码；忘记密码请联系站点管理员。</p>	<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">驗證透過後，這臺裝置 12 小時內無需重複輸入密碼；忘記密碼請聯絡站點管理員。</p>
+<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入；如无法提取请联系分享人。</p>	<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">驗證透過後，這臺裝置 12 小時內無需重複輸入；如無法提取請聯絡分享人。</p>
+<p style=\"font-size:12px;color:${p.muted};margin:8px 0 0\">服务器证书包含的地址：	<p style=\"font-size:12px;color:${p.muted};margin:8px 0 0\">伺服器證書包含的地址：
+<p style=\"font-size:13px;color:#64706A;margin-top:18px\"><a href=\"/\" style=\"color:#1E6B58;text-decoration:none\">LanPage · 轻页</a></p></body></html>	<p style=\"font-size:13px;color:#64706A;margin-top:18px\"><a href=\"/\" style=\"color:#1E6B58;text-decoration:none\">LanPage · 輕頁</a></p></body></html>
+<p style=\"margin:12px 0 0;font-size:12.5px;color:${p.muted}\">HTTPS 端口：<strong>	<p style=\"margin:12px 0 0;font-size:12.5px;color:${p.muted}\">HTTPS 埠：<strong>
+<p>在手机「轻页」里选择文件夹或文件（可原地引用，不占额外空间），会自动创建一个站点并分配访问路径（例如 <strong>/home/</strong>、<strong>/game/</strong>）。<br>也可以登录管理后台修改站点路径、名称、入口文件和访问策略。</p></div>	<p>在手機「輕頁」裡選擇資料夾或檔案（可原地引用，不佔額外空間），會自動建立一個站點並分配訪問路徑（例如 <strong>/home/</strong>、<strong>/game/</strong>）。<br>也可以登入管理後臺修改站點路徑、名稱、入口檔案和訪問策略。</p></div>
+<span class=\"heat\">今日	<span class=\"heat\">今日
+<span class=\"heat\">今日 	<span class=\"heat\">今日 
+<strong>该站点已禁止下载文件，仅可直接预览的内容可打开。</strong>	<strong>該站點已禁止下載檔案，僅可直接預覽的內容可開啟。</strong>
+<title>HTTPS 证书信任引导 · 轻页</title><style>	<title>HTTPS 證書信任引導 · 輕頁</title><style>
+<title>搜索 ·	<title>搜尋 ·
+<title>搜索 · 	<title>搜尋 · 
+<title>正在排队 ·	<title>正在排隊 ·
+<title>正在排队 · 	<title>正在排隊 · 
+<title>此网站受到保护 ·	<title>此網站受到保護 ·
+<title>此网站受到保护 · 	<title>此網站受到保護 · 
+<title>此网站受到保护 · ${esc(siteTitle)}</title><style>${baseCss(p)}.box{max-width:420px;margin:9vh auto 0}.lock{width:52px;height:52px;border-radius:16px;background:${p.soft};color:${p.primary};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px}</style>	<title>此網站受到保護 · ${esc(siteTitle)}</title><style>${baseCss(p)}.box{max-width:420px;margin:9vh auto 0}.lock{width:52px;height:52px;border-radius:16px;background:${p.soft};color:${p.primary};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px}</style>
+<title>目录	<title>目錄
+<title>目录 	<title>目錄 
+<令牌>	<令牌>
+?download=1\">下载源文件</a></p></div></header>	?download=1\">下載原始檔</a></p></div></header>
+Cloudflare API 令牌无效或权限不足（	Cloudflare API 令牌無效或許可權不足（
+Cloudflare API 令牌无效或权限不足（${r.code}），请重新生成并粘贴	Cloudflare API 令牌無效或許可權不足（${r.code}），請重新生成並貼上
+Cloudflare Account ID（可选，留空自动选择第一个账户）	Cloudflare Account ID（可選，留空自動選擇第一個賬戶）
+Cloudflare Pages 发布失败，请登录 Cloudflare 控制台查看构建日志	Cloudflare Pages 釋出失敗，請登入 Cloudflare 控制檯檢視構建日誌
+Cloudflare Pages 正在发布	Cloudflare Pages 正在釋出
+Cloudflare Pages 项目名（小写字母、数字、连字符；同名项目会更新为最新版本）	Cloudflare Pages 專案名（小寫字母、數字、連字元；同名專案會更新為最新版本）
+Cloudflare 上找不到这次部署（可能已过期或被删除）	Cloudflare 上找不到這次部署（可能已過期或被刪除）
+Cloudflare 令牌缺失，请断开后重新连接	Cloudflare 令牌缺失，請斷開後重新連線
+Cloudflare 令牌缺失，请重新连接	Cloudflare 令牌缺失，請重新連線
+Cloudflare 账号「${accountName.ifBlank { accountId }}」里已存在同名 Pages 项目「	Cloudflare 賬號「${accountName.ifBlank { accountId }}」裡已存在同名 Pages 專案「
+Cloudflare 账号「${accountName.ifBlank { accountId }}」里已存在同名 Pages 项目「$projectName」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如 ${projectName}-site）。	Cloudflare 賬號「${accountName.ifBlank { accountId }}」裡已存在同名 Pages 專案「$projectName」，且不是由輕頁建立的。為避免覆蓋你現有的專案，請換一個專案名（例如 ${projectName}-site）。
+Cloudflare 账号未连接，无法刷新状态	Cloudflare 賬號未連線，無法重新整理狀態
+Cloudflare 账户 ID（留空自动选择第一个账户）	Cloudflare 賬戶 ID（留空自動選擇第一個賬戶）
+DNS 端口请填写 1–65535 之间的数字	DNS 埠請填寫 1–65535 之間的數字
+DNS 端口请填写 1–65535 之间的数字（标准 DNS 端口是 53）	DNS 埠請填寫 1–65535 之間的數字（標準 DNS 埠是 53）
+GitHub Pages（用户名.github.io/仓库名/）	GitHub Pages（使用者名稱.github.io/倉庫名/）
+GitHub 上已存在同名仓库	GitHub 上已存在同名倉庫
+GitHub 上已存在同名仓库 	GitHub 上已存在同名倉庫 
+GitHub 上已存在同名仓库 $owner/$repoName，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如 ${repoName}-site）。	GitHub 上已存在同名倉庫 $owner/$repoName，且不是由輕頁建立的。為避免覆蓋你現有的程式碼，請換一個倉庫名（例如 ${repoName}-site）。
+GitHub 令牌无效或已过期（401），请重新生成并粘贴	GitHub 令牌無效或已過期（401），請重新生成並貼上
+GitHub 账号未连接，无法刷新状态	GitHub 賬號未連線，無法重新整理狀態
+GitHub 返回内容缺少 login	GitHub 返回內容缺少 login
+GitHub：ghp_… 或 github_pat_…（需 repo 权限）；Cloudflare：API 令牌；Netlify：Personal Access Token	GitHub：ghp_… 或 github_pat_…（需 repo 許可權）；Cloudflare：API 令牌；Netlify：Personal Access Token
+HTTP 地址仍然可用：http://	HTTP 地址仍然可用：http://
+HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为	HTTP 埠不能與 HTTPS 埠相同（HTTPS 當前為
+HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为 	HTTP 埠不能與 HTTPS 埠相同（HTTPS 當前為 
+HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为 ${snap.httpsPort}）	HTTP 埠不能與 HTTPS 埠相同（HTTPS 當前為 ${snap.httpsPort}）
+HTTP 端口（80 可直接用 IP 访问，无需输端口）	HTTP 埠（80 可直接用 IP 訪問，無需輸埠）
+HTTP/1.1 429 Too Many Requests\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 36\r\nRetry-After: 5\r\nConnection: close\r\n\r\n同时连接数过多，请稍后再试。	HTTP/1.1 429 Too Many Requests\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 36\r\nRetry-After: 5\r\nConnection: close\r\n\r\n同時連線數過多，請稍後再試。
+HTTPS 与本地证书	HTTPS 與本地證書
+HTTPS 已开启，端口	HTTPS 已開啟，埠
+HTTPS 已开启，端口 	HTTPS 已開啟，埠 
+HTTPS 已开启，端口 ${backend.httpsPort()}	HTTPS 已開啟，埠 ${backend.httpsPort()}
+HTTPS 已开启：	HTTPS 已開啟：
+HTTPS 当前未开启。启动共享后，在网页管理后台“设置 → HTTPS 与本地证书”里打开开关，即可同时开启 HTTP 与 HTTPS。\n	HTTPS 當前未開啟。啟動共享後，在網頁管理後臺“設定 → HTTPS 與本地證書”裡開啟開關，即可同時開啟 HTTP 與 HTTPS。\n
+HTTPS 端口	HTTPS 埠
+HTTPS 端口不能与 HTTP 端口（	HTTPS 埠不能與 HTTP 埠（
+HTTPS 端口不能与 HTTP 端口（${snap.port}）相同	HTTPS 埠不能與 HTTP 埠（${snap.port}）相同
+HTTPS 端口请填写 1024–65535 之间的数字	HTTPS 埠請填寫 1024–65535 之間的數字
+HTTPS 端口需要是 1024–65535 的整数	HTTPS 埠需要是 1024–65535 的整數
+HTTPS 端口（	HTTPS 埠（
+HTTPS 端口（${snap.httpsPort}）不能与 HTTP 端口相同	HTTPS 埠（${snap.httpsPort}）不能與 HTTP 埠相同
+HTTPS 证书不可用	HTTPS 證書不可用
+HTTPS 证书与信任引导	HTTPS 證書與信任引導
+HTTPS（可选）	HTTPS（可選）
+HTTPS：$state\n本地 CA 证书已内置，信任后浏览器不再提示不安全。$tip	HTTPS：$state\n本地 CA 證書已內建，信任後瀏覽器不再提示不安全。$tip
+HTTPS：https://$hostIp:$hp/admin/（信任证书后可用）	HTTPS：https://$hostIp:$hp/admin/（信任證書後可用）
+HTTPS：未开启（HTTP :	HTTPS：未開啟（HTTP :
+HTTPS：未开启（HTTP :${currentPort()}）\n可在网页后台“高级设置 / HTTPS”里开启，同开 HTTP 与 HTTPS。$tip	HTTPS：未開啟（HTTP :${currentPort()}）\n可在網頁後臺“高階設定 / HTTPS”裡開啟，同開 HTTP 與 HTTPS。$tip
+ICMP 标识符 id：${if (idNo > 0) idNo.toString() else	ICMP 識別符號 id：${if (idNo > 0) idNo.toString() else
+ICMP 标识符 id：${if (idNo > 0) idNo.toString() else 	ICMP 識別符號 id：${if (idNo > 0) idNo.toString() else 
+IP / 端口检测	IP / 埠檢測
+IP 未知	IP 未知
+IP 格式不正确，请填写如 192.168.1.23 或 192.168.1.* 的地址	IP 格式不正確，請填寫如 192.168.1.23 或 192.168.1.* 的地址
+IP 格式不正确，请填写如 192.168.1.50 或 192.168.1.* 的地址	IP 格式不正確，請填寫如 192.168.1.50 或 192.168.1.* 的地址
+IP 通道与端口检测	IP 通道與埠檢測
+JSON 数组中有	JSON 陣列中有
+JSON 数组中有 	JSON 陣列中有 
+JSON 数组中有 ${items.size - valid.size} 项不是合法的对象或值	JSON 陣列中有 ${items.size - valid.size} 項不是合法的物件或值
+JSON 数组是空的	JSON 陣列是空的
+KB 上限	KB 上限
+LanPage 一键部署的静态网站（由轻页 App 创建）	LanPage 一鍵部署的靜態網站（由輕頁 App 建立）
+LanPage 轻页 - 阻止其他设备 Ping 本机 (IPv4)	LanPage 輕頁 - 阻止其他裝置 Ping 本機 (IPv4)
+LanPage 轻页 - 阻止其他设备 Ping 本机 (IPv6)	LanPage 輕頁 - 阻止其他裝置 Ping 本機 (IPv6)
+LanPage 轻页局域网服务 (Java)	LanPage 輕頁區域網服務 (Java)
+LanPage数据	LanPage資料
+Linux 版	Linux 版
+MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。	MB）。複製匯入需要額外空間，建議改用“引用資料夾/檔案”，不會複製檔案、不佔空間。
+MB），今日已用完，明天会自动恢复。	MB），今日已用完，明天會自動恢復。
+MB，这个文件（	MB，這個檔案（
+MIME 映射格式应为 扩展名=类型，例如 md=text/markdown：	MIME 對映格式應為 副檔名=型別，例如 md=text/markdown：
+MIME 映射格式应为 扩展名=类型，例如 md=text/markdown：$t	MIME 對映格式應為 副檔名=型別，例如 md=text/markdown：$t
+Mbps，阈值=	Mbps，閾值=
+NAS 文件夹不可用	NAS 資料夾不可用
+NAS 模式仅限局域网访问	NAS 模式僅限區域網訪問
+Netlify 上找不到这次部署（可能已过期或被删除）	Netlify 上找不到這次部署（可能已過期或被刪除）
+Netlify 令牌无效或已过期（401），请重新生成并粘贴	Netlify 令牌無效或已過期（401），請重新生成並貼上
+Netlify 令牌缺失，请断开后重新连接	Netlify 令牌缺失，請斷開後重新連線
+Netlify 令牌缺失，请重新连接	Netlify 令牌缺失，請重新連線
+Netlify 发布失败，请登录 Netlify 控制台查看部署日志	Netlify 釋出失敗，請登入 Netlify 控制檯檢視部署日誌
+Netlify 发布状态：	Netlify 釋出狀態：
+Netlify 发布状态：$state	Netlify 釋出狀態：$state
+Netlify 正在发布，请稍后再试	Netlify 正在釋出，請稍後再試
+Netlify 没有返回站点 id	Netlify 沒有返回站點 id
+Netlify 没有返回部署 id	Netlify 沒有返回部署 id
+Netlify 站点名「	Netlify 站點名「
+Netlify 站点名「$wantedName」已被占用，请换一个名称再试（例如 ${wantedName}-2）	Netlify 站點名「$wantedName」已被佔用，請換一個名稱再試（例如 ${wantedName}-2）
+Netlify 站点名（小写字母、数字、连字符；同名站点会更新为最新版本）	Netlify 站點名（小寫字母、數字、連字元；同名站點會更新為最新版本）
+Netlify 账号未连接，无法刷新状态	Netlify 賬號未連線，無法重新整理狀態
+Netlify 返回内容缺少用户信息	Netlify 返回內容缺少使用者資訊
+Pages 已开启，等待首次构建（链接：	Pages 已開啟，等待首次構建（連結：
+Pages 已开启，等待首次构建（链接：$url）	Pages 已開啟，等待首次構建（連結：$url）
+Ping 入站监听	Ping 入站監聽
+Ping 测试	Ping 測試
+QQ浏览器	QQ瀏覽器
+UA 黑名单关键字不能包含控制字符	UA 黑名單關鍵字不能包含控制字元
+UA 黑名单关键字不能超过 40 个字符：	UA 黑名單關鍵字不能超過 40 個字元：
+UA 黑名单关键字不能超过 40 个字符：${t.take(20)}…	UA 黑名單關鍵字不能超過 40 個字元：${t.take(20)}…
+UA 黑名单最多 30 个关键字	UA 黑名單最多 30 個關鍵字
+WebView2 初始化失败（内置 WebView2Runtime 目录缺失或损坏）：	WebView2 初始化失敗（內建 WebView2Runtime 目錄缺失或損壞）：
+Wi-Fi / 空气（约 1.0c）	Wi-Fi / 空氣（約 1.0c）
+Windows 版	Windows 版
+Windows 防火墙没有放行时，手机等局域网设备打不开页面。点右侧按钮，在系统弹窗里点「是」，程序会自动把当前目录的 Java 服务加入放行名单。	Windows 防火牆沒有放行時，手機等區域網裝置打不開頁面。點右側按鈕，在系統彈窗裡點「是」，程式會自動把當前目錄的 Java 服務加入放行名單。
+ZIP 内单个文件超过 256 MB：	ZIP 內單個檔案超過 256 MB：
+ZIP 内单个文件超过 256 MB：$rawName	ZIP 內單個檔案超過 256 MB：$rawName
+ZIP 内含不安全的路径：	ZIP 內含不安全的路徑：
+ZIP 内含不安全的路径：$rawName	ZIP 內含不安全的路徑：$rawName
+ZIP 内文件数量超过 4000 个，请精简后再导入	ZIP 內檔案數量超過 4000 個，請精簡後再匯入
+ZIP 压缩比异常（可能是压缩炸弹），已中止导入	ZIP 壓縮比異常（可能是壓縮炸彈），已中止匯入
+ZIP 文件已损坏或格式不支持	ZIP 檔案已損壞或格式不支援
+ZIP 文件是空的	ZIP 檔案是空的
+ZIP 解压后超过 1 GB，已中止导入	ZIP 解壓後超過 1 GB，已中止匯入
+\" aria-label=\"筛选文件名\">	\" aria-label=\"篩選檔名\">
+\" placeholder=\"输入关键词，如 课程表、更新说明…\" autofocus><button type=\"submit\">搜索</button></form>	\" placeholder=\"輸入關鍵詞，如 課程表、更新說明…\" autofocus><button type=\"submit\">搜尋</button></form>
+\">HTTPS 端口：<strong>	\">HTTPS 埠：<strong>
+\">下载</a>	\">下載</a>
+\">修改时间	\">修改時間
+\">名称	\">名稱
+\">大小	\">大小
+\">打包下载 ZIP</a>	\">打包下載 ZIP</a>
+\">打开 HTTPS 地址</a>	\">開啟 HTTPS 地址</a>
+\">打开</a>	\">開啟</a>
+\n  ! 重启服务失败：	\n  ! 重啟服務失敗：
+\n  ! 重启服务失败：$err	\n  ! 重啟服務失敗：$err
+\n\n【本机 IP 通道 / 端口检测】\n	\n\n【本機 IP 通道 / 埠檢測】\n
+\n\n可以在「设置」里换一个端口（例如 8080）。	\n\n可以在「設定」裡換一個埠（例如 8080）。
+\n\n可以在站点卡片里修改访问路径、名称和首页，也可以打开管理后台统一管理。	\n\n可以在站點卡片裡修改訪問路徑、名稱和首頁，也可以開啟管理後臺統一管理。
+\n\n可以改用命令行：LanPage-CMD.exe serve	\n\n可以改用命令列：LanPage-CMD.exe serve
+\n\n提示：这次没有导入到 HTML 文件，站点打开时显示文件列表；文本/图片/PDF/音视频点击可直接打开，其他文件点击下载。也可以在站点卡片里把入口设为某个文件，或在管理后台设置“入口强制下载”。	\n\n提示：這次沒有匯入到 HTML 檔案，站點開啟時顯示檔案列表；文字/圖片/PDF/音影片點選可直接開啟，其他檔案點選下載。也可以在站點卡片裡把入口設為某個檔案，或在管理後臺設定“入口強制下載”。
+\n\n有	\n\n有
+\n\n有 	\n\n有 
+\n\n请确认端口、监听 IP 和已导入的站点是否符合预期；需要调整可先点“暂不启动”关闭本窗口，在页面里设置好后再启动。	\n\n請確認埠、監聽 IP 和已匯入的站點是否符合預期；需要調整可先點“暫不啟動”關閉本視窗，在頁面裡設定好後再啟動。
+\n\n部分内容未能读取（共	\n\n部分內容未能讀取（共
+\n\n部分内容未能读取（共 	\n\n部分內容未能讀取（共 
+\n【不带端口号（80 端口）访问检测】\n	\n【不帶埠號（80 埠）訪問檢測】\n
+\n你的 IP 地址：	\n你的 IP 地址：
+\n你的 IP 地址：$ip	\n你的 IP 地址：$ip
+\n复制 HTTPS 后台地址：https://	\n複製 HTTPS 後臺地址：https://
+\n复制 HTTPS 后台地址：https://$ip:$hp/admin/\n复制信任引导：https://$ip:$hp/trust	\n複製 HTTPS 後臺地址：https://$ip:$hp/admin/\n複製信任引導：https://$ip:$hp/trust
+\n如有疑问请联系管理员。	\n如有疑問請聯絡管理員。
+\n当前后台访问白名单只允许：${tokens.joinToString(	\n當前後臺訪問白名單隻允許：${tokens.joinToString(
+\n本地 CA 证书已内置，信任后浏览器不再提示不安全。	\n本地 CA 證書已內建，信任後瀏覽器不再提示不安全。
+\n本地证书说明：\n	\n本地證書說明：\n
+\n短时间内错误请求过多（	\n短時間內錯誤請求過多（
+\n站点「	\n站點「
+\n该设备在管理后台的 IP 黑名单中（规则：	\n該裝置在管理後臺的 IP 黑名單中（規則：
+\n请让手机「轻页」的管理员登录管理后台 → 访问控制，把这个 IP 或所在网段（例如 192.168.1.*）加入访客名单，或生成一张临时通行券。	\n請讓手機「輕頁」的管理員登入管理後臺 → 訪問控制，把這個 IP 或所在網段（例如 192.168.1.*）加入訪客名單，或生成一張臨時通行券。
+\n请让管理员把这个 IP 加入访客名单，或使用临时通行券访问。	\n請讓管理員把這個 IP 加入訪客名單，或使用臨時通行券訪問。
+\n这个站点不接受当前浏览器 / 客户端（User-Agent 命中黑名单关键字：	\n這個站點不接受當前瀏覽器 / 客戶端（User-Agent 命中黑名單關鍵字：
+action 只能是 on 或 off	action 只能是 on 或 off
+action 只能是 restart / stop / elevate	action 只能是 restart / stop / elevate
+dir.我的网站	dir.我的網站
+dir.示例网站	dir.示例網站
+else{setText('lpStatus','当前有 '+d.active+' 个下载进行中，等待队列前进中…');}	else{setText('lpStatus','當前有 '+d.active+' 個下載進行中，等待佇列前進中…');}
+function fmtSec(s){s=Math.max(0,Number(s)||0);return s>=120?Math.floor(s/60)+' 分 '+(s%60)+' 秒':s+' 秒';}	function fmtSec(s){s=Math.max(0,Number(s)||0);return s>=120?Math.floor(s/60)+' 分 '+(s%60)+' 秒':s+' 秒';}
+ghp_… 或 github_pat_…	ghp_… 或 github_pat_…
+http(s)://IP:端口/trust	http(s)://IP:埠/trust
+if(d.ok===false){setText('lpStatus','排队信息已更新，正在重新排队…');location.href=location.pathname;return;}	if(d.ok===false){setText('lpStatus','排隊資訊已更新，正在重新排隊…');location.href=location.pathname;return;}
+if(d.ready){started=true;setText('lpStatus','轮到你了，正在开始下载…');clearInterval(timer);setTimeout(function(){location.replace(dlUrl);},450);}	if(d.ready){started=true;setText('lpStatus','輪到你了，正在開始下載…');clearInterval(timer);setTimeout(function(){location.replace(dlUrl);},450);}
+ip地址	ip地址
+ms、基线	ms、基線
+ms、抖动	ms、抖動
+ms（最小	ms（最小
+ms）不大于测量抖动（	ms）不大於測量抖動（
+ms，可作为「固定开销基线」参考。	ms，可作為「固定開銷基線」參考。
+ping 没有返回任何文本（命令可能不存在或被执行策略拦截）	ping 沒有返回任何文字（命令可能不存在或被執行策略攔截）
+ping 超时未完成	ping 超時未完成
+{\"ok\":false,\"error\":\"两步验证码不正确或已使用过，请输入手机上最新的 6 位验证码\",\"totp\":true}	{\"ok\":false,\"error\":\"兩步驗證碼不正確或已使用過，請輸入手機上最新的 6 位驗證碼\",\"totp\":true}
+{\"ok\":false,\"error\":\"普通用户为只读账号，仅管理员可以执行此操作\",\"readonly\":true}	{\"ok\":false,\"error\":\"普通使用者為只讀賬號，僅管理員可以執行此操作\",\"readonly\":true}
+{\"ok\":false,\"error\":\"请先登录 NAS\",\"auth\":false}	{\"ok\":false,\"error\":\"請先登入 NAS\",\"auth\":false}
+{\"ok\":false,\"error\":\"请先登录\",\"auth\":false}	{\"ok\":false,\"error\":\"請先登入\",\"auth\":false}
+{\"ok\":true,\"authenticated\":$authenticated,\"version\":${jstr(backend.version())},\"appName\":\"轻页 LanPage\",\"user\":${jstr(curUser)},\"role\":${jstr(curRole)},\"roleLabel\":${jstr(AccountRoles.label(curRole))},\"primaryUser\":${jstr(backend.credentials().user)},\"totp\":$totpOn}	{\"ok\":true,\"authenticated\":$authenticated,\"version\":${jstr(backend.version())},\"appName\":\"輕頁 LanPage\",\"user\":${jstr(curUser)},\"role\":${jstr(curRole)},\"roleLabel\":${jstr(AccountRoles.label(curRole))},\"primaryUser\":${jstr(backend.credentials().user)},\"totp\":$totpOn}
+}    文件副本：	}    檔案副本：
+}    文件副本：${File(b.sitesDir, site.id).absolutePath}	}    檔案副本：${File(b.sitesDir, site.id).absolutePath}
+} · ${info.files} 个文件（${info.htmls} 个 HTML）· ${if (info.size > 0) formatBytes(info.size) else 	} · ${info.files} 個檔案（${info.htmls} 個 HTML）· ${if (info.size > 0) formatBytes(info.size) else 
+}).catch(function(){busy=false;setText('lpStatus','网络波动，正在重试…');});}	}).catch(function(){busy=false;setText('lpStatus','網路波動，正在重試…');});}
+}\n\n任何人（不需要同一个 Wi‑Fi）都可以打开这个链接。	}\n\n任何人（不需要同一個 Wi‑Fi）都可以開啟這個連結。
+}\n\n任何人（不需要同一个 Wi‑Fi）都可以打开这个链接。$tip	}\n\n任何人（不需要同一個 Wi‑Fi）都可以開啟這個連結。$tip
+}} 有效期=${if (minutes == 0L)	}} 有效期=${if (minutes == 0L)
+}} 页面=${landing.ifBlank {	}} 頁面=${landing.ifBlank {
+}}。请换用对应 IP 的地址访问。	}}。請換用對應 IP 的地址訪問。
+}}（可再次点击「以管理员权限启用监听」）	}}（可再次點選「以管理員許可權啟用監聽」）
+}端口	}埠
+}端口 	}埠 
+}端口 $port	}埠 $port
+}）。可改用管理员 ping 测试确认它是否在线；距离估算仅在收到 ICMP 回复时才有数据。	}）。可改用管理員 ping 測試確認它是否線上；距離估算僅在收到 ICMP 回覆時才有資料。
+}，共	}，共
+}，共 	}，共 
+}，共 $removed 条	}，共 $removed 條
+}，标题「	}，標題「
+}，标题「$title」	}，標題「$title」
+}，目录列表 ${if (directoryListing)	}，目錄列表 ${if (directoryListing)
+}，目录列表 ${if (directoryListing) 	}，目錄列表 ${if (directoryListing) 
+}，访客模式	}，訪客模式
+}，访客模式 	}，訪客模式 
+}，访客模式 $visitorMode	}，訪客模式 $visitorMode
+·    与手机版同一套后台	·    與手機版同一套後臺
+·    网站目录：${File(home,	·    網站目錄：${File(home,
+·  局域网静态网站 + 网页管理后台	·  區域網靜態網站 + 網頁管理後臺
+· Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台	· Kotlin + C++ · 原地引用 + HTTPS + 網頁管理後臺
+· 分支	· 分支
+· 密码	· 密碼
+· 尚未被访问	· 尚未被訪問
+· 已禁止下载	· 已禁止下載
+· 推荐	· 推薦
+· 提交	· 提交
+· 最小 ${r.minMs?.let { String.format(Locale.ROOT,	· 最小 ${r.minMs?.let { String.format(Locale.ROOT,
+· 有效期至	· 有效期至
+· 桌面控制台  v	· 桌面控制檯  v
+· 浏览器默认不信任自建 CA。如果看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”，说明当前设备还没有信任根证书：在这台手机上点下方「安装根证书到本机」一键安装（弹窗里选“CA 证书”）；其他设备打开	· 瀏覽器預設不信任自建 CA。如果看到“你的連線不是專用連線 / NET::ERR_CERT_AUTHORITY_INVALID”，說明當前裝置還沒有信任根證書：在這臺手機上點下方「安裝根證書到本機」一鍵安裝（彈窗裡選“CA 證書”）；其他裝置開啟
+· 浏览器默认不信任自建 CA。如果看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”，说明当前设备还没有信任根证书：在这台手机上点下方「安装根证书到本机」一键安装（弹窗里选“CA 证书”）；其他设备打开 	· 瀏覽器預設不信任自建 CA。如果看到“你的連線不是專用連線 / NET::ERR_CERT_AUTHORITY_INVALID”，說明當前裝置還沒有信任根證書：在這臺手機上點下方「安裝根證書到本機」一鍵安裝（彈窗裡選“CA 證書”）；其他裝置開啟 
+· 点击下载	· 點選下載
+· 点按打开应用	· 點按開啟應用
+· 目标	· 目標
+· 自定义域名（如 example.lan）只写进证书，不会自动改公网 DNS；域名在公网指向别人时浏览器会打开外网。要让域名访问到本机：在路由器 / hosts 里把它指向手机 IP，或在网页后台开启「本地 DNS」并把访问设备的 DNS 改成手机 IP。\n	· 自定義域名（如 example.lan）只寫進證書，不會自動改公網 DNS；域名在公網指向別人時瀏覽器會開啟外網。要讓域名訪問到本機：在路由器 / hosts 裡把它指向手機 IP，或在網頁後臺開啟「本地 DNS」並把訪問裝置的 DNS 改成手機 IP。\n
+· 访问	· 訪問
+· 证书下载直链：	· 證書下載直鏈：
+· 证书由 App 在本机离线生成，不会上传到任何服务器。可在网页后台的 HTTPS 页重签服务器证书或重置根证书（重置后所有设备需要重新安装）。\n	· 證書由 App 在本機離線生成，不會上傳到任何伺服器。可在網頁後臺的 HTTPS 頁重籤伺服器證書或重置根證書（重置後所有裝置需要重新安裝）。\n
+· 轻页内置自建根证书 CA，并为 localhost、lanpage.local、自定义域名（	· 輕頁內建自建根證書 CA，併為 localhost、lanpage.local、自定義域名（
+· 部署	· 部署
+“自动”会监听手机的所有网卡，Wi‑Fi 或热点下其他设备都能访问。运行中修改端口或监听 IP 后，点上方“应用并重启”才会生效；在网页管理后台保存这些设置时，服务会自动重启。HTTPS 开关、端口、自定义域名、证书重签与门户外观等更细的设置都在网页后台的“高级设置 / HTTPS”里。	“自動”會監聽手機的所有網絡卡，Wi‑Fi 或熱點下其他裝置都能訪問。執行中修改埠或監聽 IP 後，點上方“應用並重啟”才會生效；在網頁管理後臺儲存這些設定時，服務會自動重啟。HTTPS 開關、埠、自定義域名、證書重籤與門戶外觀等更細的設定都在網頁後臺的“高階設定 / HTTPS”裡。
+← 返回	← 返回
+→ 不带端口号即可访问的地址：	→ 不帶埠號即可訪問的地址：
+→ 暂无 IP 能不带端口号直接访问：请把服务端口设为 80（需管理员/root 权限且未被占用），或改用域名/反向代理。	→ 暫無 IP 能不帶埠號直接訪問：請把服務埠設為 80（需管理員/root 許可權且未被佔用），或改用域名/反向代理。
+→ 本机	→ 本機
+→ 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请关闭占用 80 端口的程序后重启本程序。	→ 本次自動改用埠 8080（訪問地址會帶 :8080）。想用純 IP 訪問，請關閉佔用 80 埠的程式後重啟本程式。
+→ 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请用 root 运行，或执行：	→ 本次自動改用埠 8080（訪問地址會帶 :8080）。想用純 IP 訪問，請用 root 執行，或執行：
+↻ 服务已按新设置重启	↻ 服務已按新設定重啟
+↻ 服务已按新设置重启。	↻ 服務已按新設定重啟。
+① 连接部署账号（公网一键部署，和手机版同一套功能）	① 連線部署賬號（公網一鍵部署，和手機版同一套功能）
+② 上传并部署站点（部署完成后这里会出现公网链接，可复制或打开）	② 上傳並部署站點（部署完成後這裡會出現公網連結，可複製或開啟）
+③ 部署记录	③ 部署記錄
+▸ 轻页 LanPage	▸ 輕頁 LanPage
+○ ${DeployProviders.label(pv)}：未连接\n	○ ${DeployProviders.label(pv)}：未連線\n
+○ 开放 ·	○ 開放 ·
+○ 开放 · 	○ 開放 · 
+○ 开放 · ${p.detail} · ${p.latencyMs} ms	○ 開放 · ${p.detail} · ${p.latencyMs} ms
+● ${DeployProviders.label(pv)}：已连接 · ${acc.login}	● ${DeployProviders.label(pv)}：已連線 · ${acc.login}
+● 运行中   ·   ${if (snap.httpsEnabled)	● 執行中   ·   ${if (snap.httpsEnabled)
+● 运行中   ·   ${if (snap.httpsEnabled) 	● 執行中   ·   ${if (snap.httpsEnabled) 
+★ 站点门户   ${urlFor(primaryIp, port,	★ 站點門戶   ${urlFor(primaryIp, port,
+✓ http://$ip/ 可直接访问轻页（无需端口号）\n	✓ http://$ip/ 可直接訪問輕頁（無需埠號）\n
+✓ 已保存并按新设置重启完成	✓ 已儲存並按新設定重啟完成
+✓ 已保存，启动服务后生效	✓ 已儲存，啟動服務後生效
+✓ 已保存，服务将按新设置自动重启…	✓ 已儲存，服務將按新設定自動重啟…
+✓ 已保存：端口	✓ 已儲存：埠
+✓ 已修改主管理员密码：	✓ 已修改主管理員密碼：
+✓ 已修改密码：	✓ 已修改密碼：
+✓ 已修改角色：	✓ 已修改角色：
+✓ 已删除账号：	✓ 已刪除賬號：
+✓ 已导入「	✓ 已匯入「
+✓ 已新增账号：	✓ 已新增賬號：
+✓ 开放 ·	✓ 開放 ·
+✓ 开放 · 	✓ 開放 · 
+✓ 开放 · ${p.detail} · ${p.latencyMs} ms	✓ 開放 · ${p.detail} · ${p.latencyMs} ms
+✗ http://$ip/ 无法直接访问：80 端口未开放；需要输入端口号 http://$ip:${r.boundPort}/\n	✗ http://$ip/ 無法直接訪問：80 埠未開放；需要輸入埠號 http://$ip:${r.boundPort}/\n
+✗ http://$ip/ 的 80 端口被其他程序占用，不是轻页；请访问 http://$ip:${r.boundPort}/\n	✗ http://$ip/ 的 80 埠被其他程式佔用，不是輕頁；請訪問 http://$ip:${r.boundPort}/\n
+✗ 未开放	✗ 未開放
+✗ 部署失败：	✗ 部署失敗：
+✗ 部署失败：$why	✗ 部署失敗：$why
+。\n\n文件仍保留在原来的文件夹里，App 只保存系统授权。请不要删除或移动原文件夹；若以后授权失效，站点卡片会提示，重新选择一次即可。	。\n\n檔案仍保留在原來的資料夾裡，App 只儲存系統授權。請不要刪除或移動原資料夾；若以後授權失效，站點卡片會提示，重新選擇一次即可。
+。\n\n注意：单独引用多个文件时，它们会平铺在同一个站点目录里，原文件夹中的相对路径（如 css/style.css）不会自动带过来；带图片、CSS、JS 的网页建议改为“引用文件夹”。	。\n\n注意：單獨引用多個檔案時，它們會平鋪在同一個站點目錄裡，原資料夾中的相對路徑（如 css/style.css）不會自動帶過來；帶圖片、CSS、JS 的網頁建議改為“引用資料夾”。
+。可以改用“选择文件 / HTML”再试。	。可以改用“選擇檔案 / HTML”再試。
+「$key」需要填写数字	「$key」需要填寫數字
+「阻止其他设备 Ping 本机」目前只支持 Windows 系统防火墙；当前系统需要手动配置防火墙 ICMP 规则。	「阻止其他裝置 Ping 本機」目前只支援 Windows 系統防火牆；當前系統需要手動配置防火牆 ICMP 規則。
+」不是数字	」不是數字
+」与第	」與第
+」与第 	」與第 
+」仅允许通过指定网卡 IP 访问（${opts.bindIps.joinToString(	」僅允許透過指定網絡卡 IP 訪問（${opts.bindIps.joinToString(
+」关闭了文件下载或设置为强制单文件下载，不能在线打包下载。	」關閉了檔案下載或設定為強制單檔案下載，不能線上打包下載。
+」关闭了文件下载，只能直接预览网页、文本、图片或媒体内容。	」關閉了檔案下載，只能直接預覽網頁、文字、圖片或媒體內容。
+」到	」到
+」到 	」到 
+」到 Netlify 失败：	」到 Netlify 失敗：
+」单文件下载上限为	」單檔案下載上限為
+」单文件下载上限为 	」單檔案下載上限為 
+」原地引用的文件或文件夹已被移动、删除或无法读取。请恢复原位置，或在后台删除后重新发布/引用。	」原地引用的檔案或資料夾已被移動、刪除或無法讀取。請恢復原位置，或在後臺刪除後重新發布/引用。
+」吗？\n	」嗎？\n
+」大小	」大小
+」大小 	」大小 
+」失败：	」失敗：
+」失败：${berr ?:	」失敗：${berr ?:
+」失败：${berr ?: 	」失敗：${berr ?: 
+」对应的文件或文件夹不存在：	」對應的檔案或資料夾不存在：
+」已存在，请直接编辑该账号	」已存在，請直接編輯該賬號
+」已被其他后台账号使用，请先修改或删除该账号	」已被其他後臺賬號使用，請先修改或刪除該賬號
+」已被其他账号使用	」已被其他賬號使用
+」已被占用，请换一个名称再试（例如	」已被佔用，請換一個名稱再試（例如
+」已被占用，请换一个名称再试（例如 	」已被佔用，請換一個名稱再試（例如 
+」已被管理员停用，请稍后再访问。	」已被管理員停用，請稍後再訪問。
+」开启了防盗链，只允许本站页面或管理员放行的来源引用。	」開啟了防盜鏈，只允許本站頁面或管理員放行的來源引用。
+」正在维护中，请稍后再访问。	」正在維護中，請稍後再訪問。
+」每天仅在	」每天僅在
+」每天仅在 	」每天僅在 
+」的 HTML / 文本 / Markdown 文件中查找・已索引	」的 HTML / 文字 / Markdown 檔案中查詢・已索引
+」的 HTML / 文本 / Markdown 文件中查找・已索引 	」的 HTML / 文字 / Markdown 檔案中查詢・已索引 
+」的 IP 黑名单包含这个地址。	」的 IP 黑名單包含這個地址。
+」的共享期限已于 ${java.text.SimpleDateFormat(	」的共享期限已於 ${java.text.SimpleDateFormat(
+」的内容，换个关键词试试。</div>	」的內容，換個關鍵詞試試。</div>
+」的文件暂时不可用。	」的檔案暫時不可用。
+」禁止访问 .	」禁止訪問 .
+」设置了 IP 白名单（${opts.ipAllow.joinToString(	」設定了 IP 白名單（${opts.ipAllow.joinToString(
+」设置了总访问次数上限（	」設定了總訪問次數上限（
+」设置了每日流量上限（	」設定了每日流量上限（
+」超过单个文件上限	」超過單個檔案上限
+」超过单个文件上限 	」超過單個檔案上限 
+」需要填写数字	」需要填寫數字
+」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如	」，且不是由輕頁建立的。為避免覆蓋你現有的專案，請換一個專案名（例如
+」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如 	」，且不是由輕頁建立的。為避免覆蓋你現有的專案，請換一個專案名（例如 
+一次最多导入	一次最多匯入
+一次最多导入 	一次最多匯入 
+一次最多导入 $max 条记录	一次最多匯入 $max 條記錄
+一次最多导入 500 行	一次最多匯入 500 行
+一般选「自动」即可	一般選「自動」即可
+一键上传并部署	一鍵上傳並部署
+一键放行 Windows 防火墙，并扫描本机端口占用情况。	一鍵放行 Windows 防火牆，並掃描本機埠占用情況。
+一键放行防火墙	一鍵放行防火牆
+一键部署到	一鍵部署到
+一键部署到 	一鍵部署到 
+一键部署到 $label	一鍵部署到 $label
+一键部署到 GitHub	一鍵部署到 GitHub
+上一批内容还在导入，请稍候	上一批內容還在匯入，請稍候
+上一批文件还在处理，请稍候	上一批檔案還在處理，請稍候
+上一批文件还在导入，请稍候	上一批檔案還在匯入，請稍候
+上传	上傳
+上传 	上傳 
+上传 ${f.rel}（${formatBytes(bytes.size.toLong())}）…	上傳 ${f.rel}（${formatBytes(bytes.size.toLong())}）…
+上传 ${files.size} 个文件到 Cloudflare Pages（${bytesByHash.size} 个唯一文件）…	上傳 ${files.size} 個檔案到 Cloudflare Pages（${bytesByHash.size} 個唯一檔案）…
+上传二进制文件失败（	上傳二進位制檔案失敗（
+上传二进制文件失败（${r.code}）	上傳二進位制檔案失敗（${r.code}）
+上传到 Cloudflare Pages 失败：	上傳到 Cloudflare Pages 失敗：
+上传失败：	上傳失敗：
+上传失败：${t.message ?: t.javaClass.simpleName}	上傳失敗：${t.message ?: t.javaClass.simpleName}
+上传数据不完整	上傳資料不完整
+上传数据不完整（	上傳資料不完整（
+上传数据不完整（$read / $contentLength 字节）	上傳資料不完整（$read / $contentLength 位元組）
+上传文件	上傳檔案
+上传文件 	上傳檔案 
+上传文件 ${i + 1}/${toUpload.size}：${pair.first}	上傳檔案 ${i + 1}/${toUpload.size}：${pair.first}
+上传文件「	上傳檔案「
+上传文件「${f.rel}」失败：${berr ?: 	上傳檔案「${f.rel}」失敗：${berr ?: 
+上传文件「${pair.first}」到 Netlify 失败：	上傳檔案「${pair.first}」到 Netlify 失敗：
+上传文件大小需在 0 B–1 GB 之间	上傳檔案大小需在 0 B–1 GB 之間
+上传测速数据需为 1 B–256 MB	上傳測速資料需為 1 B–256 MB
+上游 DNS 不合法	上游 DNS 不合法
+上游 DNS 最多填写 4 个	上游 DNS 最多填寫 4 個
+上游 DNS 格式不正确：	上游 DNS 格式不正確：
+上游 DNS 格式不正确：$p	上游 DNS 格式不正確：$p
+上游 DNS 格式不正确：$p（请填写 IP，如 223.5.5.5）	上游 DNS 格式不正確：$p（請填寫 IP，如 223.5.5.5）
+上游 DNS 端口不正确：	上游 DNS 埠不正確：
+上游 DNS 端口不正确：$p	上游 DNS 埠不正確：$p
+上行带宽需为 8–100000 Mbps（1–12500 MB/s）	上行頻寬需為 8–100000 Mbps（1–12500 MB/s）
+下次启动生效	下次啟動生效
+下载排队设置	下載排隊設定
+不可达	不可達
+不复制文件、不占应用空间	不復制檔案、不佔應用空間
+不支持的导出类型	不支援的匯出型別
+不支持的部署平台	不支援的部署平臺
+不支持的部署平台：	不支援的部署平臺：
+不支持的部署平台：$provider	不支援的部署平臺：$provider
+不支持通配域名（*.example.com），请填写具体域名	不支援通配域名（*.example.com），請填寫具體域名
+不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。	不是區域網地址。NAS 檔案伺服器只允許同一個 Wi-Fi / 區域網內的裝置訪問。
+不能删除当前登录的账号	不能刪除當前登入的賬號
+不能发布轻页的数据目录或站点副本目录	不能釋出輕頁的資料目錄或站點副本目錄
+不能封禁本机回环地址 127.0.0.1	不能封禁本機迴環地址 127.0.0.1
+不限速	不限速
+与手机版 / 网页后台相同的全部功能内嵌在这里：站点发布与引用、NAS、聊天室、防火墙、测速、Ping 监测、文件查看、下载队列、用户管理等。	與手機版 / 網頁後臺相同的全部功能內嵌在這裡：站點發布與引用、NAS、聊天室、防火牆、測速、Ping 監測、檔案檢視、下載佇列、使用者管理等。
+丢失\\s*=\\s*[0-9]+\\s*\\(\\s*([0-9.]+)%\\s*丢失	丟失\\s*=\\s*[0-9]+\\s*\\(\\s*([0-9.]+)%\\s*丟失
+两次输入的新密码不一致	兩次輸入的新密碼不一致
+两步验证已开启；如需重新生成，请先关闭两步验证	兩步驗證已開啟；如需重新生成，請先關閉兩步驗證
+两步验证码不正确	兩步驗證碼不正確
+两步验证（TOTP）	兩步驗證（TOTP）
+个	個
+个 HTML	個 HTML
+个 HTML）· ${if (info.size > 0) formatBytes(info.size) else	個 HTML）· ${if (info.size > 0) formatBytes(info.size) else
+个 HTML，共	個 HTML，共
+个 ICMP Echo Request（	個 ICMP Echo Request（
+个其他设备上的会话	個其他裝置上的會話
+个唯一文件）…	個唯一檔案）…
+个字符	個字元
+个字符或包含控制字符	個字元或包含控制字元
+个字符，且不能包含控制字符	個字元，且不能包含控制字元
+个字符，且不能换行	個字元，且不能換行
+个文件	個檔案
+个文件 ·	個檔案 ·
+个文件</p>	個檔案</p>
+个文件到 Cloudflare Pages（	個檔案到 Cloudflare Pages（
+个文件未获得长期读取权限，已跳过。	個檔案未獲得長期讀取許可權，已跳過。
+个文件（	個檔案（
+个文件）…	個檔案）…
+个文件，上传	個檔案，上傳
+个文件，其中	個檔案，其中
+个文件，部署	個檔案，部署
+个文件：	個檔案：
+个站点	個站點
+个站点</span></header>	個站點</span></header>
+个站点全部可用	個站點全部可用
+个站点的文件不可用（授权失效或被移除）	個站點的檔案不可用（授權失效或被移除）
+个结果	個結果
+个隐藏或无法读取的文件	個隱藏或無法讀取的檔案
+个（数据目录：	個（資料目錄：
+个）	個）
+个），一键部署最多支持	個），一鍵部署最多支援
+个，其余未导入	個，其餘未匯入
+个，总大小	個，總大小
+个，部署	個，部署
+个；序号 seq：	個；序號 seq：
+中（仅数量级参考，非精确距离；仍受系统与 Wi-Fi 排队影响）	中（僅數量級參考，非精確距離；仍受系統與 Wi-Fi 排隊影響）
+临时封禁	臨時封禁
+临时有效期需在 0–525600 分钟（365 天）之间	臨時有效期需在 0–525600 分鐘（365 天）之間
+临时访客	臨時訪客
+主管理员账号不能删除	主管理員賬號不能刪除
+主管理员账号不能在这里修改角色	主管理員賬號不能在這裡修改角色
+主管理员账号请在「主管理员账号与密码」中修改	主管理員賬號請在「主管理員賬號與密碼」中修改
+主题=	主題=
+之后登录后台需要密码 + 6 位动态验证码	之後登入後臺需要密碼 + 6 位動態驗證碼
+也就是说，同一局域网里几米到数百米甚至更远的设备都可能给出这个 RTT；想要米级准确距离，需要 Wi-Fi RTT(802.11mc)、UWB 或双端 AR 协作，单靠 ping RTT 做不到。	也就是說，同一區域網裡幾米到數百米甚至更遠的裝置都可能給出這個 RTT；想要米級準確距離，需要 Wi-Fi RTT(802.11mc)、UWB 或雙端 AR 協作，單靠 ping RTT 做不到。
+二维码生成失败	二維碼生成失敗
+二维码生成失败：	二維碼生成失敗：
+二维码生成失败：${t.message ?: t.javaClass.simpleName}	二維碼生成失敗：${t.message ?: t.javaClass.simpleName}
+仅 Cloudflare Pages 需要填写，可留空	僅 Cloudflare Pages 需要填寫，可留空
+仅名单=	僅名單=
+仅名单设备可访问	僅名單裝置可訪問
+仅手动	僅手動
+仅指定 IP	僅指定 IP
+仅支持同一局域网地址（192.168.x / 10.x / 172.16–31.x / 169.254.x / 本机）；外部网络不估算距离	僅支援同一區域網地址（192.168.x / 10.x / 172.16–31.x / 169.254.x / 本機）；外部網路不估算距離
+仅支持普通文件或文件夹	僅支援普通檔案或資料夾
+仅本机	僅本機
+仅本机     ${urlFor(	僅本機     ${urlFor(
+仅本机 127.0.0.1	僅本機 127.0.0.1
+仅本机可访问；同一 Wi‑Fi 下的其他设备打不开这个地址。	僅本機可訪問；同一 Wi‑Fi 下的其他裝置打不開這個地址。
+仅本机（127.0.0.1，其他设备访问不到）	僅本機（127.0.0.1，其他裝置訪問不到）
+仅清空内存中的最近完成请求	僅清空記憶體中的最近完成請求
+仅监听所选网卡地址；同一局域网下输入这个地址即可打开站点门户。	僅監聽所選網絡卡地址；同一區域網下輸入這個地址即可開啟站點門戶。
+今日访问次数已用完	今日訪問次數已用完
+从网页后台停止局域网服务	從網頁後臺停止區域網服務
+仓库 / 项目名	倉庫 / 專案名
+仓库名不合法：只能包含字母、数字、点、下划线和连字符	倉庫名不合法：只能包含字母、數字、點、下劃線和連字元
+仓库名不合法：只能包含字母、数字、点、下划线和连字符，例如 my-site	倉庫名不合法：只能包含字母、數字、點、下劃線和連字元，例如 my-site
+仓库名（同名的轻页仓库会更新为新版本，不会覆盖别人的仓库）	倉庫名（同名的輕頁倉庫會更新為新版本，不會覆蓋別人的倉庫）
+代码已上传，但开启 GitHub Pages 失败：	程式碼已上傳，但開啟 GitHub Pages 失敗：
+令牌	令牌
+令牌 	令牌 
+令牌 ${acct.hint} 只保存在本机 App 私有目录，不会显示在日志或备份里	令牌 ${acct.hint} 只儲存在本機 App 私有目錄，不會顯示在日誌或備份裡
+令牌…	令牌…
+令牌只保存在这台手机的 App 私有目录，不会上传到别处。	令牌只儲存在這臺手機的 App 私有目錄，不會上傳到別處。
+令牌未通过验证	令牌未透過驗證
+令牌里不应包含空格或换行，请检查是否复制完整	令牌裡不應包含空格或換行，請檢查是否複製完整
+令牌里没有可访问的 Cloudflare 账户：请确认令牌权限包含「Account → Cloudflare Pages → Edit」和「Account → Account Settings → Read」，或在下方填写 Account ID	令牌裡沒有可訪問的 Cloudflare 賬戶：請確認令牌許可權包含「Account → Cloudflare Pages → Edit」和「Account → Account Settings → Read」，或在下方填寫 Account ID
+令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。	令牌，下次部署需要重新貼上；已經部署出去的網站不受影響，仍可正常訪問。
+会生成一个新的随机密码，所有已经登录后台的设备都会退出，需要用新密码重新登录。	會生成一個新的隨機密碼，所有已經登入後臺的裝置都會退出，需要用新密碼重新登入。
+会话	會話
+会话 	會話 
+会话 $sid	會話 $sid
+会话不存在或已失效	會話不存在或已失效
+传播延迟（	傳播延遲（
+传播延迟（${fmt(delta, 3)} ms）不大于测量抖动（${fmt(jitter, 3)} ms）。	傳播延遲（${fmt(delta, 3)} ms）不大於測量抖動（${fmt(jitter, 3)} ms）。
+低存储告警阈值需在 0–102400 MB 之间（0 表示关闭）	低儲存告警閾值需在 0–102400 MB 之間（0 表示關閉）
+低（仅数量级参考，非精确距离）	低（僅數量級參考，非精確距離）
+你的 IP 地址：	你的 IP 地址：
+你的 IP 地址：$ip 不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。	你的 IP 地址：$ip 不是區域網地址。NAS 檔案伺服器只允許同一個 Wi-Fi / 區域網內的裝置訪問。
+你的 IP 地址：$ip\n${fwDec.reason}\n如有疑问请联系管理员。	你的 IP 地址：$ip\n${fwDec.reason}\n如有疑問請聯絡管理員。
+你的 IP 地址：$ip\n当前后台访问白名单只允许：${tokens.joinToString(	你的 IP 地址：$ip\n當前後臺訪問白名單隻允許：${tokens.joinToString(
+你的 IP 地址：$ip\n短时间内错误请求过多（${ban.reason}），已临时限制访问，请约 $left 秒后再试。	你的 IP 地址：$ip\n短時間內錯誤請求過多（${ban.reason}），已臨時限制訪問，請約 $left 秒後再試。
+你的 IP 地址：$ip\n站点「${mount.title}」的 IP 黑名单包含这个地址。	你的 IP 地址：$ip\n站點「${mount.title}」的 IP 黑名單包含這個地址。
+你的 IP 地址：$ip\n站点「${mount.title}」设置了 IP 白名单（${opts.ipAllow.joinToString(	你的 IP 地址：$ip\n站點「${mount.title}」設定了 IP 白名單（${opts.ipAllow.joinToString(
+你的 IP 地址：$ip\n该设备在管理后台的 IP 黑名单中（规则：${blocked.name} / ${blocked.pattern}）。如有疑问请联系管理员。	你的 IP 地址：$ip\n該裝置在管理後臺的 IP 黑名單中（規則：${blocked.name} / ${blocked.pattern}）。如有疑問請聯絡管理員。
+你的 IP 地址：$ip\n请让手机「轻页」的管理员登录管理后台 → 访问控制，把这个 IP 或所在网段（例如 192.168.1.*）加入访客名单，或生成一张临时通行券。	你的 IP 地址：$ip\n請讓手機「輕頁」的管理員登入管理後臺 → 訪問控制，把這個 IP 或所在網段（例如 192.168.1.*）加入訪客名單，或生成一張臨時通行券。
+你的 IP 地址：$ip\n请让管理员把这个 IP 加入访客名单，或使用临时通行券访问。	你的 IP 地址：$ip\n請讓管理員把這個 IP 加入訪客名單，或使用臨時通行券訪問。
+你的 IP 地址：$ip\n这个站点不接受当前浏览器 / 客户端（User-Agent 命中黑名单关键字：$blockedUa）。如有疑问请联系管理员。	你的 IP 地址：$ip\n這個站點不接受當前瀏覽器 / 客戶端（User-Agent 命中黑名單關鍵字：$blockedUa）。如有疑問請聯絡管理員。
+你的IP	你的IP
+使用次数上限需为 0–1000（0 表示不限次数）	使用次數上限需為 0–1000（0 表示不限次數）
+例如 023e105f4ecef8ad9ca31a8372d0c353	例如 023e105f4ecef8ad9ca31a8372d0c353
+例如 192.168.1.23	例如 192.168.1.23
+例如 my-site	例如 my-site
+保存位置：${File(dataDir(),	儲存位置：${File(dataDir(),
+保存后台账号	儲存後臺賬號
+保存失败	儲存失敗
+保存失败：	儲存失敗：
+保存失败：$finalErr	儲存失敗：$finalErr
+保存文件失败：	儲存檔案失敗：
+保存文件失败：${t.message ?: t.javaClass.simpleName}	儲存檔案失敗：${t.message ?: t.javaClass.simpleName}
+保存本地 DNS 设置	儲存本地 DNS 設定
+保存站点文件失败	儲存站點檔案失敗
+保存站点文件失败：	儲存站點檔案失敗：
+保存站点文件失败：${t.message ?: t.javaClass.simpleName}	儲存站點檔案失敗：${t.message ?: t.javaClass.simpleName}
+保存设置失败：	儲存設定失敗：
+保存设置失败：$finalErr	儲存設定失敗：$finalErr
+保留账号、站点、访客与黑名单	保留賬號、站點、訪客與黑名單
+修改后台账号	修改後臺賬號
+修改后台账号密码	修改後臺賬號密碼
+修改服务设置	修改服務設定
+修改示例：config --port 80 --title \"我的实验室\" --bind auto	修改示例：config --port 80 --title \"我的實驗室\" --bind auto
+修改站点	修改站點
+修改站点高级设置	修改站點高階設定
+修改端口、监听网卡、门户标题和 HTTPS。修改后保存，运行中的服务会自动重启。	修改埠、監聽網絡卡、門戶標題和 HTTPS。修改後儲存，執行中的服務會自動重啟。
+修改访客	修改訪客
+修改访问模式	修改訪問模式
+修改账号密码	修改賬號密碼
+修改防火墙设置	修改防火牆設定
+修改高级设置	修改高階設定
+修改黑名单	修改黑名單
+停止	停止
+允许在站点没有入口文件时显示目录文件列表（单个站点可在「站点管理 → 设置」里强制打开或关闭）	允許在站點沒有入口檔案時顯示目錄檔案列表（單個站點可在「站點管理 → 設定」裡強制開啟或關閉）
+允许的引用来源不合法：	允許的引用來源不合法：
+允许的引用来源不合法：$t（填域名或 *.example.com）	允許的引用來源不合法：$t（填域名或 *.example.com）
+允许的引用来源最多 10 个	允許的引用來源最多 10 個
+允许访问的 IP	允許訪問的 IP
+先停止它：LanPage-CMD.exe stop    或换一个数据目录：--data <目录>	先停止它：LanPage-CMD.exe stop    或換一個資料目錄：--data <目錄>
+先设置再启动	先設定再啟動
+光纤（约 0.67c）	光纖（約 0.67c）
+免限速 IP 不合法：	免限速 IP 不合法：
+免限速 IP 不合法：$t（填 192.168.1.5 或 192.168.1.*）	免限速 IP 不合法：$t（填 192.168.1.5 或 192.168.1.*）
+免限速 IP 最多 20 条	免限速 IP 最多 20 條
+入口文件不存在：	入口檔案不存在：
+入口文件不存在：$rawEntryText	入口檔案不存在：$rawEntryText
+入口文件直接下载	入口檔案直接下載
+入口文件路径不合法，请选择站点目录内的文件	入口檔案路徑不合法，請選擇站點目錄內的檔案
+入口文件：${site.entry ?:	入口檔案：${site.entry ?:
+入站 ping 监听不可用：	入站 ping 監聽不可用：
+入站 ping 监听不可用：$hint	入站 ping 監聽不可用：$hint
+入站 ping 监听已停止。	入站 ping 監聽已停止。
+全局响应头：	全域性響應頭：
+全局维护模式	全域性維護模式
+全站并发连接上限需在 32–4096 之间	全站併發連線上限需在 32–4096 之間
+全站并发连接已达上限	全站併發連線已達上限
+全站并发连接已达上限 	全站併發連線已達上限 
+全站并发连接已达上限 ${cfg.maxTotalConnections}	全站併發連線已達上限 ${cfg.maxTotalConnections}
+全部 1–65535	全部 1–65535
+公开部署记录	公開部署記錄
+公开部署（GitHub / Cloudflare / Netlify）	公開部署（GitHub / Cloudflare / Netlify）
+公网	公網
+公网链接	公網連結
+公网链接已生成：\n	公網連結已生成：\n
+公网链接已生成：\n$url\n\n${outcome.message ?: 	公網連結已生成：\n$url\n\n${outcome.message ?: 
+公网链接：	公網連結：
+共 	共 
+共 {list.Count} 个文件，点击选择	共 {list.Count} 個檔案，點選選擇
+共享仍在后台运行，可从通知栏停止	共享仍在後臺執行，可從通知欄停止
+关闭	關閉
+关闭 NAS 模式	關閉 NAS 模式
+关闭两步验证	關閉兩步驗證
+关闭窗口会停止正在运行的轻页服务，确定退出吗？	關閉視窗會停止正在執行的輕頁服務，確定退出嗎？
+关闭：允许其他设备 Ping 本机	關閉：允許其他裝置 Ping 本機
+其他	其他
+其他网卡   ${urlFor(it.ip, port,	其他網絡卡   ${urlFor(it.ip, port,
+其他网卡   ${urlFor(it.ip, snap.port,	其他網絡卡   ${urlFor(it.ip, snap.port,
+其他网卡地址：	其他網絡卡地址：
+其他网卡：	其他網絡卡：
+其它系统	其它系統
+其它设置（HTTPS / DNS / 访问控制等）请在管理后台或 GUI「设置」里修改。	其它設定（HTTPS / DNS / 訪問控制等）請在管理後臺或 GUI「設定」裡修改。
+内容不是合法的 JSON	內容不是合法的 JSON
+内容超过	內容超過
+内容超过 	內容超過 
+内容超过 ${SiteData.MAX_VALUE_BYTES / 1024} KB 上限	內容超過 ${SiteData.MAX_VALUE_BYTES / 1024} KB 上限
+内置示例站点资源缺失	內建示例站點資源缺失
+内置示例：可保存聊天记录与用户信息的聊天室（本地数据接口演示）	內建示例：可儲存聊天記錄與使用者資訊的聊天室（本地資料介面演示）
+内置示例：多页面、Markdown 预览、站内搜索、文件索引	內建示例：多頁面、Markdown 預覽、站內搜尋、檔案索引
+内置聊天室示例资源缺失	內建聊天室示例資源缺失
+再次输入新密码	再次輸入新密碼
+再输入一次	再輸入一次
+写入太频繁，请稍后再试	寫入太頻繁，請稍後再試
+写限速=	寫限速=
+准备中…	準備中…
+准备就绪，现在启动共享？	準備就緒，現在啟動共享？
+分	分
+分 会话=	分 會話=
+分 点击劫持防护=	分 點選劫持防護=
+分享	分享
+分钟没有访问，自动停止	分鐘沒有訪問，自動停止
+分钟（	分鐘（
+列	列
+列${i + 1}	列${i + 1}
+列${it + 1}	列${it + 1}
+创建 Cloudflare Pages 项目	建立 Cloudflare Pages 專案
+创建 Cloudflare Pages 项目 	建立 Cloudflare Pages 專案 
+创建 Cloudflare Pages 项目 $projectName …	建立 Cloudflare Pages 專案 $projectName …
+创建 Cloudflare Pages 项目失败：	建立 Cloudflare Pages 專案失敗：
+创建 GitHub 仓库失败：	建立 GitHub 倉庫失敗：
+创建 Netlify 站点	建立 Netlify 站點
+创建 Netlify 站点 	建立 Netlify 站點 
+创建 Netlify 站点 $wantedName …	建立 Netlify 站點 $wantedName …
+创建 Netlify 站点失败：	建立 Netlify 站點失敗：
+创建 Netlify 部署…	建立 Netlify 部署…
+创建 Netlify 部署失败：	建立 Netlify 部署失敗：
+创建仓库	建立倉庫
+创建仓库 	建立倉庫 
+创建仓库 $repoName …	建立倉庫 $repoName …
+创建仓库失败（	建立倉庫失敗（
+创建仓库失败（${r.code}）	建立倉庫失敗（${r.code}）
+创建分支失败（	建立分支失敗（
+创建分支失败（${r.code}）	建立分支失敗（${r.code}）
+创建初始提交失败	建立初始提交失敗
+创建快捷方式失败：	建立快捷方式失敗：
+创建快捷方式失败：${t.message ?: t.javaClass.simpleName}	建立快捷方式失敗：${t.message ?: t.javaClass.simpleName}
+创建托盘图标失败：	建立托盤圖示失敗：
+创建提交失败	建立提交失敗
+创建提交失败（	建立提交失敗（
+创建提交失败（${r.code}）	建立提交失敗（${r.code}）
+创建本地备份	建立本地備份
+创建目录树失败	建立目錄樹失敗
+创建目录树失败（	建立目錄樹失敗（
+创建目录树失败（${r.code}）	建立目錄樹失敗（${r.code}）
+创建站点失败	建立站點失敗
+初始化失败：	初始化失敗：
+初始化失败：${t.message ?: t.javaClass.simpleName}	初始化失敗：${t.message ?: t.javaClass.simpleName}
+删除一次性表单链接	刪除一次性表單連結
+删除后台账号	刪除後臺賬號
+删除失败	刪除失敗
+删除失败：	刪除失敗：
+删除失败：$err	刪除失敗：$err
+删除本地备份	刪除本地備份
+删除本地数据记录	刪除本地資料記錄
+删除站点	刪除站點
+删除站点只移除轻页里的副本与记录，不会删除源文件夹；来自「网站」目录的站点删除后不会再次自动导入。</html>	刪除站點只移除輕頁裡的副本與記錄，不會刪除原始檔夾；來自「網站」目錄的站點刪除後不會再次自動匯入。</html>
+删除站点？	刪除站點？
+删除记录	刪除記錄
+删除访客	刪除訪客
+删除选中站点	刪除選中站點
+删除通行券	刪除通行券
+删除部署记录	刪除部署記錄
+删除部署记录？	刪除部署記錄？
+删除黑名单	刪除黑名單
+别名 /	別名 /
+别名 /$a/ 已被其他站点使用	別名 /$a/ 已被其他站點使用
+别名 /$a/ 已被其他站点用作访问路径	別名 /$a/ 已被其他站點用作訪問路徑
+别名不能和本站访问路径相同	別名不能和本站訪問路徑相同
+到期时间不合法	到期時間不合法
+到期时间格式应为 2026-12-31 或 2026-12-31 23:59	到期時間格式應為 2026-12-31 或 2026-12-31 23:59
+到达每日停止时间	到達每日停止時間
+到达每日停止时间 	到達每日停止時間 
+到达每日停止时间 $daily	到達每日停止時間 $daily
+刷新 Cloudflare 状态失败：	重新整理 Cloudflare 狀態失敗：
+刷新 Netlify 状态失败：	重新整理 Netlify 狀態失敗：
+刷新失败	重新整理失敗
+刷新失败：	重新整理失敗：
+刷新失败：${t.message ?: t.javaClass.simpleName}	重新整理失敗：${t.message ?: t.javaClass.simpleName}
+刷新文件信息	重新整理檔案資訊
+刷新状态	重新整理狀態
+刷新状态失败：	重新整理狀態失敗：
+刷新站点文件	重新整理站點檔案
+刷新部署状态与记录	重新整理部署狀態與記錄
+剩余	剩餘
+剩余 	剩餘 
+剩余 ${formatBytes(dev.diskFreeBytes)} / 共 ${formatBytes(dev.diskTotalBytes)}	剩餘 ${formatBytes(dev.diskFreeBytes)} / 共 ${formatBytes(dev.diskTotalBytes)}
+副本	副本
+单 IP 并发连接上限需在 0–64 之间（0 表示不限）	單 IP 併發連線上限需在 0–64 之間（0 表示不限）
+单 IP 每 10 秒新连接上限需在 10–2000 之间	單 IP 每 10 秒新連線上限需在 10–2000 之間
+单 IP 每 10 秒请求上限需在 20–5000 之间	單 IP 每 10 秒請求上限需在 20–5000 之間
+单个文件超过 512 MB 上限，请改用“引用文件夹/文件”原地引用	單個檔案超過 512 MB 上限，請改用“引用資料夾/檔案”原地引用
+单文件下载上限需为 0–1048576 的整数（单位 MB，0 表示不限）	單檔案下載上限需為 0–1048576 的整數（單位 MB，0 表示不限）
+单程传播时间 = (RTT最小 − 基线) ÷ 2 = (	單程傳播時間 = (RTT最小 − 基線) ÷ 2 = (
+单程传播时间 = (RTT最小 − 基线) ÷ 2 = (${fmt(min, 3)} − ${fmt(cleanBase, 3)}) ÷ 2 = $oneWayText ms；	單程傳播時間 = (RTT最小 − 基線) ÷ 2 = (${fmt(min, 3)} − ${fmt(cleanBase, 3)}) ÷ 2 = $oneWayText ms；
+单程传播时间与距离无法计算：没有收到目标回复。	單程傳播時間與距離無法計算：沒有收到目標回覆。
+单连接限速	單連線限速
+单连接限速需在 0–1000000 KB/s 之间（0 表示不限）	單連線限速需在 0–1000000 KB/s 之間（0 表示不限）
+压缩包不存在	壓縮包不存在
+压缩包内不存在该文件	壓縮包內不存在該檔案
+原地引用	原地引用
+原地引用 · 不占空间	原地引用 · 不佔空間
+原地引用的授权已失效（原文件夹被移动/删除或系统撤销了权限）。站点当前无法访问，请删除后重新“引用文件夹/文件”，或改用复制导入。	原地引用的授權已失效（原資料夾被移動/刪除或系統撤銷了許可權）。站點當前無法訪問，請刪除後重新“引用資料夾/檔案”，或改用複製匯入。
+原地引用的站点不占用应用空间，也不支持直接复制；请用“复制导入”从原文件夹再导入一份	原地引用的站點不佔用應用空間，也不支援直接複製；請用“複製匯入”從原資料夾再匯入一份
+原地引用站点不占空间、无需复制；如需副本请用“发布文件/文件夹”的复制模式重新添加	原地引用站點不佔空間、無需複製；如需副本請用“釋出檔案/資料夾”的複製模式重新新增
+原生加速库（C++）	原生加速庫（C++）
+参数不合法	引數不合法
+参数不足	引數不足
+参数错误：	引數錯誤：
+参数错误：$e	引數錯誤：$e
+参数错误：不认识的选项「	引數錯誤：不認識的選項「
+参数错误：不认识的选项「$a」	引數錯誤：不認識的選項「$a」
+参数错误：端口号「	引數錯誤：埠號「
+参数错误：端口号「$v」不是数字	引數錯誤：埠號「$v」不是數字
+参数错误：端口号「${args[i]}」不是数字	引數錯誤：埠號「${args[i]}」不是數字
+参数错误：缺少端口号，例如 -p 8080	引數錯誤：缺少埠號，例如 -p 8080
+发布「	釋出「
+发布「${site.title}」→ /${site.slug}/（${if (out.linked) 	釋出「${site.title}」→ /${site.slug}/（${if (out.linked) 
+发布失败	釋出失敗
+发布文件	釋出檔案
+发送	傳送
+发送 	傳送 
+发送 ${r.sent}，接收 ${r.received}，${r.error ?: 	傳送 ${r.sent}，接收 ${r.received}，${r.error ?: 
+发送 ${r.sent}，接收 ${r.received}，丢包 ${fmtPct(r.lossPct)}，平均 ${fmtMs(r.avgMs)} ms（最小 ${fmtMs(r.minMs)} / 最大 ${fmtMs(r.maxMs)}）	傳送 ${r.sent}，接收 ${r.received}，丟包 ${fmtPct(r.lossPct)}，平均 ${fmtMs(r.avgMs)} ms（最小 ${fmtMs(r.minMs)} / 最大 ${fmtMs(r.maxMs)}）
+发送 ${result.sent}，接收 ${result.received}，平均 ${String.format(Locale.ROOT, 	傳送 ${result.sent}，接收 ${result.received}，平均 ${String.format(Locale.ROOT, 
+口令=	口令=
+口令操作不合法	口令操作不合法
+另一个访问地址	另一個訪問地址
+另一个访问地址 地址不合法：	另一個訪問地址 地址不合法：
+另一个访问地址格式不正确：	另一個訪問地址格式不正確：
+只保存在本机 App 私有目录，不会显示在日志或备份里	只儲存在本機 App 私有目錄，不會顯示在日誌或備份裡
+只删除这条历史记录，部署平台上的项目和已经部署的网站不会被删除，公网链接仍然可以访问。	只刪除這條歷史記錄，部署平臺上的專案和已經部署的網站不會被刪除，公網連結仍然可以訪問。
+只扫描这台电脑本机正在监听的端口：没有底色的数字 = 空闲，橙色高亮 = 已被占用。	只掃描這臺電腦本機正在監聽的埠：沒有底色的數字 = 空閒，橙色高亮 = 已被佔用。
+只看被占用的端口	只看被佔用的埠
+可以换个端口试试：LanPage-CMD.exe serve -p 8080	可以換個埠試試：LanPage-CMD.exe serve -p 8080
+可以直接引用电脑上的任意文件夹或文件（不复制，原文件改动实时生效），也可以为每个站点指定入口文件或文件列表模式。	可以直接引用電腦上的任意資料夾或檔案（不復制，原檔案改動實時生效），也可以為每個站點指定入口檔案或檔案列表模式。
+可用地址：	可用地址：
+同名文件已存在：	同名檔案已存在：
+同名文件已存在：$name	同名檔案已存在：$name
+同名文件或文件夹已存在	同名檔案或資料夾已存在
+同意并继续	同意並繼續
+同时启用 HTTPS（自签名证书）	同時啟用 HTTPS（自簽名證書）
+同时开启 HTTPS（自签名证书）	同時開啟 HTTPS（自簽名證書）
+同步文件失败：	同步檔案失敗：
+同步文件失败：${t.message ?: t.javaClass.simpleName}	同步檔案失敗：${t.message ?: t.javaClass.simpleName}
+同步站点文件失败：	同步站點檔案失敗：
+同步站点文件失败：${t.message ?: t.javaClass.simpleName}	同步站點檔案失敗：${t.message ?: t.javaClass.simpleName}
+名称	名稱
+名称不合法：只能包含小写字母、数字和连字符，例如 my-site	名稱不合法：只能包含小寫字母、數字和連字元，例如 my-site
+后台	後臺
+后台会话超时需在 15–720 分钟之间	後臺會話超時需在 15–720 分鐘之間
+后台保活启动失败，回到前台时共享仍然可用	後臺保活啟動失敗，回到前臺時共享仍然可用
+后台内核响应超时（	後臺核心響應超時（
+后台内核已退出	後臺核心已退出
+后台内核未启动	後臺核心未啟動
+后台内核进程已退出	後臺核心程序已退出
+后台内核连接失败	後臺核心連線失敗
+后台初始化失败：	後臺初始化失敗：
+后台地址	後臺地址
+后台审计 CSV	後臺審計 CSV
+后台审计日志 JSON	後臺審計日誌 JSON
+后台密码	後臺密碼
+后台密码已自动复制到剪贴板。到登录页后，点一下“密码”输入框 → 长按 → 粘贴，再点登录即可（需要你手动粘贴，不会自动填充）。	後臺密碼已自動複製到剪貼簿。到登入頁後，點一下“密碼”輸入框 → 長按 → 貼上，再點登入即可（需要你手動貼上，不會自動填充）。
+后台密码已自动复制到剪贴板：登录时在密码框长按 → 粘贴即可	後臺密碼已自動複製到剪貼簿：登入時在密碼框長按 → 貼上即可
+后台密码已重置：	後臺密碼已重置：
+后台密码已重置：$fresh	後臺密碼已重置：$fresh
+后台已请求停止服务，程序退出。	後臺已請求停止服務，程式退出。
+后台操作审计记录已清空	後臺操作審計記錄已清空
+后台登录密码	後臺登入密碼
+后台登录恢复为仅密码	後臺登入恢復為僅密碼
+后台访问白名单	後臺訪問白名單
+后台账号	後臺賬號
+后台账号密码	後臺賬號密碼
+后台账号密码已更新，旧登录已全部退出	後臺賬號密碼已更新，舊登入已全部退出
+后台账号已更新，所有会话已退出	後臺賬號已更新，所有會話已退出
+否	否
+启动=	啟動=
+启动=${checked.startupMode} HTTPS=${checked.httpsEnabled}:${checked.httpsPort} 跳转=${checked.httpsRedirect} 主题=${checked.portalTheme} 限速=${checked.globalRateLimit} 写限速=${checked.storeWriteLimit} 锁定=${checked.loginMaxFails}次/${checked.loginLockMinutes}分 会话=${checked.sessionTimeoutMinutes}分 点击劫持防护=${checked.frameProtect}	啟動=${checked.startupMode} HTTPS=${checked.httpsEnabled}:${checked.httpsPort} 跳轉=${checked.httpsRedirect} 主題=${checked.portalTheme} 限速=${checked.globalRateLimit} 寫限速=${checked.storeWriteLimit} 鎖定=${checked.loginMaxFails}次/${checked.loginLockMinutes}分 會話=${checked.sessionTimeoutMinutes}分 點選劫持防護=${checked.frameProtect}
+启动共享	啟動共享
+启动共享后，用局域网里任意设备的浏览器打开后台地址，输入账号密码登录，就能管理站点路径、首页、访问端口、监听 IP、自动启动和后台账号密码，也能停止服务。	啟動共享後，用區域網裡任意裝置的瀏覽器開啟後臺地址，輸入賬號密碼登入，就能管理站點路徑、首頁、訪問埠、監聽 IP、自動啟動和後臺賬號密碼，也能停止服務。
+启动前可调整	啟動前可調整
+启动前请确认这个 IP 是本机当前网卡地址；同一 Wi‑Fi 下其他设备输入该地址即可打开。	啟動前請確認這個 IP 是本機當前網絡卡地址；同一 Wi‑Fi 下其他裝置輸入該地址即可開啟。
+启动图形界面失败：	啟動圖形介面失敗：
+启动图形界面失败：${t.message ?: t.javaClass.simpleName}\n\n可以改用命令行：LanPage-CMD.exe serve	啟動圖形介面失敗：${t.message ?: t.javaClass.simpleName}\n\n可以改用命令列：LanPage-CMD.exe serve
+启动失败：	啟動失敗：
+启动失败：$err	啟動失敗：$err
+启动失败：$err\n\n可以在「设置」里换一个端口（例如 8080）。	啟動失敗：$err\n\n可以在「設定」裡換一個埠（例如 8080）。
+启动失败：$reason（端口可能已被占用，换一个端口再试）	啟動失敗：$reason（埠可能已被佔用，換一個埠再試）
+启动失败：${t.message ?: t.javaClass.simpleName}	啟動失敗：${t.message ?: t.javaClass.simpleName}
+启动局域网共享后，同一 Wi‑Fi 下的设备用浏览器打开上面的地址，输入账号密码即可进入管理后台。	啟動區域網共享後，同一 Wi‑Fi 下的裝置用瀏覽器開啟上面的地址，輸入賬號密碼即可進入管理後臺。
+启动局域网服务、复制访问地址，或一键进入全部管理功能。	啟動區域網服務、複製訪問地址，或一鍵進入全部管理功能。
+启动方式不合法	啟動方式不合法
+启动方式：先设置再启动\n	啟動方式：先設定再啟動\n
+启动时间	啟動時間
+启动服务   LanPage-CMD.exe serve	啟動服務   LanPage-CMD.exe serve
+启动服务后，同一 Wi-Fi 下打开 http://电脑IP/	啟動服務後，同一 Wi-Fi 下開啟 http://電腦IP/
+启用=	啟用=
+启用=${cfg.enabled} 请求=${cfg.perIpRequestsPer10s}/10秒 连接=${cfg.perIpConnectionsPer10s}/10秒 总并发=${cfg.maxTotalConnections} 封禁=${cfg.banMinutes}分	啟用=${cfg.enabled} 請求=${cfg.perIpRequestsPer10s}/10秒 連線=${cfg.perIpConnectionsPer10s}/10秒 總併發=${cfg.maxTotalConnections} 封禁=${cfg.banMinutes}分
+启用=${enabled}，上行=${uplinkMbps}Mbps，阈值=${thresholdMb}MB	啟用=${enabled}，上行=${uplinkMbps}Mbps，閾值=${thresholdMb}MB
+响应头	響應頭
+响应头 	響應頭 
+响应头 $name 的值不合法或超过 200 个字符	響應頭 $name 的值不合法或超過 200 個字元
+响应头 $name 重复	響應頭 $name 重複
+响应头 ${name} 由系统管理，不能自定义	響應頭 ${name} 由系統管理，不能自定義
+响应头名称不合法：	響應頭名稱不合法：
+响应头名称不合法：$name（仅限字母、数字和短横线）	響應頭名稱不合法：$name（僅限字母、數字和短橫線）
+回复	回覆
+因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤	因此只能作為數量級參考，不能當作精確距離（光速上限：全部 RTT 都算傳播時距離 ≤
+因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤ 	因此只能作為數量級參考，不能當作精確距離（光速上限：全部 RTT 都算傳播時距離 ≤ 
+因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤ $maxText）。	因此只能作為數量級參考，不能當作精確距離（光速上限：全部 RTT 都算傳播時距離 ≤ $maxText）。
+固定开销基线需在 0–1000 ms 之间（通常 0 或本机回环 RTT）	固定開銷基線需在 0–1000 ms 之間（通常 0 或本機迴環 RTT）
+图片	圖片
+在 App 内直接修改不需要输入旧密码；修改后所有已登录后台的设备会被退出，网页端改密码仍需再次验证当前密码。	在 App 內直接修改不需要輸入舊密碼；修改後所有已登入後臺的裝置會被退出，網頁端改密碼仍需再次驗證當前密碼。
+在后台保持局域网网页服务运行	在後臺保持區域網網頁服務執行
+在手机 / 其他电脑的浏览器打开（需与本机在同一 Wi-Fi / 局域网）：	在手機 / 其他電腦的瀏覽器開啟（需與本機在同一 Wi-Fi / 區域網）：
+在浏览器打开后台	在瀏覽器開啟後臺
+在浏览器打开管理后台「设置」（访问控制 / DNS / 主题 / 备份等高级项）	在瀏覽器開啟管理後臺「設定」（訪問控制 / DNS / 主題 / 備份等高階項）
+在线打包最多 2000 个文件、合计 4 GB；请改为逐个下载文件。	線上打包最多 2000 個檔案、合計 4 GB；請改為逐個下載檔案。
+地址不合法：	地址不合法：
+地址：	地址：
+基础设置	基礎設定
+填写本机网卡 IP 后再启动；可在下方“监听 IP 地址”里查看可用地址。	填寫本機網絡卡 IP 後再啟動；可在下方“監聽 IP 地址”裡檢視可用地址。
+处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自	處理：本機核心已自動回覆 ICMP Echo Reply（型別 0），對方裝置應顯示「來自
+处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自 	處理：本機核心已自動回覆 ICMP Echo Reply（型別 0），對方裝置應顯示「來自 
+处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自 $dst 的回复…」。\n	處理：本機核心已自動回覆 ICMP Echo Reply（型別 0），對方裝置應顯示「來自 $dst 的回覆…」。\n
+备份保存在应用私有目录 backups/ 下	備份儲存在應用私有目錄 backups/ 下
+备份写入失败	備份寫入失敗
+备份文件不存在	備份檔案不存在
+复制全部	複製全部
+复制发布失败：	複製釋出失敗：
+复制发布失败：${t.message ?: t.javaClass.simpleName}	複製釋出失敗：${t.message ?: t.javaClass.simpleName}
+复制后台地址	複製後臺地址
+复制后台密码失败：	複製後臺密碼失敗：
+复制后台密码失败：${t.message ?: t.javaClass.simpleName}（可在后台卡片手动查看密码）	複製後臺密碼失敗：${t.message ?: t.javaClass.simpleName}（可在後臺卡片手動檢視密碼）
+复制失败	複製失敗
+复制失败：	複製失敗：
+复制失败：${t.message ?: t.javaClass.simpleName}	複製失敗：${t.message ?: t.javaClass.simpleName}
+复制导入内容超过 1 GB 上限，请改用“引用文件夹/文件”原地引用	複製匯入內容超過 1 GB 上限，請改用“引用資料夾/檔案”原地引用
+复制导入文件	複製匯入檔案
+复制导入文件夹	複製匯入資料夾
+复制导入文件夹…	複製匯入資料夾…
+复制导入（会占用应用存储空间，适合少量文件或需要独立保存的内容）	複製匯入（會佔用應用儲存空間，適合少量檔案或需要獨立儲存的內容）
+复制文件失败：	複製檔案失敗：
+复制文件失败：${t.message ?: t.javaClass.simpleName}	複製檔案失敗：${t.message ?: t.javaClass.simpleName}
+复制站点	複製站點
+复制结果	複製結果
+复制账号密码	複製賬號密碼
+复制选中站点链接	複製選中站點連結
+外部跳转地址需以 http:// 或 https:// 开头，不超过 300 个字符且不能有空格	外部跳轉地址需以 http:// 或 https:// 開頭，不超過 300 個字元且不能有空格
+大文件阈值需为 1–102400 MB	大檔案閾值需為 1–102400 MB
+失败：	失敗：
+失败：$err	失敗：$err
+失败：$error	失敗：$error
+失败：${error ?:	失敗：${error ?:
+失败：${error ?: 	失敗：${error ?: 
+失败：${outcome.error}	失敗：${outcome.error}
+始终显示文件列表	始終顯示檔案列表
+姓名	姓名
+字节	位元組
+字节\n	位元組\n
+字节（含 IP/ICMP 头）；最小	位元組（含 IP/ICMP 頭）；最小
+字节）	位元組）
+安全提示	安全提示
+安装根证书到本机	安裝根證書到本機
+完整功能区	完整功能區
+完整地址：/	完整地址：/
+完整地址：/$current/	完整地址：/$current/
+完整地址：/${site.slug}/	完整地址：/${site.slug}/
+定时停止服务	定時停止服務
+实际监听	實際監聽
+密码	密碼
+密码不正确（该 IP 已连续输错	密碼不正確（該 IP 已連續輸錯
+密码不正确（该 IP 已连续输错 	密碼不正確（該 IP 已連續輸錯 
+密码不正确（该 IP 已连续输错 $failCount 次，还可尝试 $remaining 次）	密碼不正確（該 IP 已連續輸錯 $failCount 次，還可嘗試 $remaining 次）
+密码不正确，请重新输入	密碼不正確，請重新輸入
+密码已复制到剪贴板，粘贴（Ctrl+V）即可	密碼已複製到剪貼簿，貼上（Ctrl+V）即可
+密码已复制，已打开管理后台——请手动粘贴密码登录	密碼已複製，已開啟管理後臺——請手動貼上密碼登入
+密码已复制；请先启动服务	密碼已複製；請先啟動服務
+密码正确，已解锁进入站点	密碼正確，已解鎖進入站點
+密码错误	密碼錯誤
+密码需为 4–32 位可见字符，且不能包含空格	密碼需為 4–32 位可見字元，且不能包含空格
+密码：	密碼：
+导入 ZIP 压缩包	匯入 ZIP 壓縮包
+导入 ZIP 失败	匯入 ZIP 失敗
+导入 ZIP 失败：${e.message ?:	匯入 ZIP 失敗：${e.message ?:
+导入 ZIP 失败：${e.message ?: 	匯入 ZIP 失敗：${e.message ?: 
+导入内容格式不正确	匯入內容格式不正確
+导入内置示例	匯入內建示例
+导入失败	匯入失敗
+导入失败：	匯入失敗：
+导入失败：${err ?:	匯入失敗：${err ?:
+导入失败：${err ?: 	匯入失敗：${err ?: 
+导入失败：${t.message ?: t.javaClass.simpleName}	匯入失敗：${t.message ?: t.javaClass.simpleName}
+导入本地数据	匯入本地資料
+导入示例站点	匯入示例站點
+导入示例站点失败	匯入示例站點失敗
+导入示例站点失败：${e.message ?:	匯入示例站點失敗：${e.message ?:
+导入示例站点失败：${e.message ?: 	匯入示例站點失敗：${e.message ?: 
+导入示例聊天室失败	匯入示例聊天室失敗
+导入示例聊天室（含聊天记录与用户存储）	匯入示例聊天室（含聊天記錄與使用者儲存）
+导入聊天室示例失败：	匯入聊天室示例失敗：
+导入聊天室示例失败：${e.message ?:	匯入聊天室示例失敗：${e.message ?:
+导入聊天室示例失败：${e.message ?: 	匯入聊天室示例失敗：${e.message ?: 
+导入聊天室示例失败：${t.message ?: t.javaClass.simpleName}	匯入聊天室示例失敗：${t.message ?: t.javaClass.simpleName}
+导出数据	匯出資料
+封禁	封禁
+封禁 	封禁 
+封禁 $min 分钟（${reason.take(80)}）	封禁 $min 分鐘（${reason.take(80)}）
+封禁 ${cfg.banMinutes} 分钟（$banReason）	封禁 ${cfg.banMinutes} 分鐘（$banReason）
+封禁=	封禁=
+封禁时长需在 1–1440 分钟之间	封禁時長需在 1–1440 分鐘之間
+将把站点「	將把站點「
+将把站点「${site.title}」（/${site.slug}/）的全部网页文件上传到 GitHub Pages，并生成任何人都能访问的公网链接（https://用户名.github.io/仓库名/）。\n当前账号：@${acct.login}	將把站點「${site.title}」（/${site.slug}/）的全部網頁檔案上傳到 GitHub Pages，並生成任何人都能訪問的公網連結（https://使用者名稱.github.io/倉庫名/）。\n當前賬號：@${acct.login}
+将把站点「${site.title}」（/${site.slug}/）的全部网页文件以 Direct Upload 方式上传到 Cloudflare Pages，并生成任何人都能访问的公网链接（https://项目名.pages.dev/）。\n当前账号：${acct.login}	將把站點「${site.title}」（/${site.slug}/）的全部網頁檔案以 Direct Upload 方式上傳到 Cloudflare Pages，並生成任何人都能訪問的公網連結（https://專案名.pages.dev/）。\n當前賬號：${acct.login}
+将把站点「${site.title}」（/${site.slug}/）的全部网页文件直接上传到 Netlify，并生成任何人都能访问的公网链接（https://站点名.netlify.app/）。\n当前账号：${acct.login}	將把站點「${site.title}」（/${site.slug}/）的全部網頁檔案直接上傳到 Netlify，並生成任何人都能訪問的公網連結（https://站點名.netlify.app/）。\n當前賬號：${acct.login}
+尚未导入	尚未匯入
+尚未开始构建，请稍后再试	尚未開始構建，請稍後再試
+尚未生成 HTTPS 根证书	尚未生成 HTTPS 根證書
+尚未返回发布状态，请稍后再试	尚未返回釋出狀態，請稍後再試
+尝试次数过多，已临时锁定	嘗試次數過多，已臨時鎖定
+尝试次数过多，已临时锁定 	嘗試次數過多，已臨時鎖定 
+尝试次数过多，已临时锁定 ${lockedSecs} 秒	嘗試次數過多，已臨時鎖定 ${lockedSecs} 秒
+尝试次数过多，请	嘗試次數過多，請
+尝试次数过多，请 	嘗試次數過多，請 
+尝试次数过多，请 $lockedSecs 秒后再试	嘗試次數過多，請 $lockedSecs 秒後再試
+尝试次数过多，请 $secs 秒后再试	嘗試次數過多，請 $secs 秒後再試
+尝试次数过多，请 ${lockMs / 1000} 秒后再试	嘗試次數過多，請 ${lockMs / 1000} 秒後再試
+局域网	區域網
+局域网共享	區域網共享
+局域网测距	區域網測距
+局域网链接只能在同一个 Wi‑Fi 下打开；连接任一公网部署平台后，可把站点一键上传成公开网站，得到 https://… 公网链接（GitHub Pages / Cloudflare Pages / Netlify），任何人在公网都能访问。	區域網連結只能在同一個 Wi‑Fi 下開啟；連線任一公網部署平臺後，可把站點一鍵上傳成公開網站，得到 https://… 公網連結（GitHub Pages / Cloudflare Pages / Netlify），任何人在公網都能訪問。
+局域网静态网站 · 桌面控制台	區域網靜態網站 · 桌面控制檯
+局域网静态网站 · 桌面控制台    	區域網靜態網站 · 桌面控制檯    
+局域网静态网站 · 桌面控制台    ${platformLabel()} v${DesktopBackend.APP_VERSION}    ·    与手机版同一套后台	區域網靜態網站 · 桌面控制檯    ${platformLabel()} v${DesktopBackend.APP_VERSION}    ·    與手機版同一套後臺
+已上传，Cloudflare Pages 正在发布（通常几秒到 1 分钟生效）	已上傳，Cloudflare Pages 正在釋出（通常幾秒到 1 分鐘生效）
+已上传，Netlify 正在发布（通常几秒到 1 分钟生效）	已上傳，Netlify 正在釋出（通常幾秒到 1 分鐘生效）
+已上线	已上線
+已上线，公网可访问	已上線，公網可訪問
+已临时限制访问	已臨時限制訪問
+已从 ZIP 导入：/	已從 ZIP 匯入：/
+已从 ZIP 导入：/${site.slug}/	已從 ZIP 匯入：/${site.slug}/
+已从「网站」目录同步	已從「網站」目錄同步
+已从「网站」目录同步 	已從「網站」目錄同步 
+已从「网站」目录同步 $synced 个站点	已從「網站」目錄同步 $synced 個站點
+已保存	已儲存
+已保存，启动服务后生效	已儲存，啟動服務後生效
+已保存，服务将按新设置自动重启…	已儲存，服務將按新設定自動重啟…
+已停止共享	已停止共享
+已停止局域网共享	已停止區域網共享
+已停止轻页服务（PID	已停止輕頁服務（PID
+已关闭（访问者可读取 .git、.env 等文件）	已關閉（訪問者可讀取 .git、.env 等檔案）
+已关闭：其他设备可以正常 Ping 本机。	已關閉：其他裝置可以正常 Ping 本機。
+已写入：${File(dataDir(),	已寫入：${File(dataDir(),
+已创建 Netlify 站点	已建立 Netlify 站點
+已创建 Pages 项目	已建立 Pages 專案
+已创建公开仓库	已建立公開倉庫
+已创建站点「	已建立站點「
+已创建站点「${site.title}」	已建立站點「${site.title}」
+已删除站点：	已刪除站點：
+已删除站点：${s.title}（/${s.slug}/）	已刪除站點：${s.title}（/${s.slug}/）
+已删除站点：/	已刪除站點：/
+已删除站点：/${site.slug}/	已刪除站點：/${site.slug}/
+已删除部署记录	已刪除部署記錄
+已删除：	已刪除：
+已删除：${s.title}	已刪除：${s.title}
+已刷新	已重新整理
+已刷新站点文件信息	已重新整理站點檔案資訊
+已加载，MIME 识别与路径校验走原生实现	已載入，MIME 識別與路徑校驗走原生實現
+已发布 	已釋出 
+已发布 {s.Sites.Count} 个站点（原地引用 {s.Sites.Count(x => x.IsDirect)} 个，复制导入 {s.Sites.Count(x => !x.IsDirect)} 个）	已釋出 {s.Sites.Count} 個站點（原地引用 {s.Sites.Count(x => x.IsDirect)} 個，複製匯入 {s.Sites.Count(x => !x.IsDirect)} 個）
+已发现	已發現
+已发现 	已發現 
+已取消管理员授权，系统防火墙规则未修改	已取消管理員授權，系統防火牆規則未修改
+已启动局域网共享	已啟動區域網共享
+已启动（图形界面）。数据目录：	已啟動（圖形介面）。資料目錄：
+已复制	已複製
+已复制后台密码并打开管理后台：	已複製後臺密碼並開啟管理後臺：
+已复制后台密码并打开管理后台：$url	已複製後臺密碼並開啟管理後臺：$url
+已复制后台密码（服务未启动，未打开管理后台）	已複製後臺密碼（服務未啟動，未開啟管理後臺）
+已复制导入	已複製匯入
+已复制：	已複製：
+已复制：$portal	已複製：$portal
+已复制：${siteUrlFor(s)}	已複製：${siteUrlFor(s)}
+已导入	已匯入
+已导入 	已匯入 
+已导入 / 同步站点：	已匯入 / 同步站點：
+已导入 / 同步站点：${site.title} → /${site.slug}/（来源：${folder.absolutePath}）	已匯入 / 同步站點：${site.title} → /${site.slug}/（來源：${folder.absolutePath}）
+已导入示例站点：/	已匯入示例站點：/
+已导入示例站点：/${site.slug}/	已匯入示例站點：/${site.slug}/
+已导入示例聊天室：/	已匯入示例聊天室：/
+已导入示例聊天室：/${site.slug}/（已开启本地数据接口）	已匯入示例聊天室：/${site.slug}/（已開啟本地資料介面）
+已导入站点	已匯入站點
+已导入站点     （还没有站点：把一个含 index.html 的网站文件夹放进上面的「网站」文件夹，再重启本程序）	已匯入站點     （還沒有站點：把一個含 index.html 的網站資料夾放進上面的「網站」資料夾，再重啟本程式）
+已导入站点：	已匯入站點：
+已导入：	已匯入：
+已导入：${site.title} → /${site.slug}/	已匯入：${site.title} → /${site.slug}/
+已开启 HTTP → HTTPS 自动跳转（/ca.crt 与 /trust 除外）。\n	已開啟 HTTP → HTTPS 自動跳轉（/ca.crt 與 /trust 除外）。\n
+已开启，启动后生效（端口	已開啟，啟動後生效（埠
+已开启，启动后生效（端口 	已開啟，啟動後生效（埠 
+已开启，启动后生效（端口 ${snap.httpsPort}）	已開啟，啟動後生效（埠 ${snap.httpsPort}）
+已开启，登录后台需要动态验证码	已開啟，登入後臺需要動態驗證碼
+已开启：其他设备 Ping 本机会被 Windows 防火墙直接丢弃，不会回复（对方会显示请求超时）。	已開啟：其他裝置 Ping 本機會被 Windows 防火牆直接丟棄，不會回覆（對方會顯示請求超時）。
+已引用	已引用
+已引用 	已引用 
+已引用站点「	已引用站點「
+已引用站点「${site.title}」	已引用站點「${site.title}」
+已弹出管理员授权（UAC）提示，请点击「是」允许监听入站 ICMP；授权后会自动开始监听（无需重启程序）。	已彈出管理員授權（UAC）提示，請點選「是」允許監聽入站 ICMP；授權後會自動開始監聽（無需重啟程式）。
+已扫描	已掃描
+已扫描「网站」目录：新增 / 更新	已掃描「網站」目錄：新增 / 更新
+已扫描「网站」目录：新增 / 更新 	已掃描「網站」目錄：新增 / 更新 
+已扫描「网站」目录：新增 / 更新 $n 个站点	已掃描「網站」目錄：新增 / 更新 $n 個站點
+已拦截 .git / .env / 私钥等敏感文件	已攔截 .git / .env / 私鑰等敏感檔案
+已按新设置重启完成	已按新設定重啟完成
+已接收 = 0	已接收 = 0
+已推送，Pages 构建中（首次通常 1–3 分钟生效）	已推送，Pages 構建中（首次通常 1–3 分鐘生效）
+已撤销	已撤銷
+已收到请求：	已收到請求：
+已收到请求：$packets 个；序号 seq：$seqRange\n	已收到請求：$packets 個；序號 seq：$seqRange\n
+已断开	已斷開
+已断开 	已斷開 
+已断开 $label 账号	已斷開 $label 賬號
+已断开 ${DeployProviders.label(pv)}	已斷開 ${DeployProviders.label(pv)}
+已断开 ${DeployProviders.label(pv)} 账号	已斷開 ${DeployProviders.label(pv)} 賬號
+已更新 Netlify 站点	已更新 Netlify 站點
+已更新 Pages 项目	已更新 Pages 專案
+已更新仓库	已更新倉庫
+已更新站点：/	已更新站點：/
+已更新站点：/$slug/	已更新站點：/$slug/
+已注销	已登出
+已注销 	已登出 
+已注销 $removed 个其他设备上的会话	已登出 $removed 個其他裝置上的會話
+已清空	已清空
+已清空 	已清空 
+已清空 $before 条输入密码 / 解锁记录	已清空 $before 條輸入密碼 / 解鎖記錄
+已清空 Ping 测试与入站 ping 记录	已清空 Ping 測試與入站 ping 記錄
+已清空最近拦截事件（统计计数保留）	已清空最近攔截事件（統計計數保留）
+已清除本机保存的	已清除本機儲存的
+已清除本机保存的 	已清除本機儲存的 
+已清除本机保存的 $label 令牌	已清除本機儲存的 $label 令牌
+已清除本机保存的 GitHub 令牌	已清除本機儲存的 GitHub 令牌
+已清零访问计数、每日趋势、24 小时热力与热门文件排行（保留访客名单 / 黑名单 / 通行券 / 站点数据）	已清零訪問計數、每日趨勢、24 小時熱力與熱門檔案排行（保留訪客名單 / 黑名單 / 通行券 / 站點資料）
+已生成新的 TOTP 密钥（尚未启用）	已生成新的 TOTP 金鑰（尚未啟用）
+已生成新的本地证书	已生成新的本地證書
+已生效	已生效
+已用尽	已用盡
+已经在最前面了	已經在最前面了
+已经在最后面了	已經在最後面了
+已自动启动局域网共享	已自動啟動區域網共享
+已被其他站点使用	已被其他站點使用
+已被其他站点使用（每个地址只能给一个站点）	已被其他站點使用（每個地址只能給一個站點）
+已被占用（鼠标悬停可看协议和监听地址）	已被佔用（滑鼠懸停可看協議和監聽地址）
+已设为开启，但系统防火墙规则还没生效：打开下方开关并在管理员弹窗点「是」即可。	已設為開啟，但系統防火牆規則還沒生效：開啟下方開關並在管理員彈窗點「是」即可。
+已设为：仅手动启动	已設為：僅手動啟動
+已设为：打开应用时先确认设置再启动	已設為：開啟應用時先確認設定再啟動
+已设为：打开应用时自动启动共享	已設為：開啟應用時自動啟動共享
+已达上限（	已達上限（
+已过期	已過期
+已连接 	已連線 
+已连接 $connectedCount/${DeployProviders.ALL.size}	已連線 $connectedCount/${DeployProviders.ALL.size}
+已连接 $label 账号	已連線 $label 賬號
+已连接 $label：${acct.login}$namePart$detailPart	已連線 $label：${acct.login}$namePart$detailPart
+已连接 ${DeployProviders.label(pv)}	已連線 ${DeployProviders.label(pv)}
+已连接 @	已連線 @
+已连接 Cloudflare 账号	已連線 Cloudflare 賬號
+已连接 GitHub 账号 @	已連線 GitHub 賬號 @
+已连接 Netlify 账号	已連線 Netlify 賬號
+已连接 Netlify 账号 	已連線 Netlify 賬號 
+已连接 Netlify 账号 $login	已連線 Netlify 賬號 $login
+已连接 ·	已連線 ·
+已重置管理后台密码：	已重置管理後臺密碼：
+已重置管理后台密码：账号	已重置管理後臺密碼：賬號
+已重置管理后台密码：账号 	已重置管理後臺密碼：賬號 
+已重置管理后台密码：账号 ${c.user} / 密码 $pass	已重置管理後臺密碼：賬號 ${c.user} / 密碼 $pass
+常用设置（保存后：服务在运行会自动按新设置重启；未运行则下次启动生效）	常用設定（儲存後：服務在執行會自動按新設定重啟；未執行則下次啟動生效）
+常见漏洞扫描	常見漏洞掃描
+并发线程数需在 4–32 之间	併發執行緒數需在 4–32 之間
+序号	序號
+序号 	序號 
+序号 $firstSeq	序號 $firstSeq
+序号 $firstSeq–$lastSeq	序號 $firstSeq–$lastSeq
+应用内打开后台（自动复制密码）	應用內開啟後臺（自動複製密碼）
+应用并重启 →	應用並重啟 →
+开启 GitHub Pages …	開啟 GitHub Pages …
+开启 GitHub Pages 失败（	開啟 GitHub Pages 失敗（
+开启 GitHub Pages 失败（${r.code}）	開啟 GitHub Pages 失敗（${r.code}）
+开启 GitHub Pages 失败（${r2.code}）	開啟 GitHub Pages 失敗（${r2.code}）
+开启 NAS 模式	開啟 NAS 模式
+开启两步验证	開啟兩步驗證
+开启提取码访问前，请至少添加一条启用的提取码	開啟提取碼訪問前，請至少新增一條啟用的提取碼
+开启，UDP 端口	開啟，UDP 埠
+开启，UDP 端口 	開啟，UDP 埠 
+开启，UDP 端口 $port，上游 ${ups.joinToString(	開啟，UDP 埠 $port，上游 ${ups.joinToString(
+开启：阻止其他设备 Ping 本机	開啟：阻止其他裝置 Ping 本機
+开始扫描	開始掃描
+开始部署	開始部署
+开始部署：	開始部署：
+开始部署：${site.title} → ${DeployProviders.label(pv)}${if (target.isNotBlank()) 	開始部署：${site.title} → ${DeployProviders.label(pv)}${if (target.isNotBlank()) 
+开放时段的开始和结束时间不能相同（全天开放请都留空）	開放時段的開始和結束時間不能相同（全天開放請都留空）
+开放时段需同时填写开始和结束时间，格式 HH:mm（如 08:00 与 23:00）	開放時段需同時填寫開始和結束時間，格式 HH:mm（如 08:00 與 23:00）
+开放，现在不在开放时段，请稍后再访问。	開放，現在不在開放時段，請稍後再訪問。
+引用文件…	引用檔案…
+引用文件失败	引用檔案失敗
+引用文件夹…	引用資料夾…
+引用文件夹失败	引用資料夾失敗
+当前不在开放时间	當前不在開放時間
+当前不是 root，且系统没有 pkexec（polkit）可用来弹出授权框。请用命令行运行：sudo ./lanpage serve（Linux）或 sudo ./lanpage-gui；也可安装 tcpdump 并授予它 CAP_NET_RAW。	當前不是 root，且系統沒有 pkexec（polkit）可用來彈出授權框。請用命令列執行：sudo ./lanpage serve（Linux）或 sudo ./lanpage-gui；也可安裝 tcpdump 並授予它 CAP_NET_RAW。
+当前不是以管理员身份运行，无法监听别人 ping 本机。请点击「以管理员权限启用监听」并在系统弹出的 UAC 提示中点「是」（无需重启整个程序）。	當前不是以管理員身份執行，無法監聽別人 ping 本機。請點選「以管理員許可權啟用監聽」並在系統彈出的 UAC 提示中點「是」（無需重啟整個程式）。
+当前不是局域网地址，其他设备无法扫码访问	當前不是區域網地址，其他裝置無法掃碼訪問
+当前仅监听本机 127.0.0.1，只有这台手机能打开后台；要给别人用，请把监听 IP 改成“自动”。	當前僅監聽本機 127.0.0.1，只有這臺手機能開啟後臺；要給別人用，請把監聽 IP 改成“自動”。
+当前客户端被禁止访问	當前客戶端被禁止訪問
+当前密码不正确，无法修改账号或密码	當前密碼不正確，無法修改賬號或密碼
+当前密码验证失败	當前密碼驗證失敗
+当前服务程序：	當前服務程式：
+当前未检测到局域网网卡 IP，请先连接 Wi‑Fi	當前未檢測到區域網網絡卡 IP，請先連線 Wi‑Fi
+当前未检测到局域网网卡 IP，请先连接网络	當前未檢測到區域網網絡卡 IP，請先連線網路
+当前未监听（可能处于仅后台管理状态）	當前未監聽（可能處於僅後臺管理狀態）
+当前未连接	當前未連線
+当前没有检测到局域网网卡 IP。请先连接 Wi‑Fi 或开启热点后再试。	當前沒有檢測到區域網網絡卡 IP。請先連線 Wi‑Fi 或開啟熱點後再試。
+当前环境不支持 NAS 模式	當前環境不支援 NAS 模式
+当前环境不支持从本机路径发布；手机端请在 App 内用「引用文件夹/文件」或「复制导入」。	當前環境不支援從本機路徑釋出；手機端請在 App 內用「引用資料夾/檔案」或「複製匯入」。
+当前环境不支持复制站点	當前環境不支援複製站點
+当前环境不支持多账号管理	當前環境不支援多賬號管理
+当前环境不支持导入内置示例站点	當前環境不支援匯入內建示例站點
+当前环境不支持恢复默认设置	當前環境不支援恢復預設設定
+当前环境不支持批量操作	當前環境不支援批次操作
+当前环境不支持本地 DNS 设置	當前環境不支援本地 DNS 設定
+当前环境不支持本地 HTTPS 证书管理	當前環境不支援本地 HTTPS 證書管理
+当前环境不支持站点高级设置	當前環境不支援站點高階設定
+当前环境不支持调整下载排队设置	當前環境不支援調整下載排隊設定
+当前环境不支持调整站点顺序	當前環境不支援調整站點順序
+当前环境不支持防火墙设置	當前環境不支援防火牆設定
+当前环境不支持高级设置	當前環境不支援高階設定
+当前设置（	當前設定（
+当前账号：	當前賬號：
+微信	微信
+快捷指令：回车=重新显示地址  o=打开后台  w=打开门户  p=显示密码  r=重启服务  q=退出	快捷指令：回車=重新顯示地址  o=開啟後臺  w=開啟門戶  p=顯示密碼  r=重啟服務  q=退出
+快捷方式文件内容无效：	快捷方式檔案內容無效：
+快捷方式文件内容无效：${child.absolutePath}	快捷方式檔案內容無效：${child.absolutePath}
+怎么用：	怎麼用：
+总访问次数上限需为 0–1000000000 的整数（0 表示不限）	總訪問次數上限需為 0–1000000000 的整數（0 表示不限）
+恢复默认高级设置	恢復預設高階設定
+恶意 IP 封禁时长需在 1–1440 分钟之间	惡意 IP 封禁時長需在 1–1440 分鐘之間
+恶意扫描：	惡意掃描：
+恶意扫描：$attack	惡意掃描：$attack
+成功	成功
+成功 	成功 
+成功 $added 条，跳过 $skipped 条	成功 $added 條，跳過 $skipped 條
+我的站点	我的站點
+或执行：add <文件夹>	或執行：add <資料夾>
+所有网卡（0.0.0.0，推荐）	所有網絡卡（0.0.0.0，推薦）
+所有设备可访问	所有裝置可訪問
+所选站点不存在或已被删除	所選站點不存在或已被刪除
+所选网卡当前不可用，请在“监听 IP 地址”里重新选择（推荐“自动”）	所選網絡卡當前不可用，請在“監聽 IP 地址”裡重新選擇（推薦“自動”）
+所选网卡当前不可用，请重新选择监听 IP（推荐“自动”）	所選網絡卡當前不可用，請重新選擇監聽 IP（推薦“自動”）
+手动临时封禁	手動臨時封禁
+手动填写路径…	手動填寫路徑…
+手动指定	手動指定
+手动指定 	手動指定 
+手动指定 $manual	手動指定 $manual
+手动指定 IP…	手動指定 IP…
+手机上的局域网小站 · 只读静态文件	手機上的區域網小站 · 只讀靜態檔案
+手机可用存储空间不足（剩余约	手機可用儲存空間不足（剩餘約
+手机可用存储空间不足（剩余约 	手機可用儲存空間不足（剩餘約 
+手机可用存储空间不足（剩余约 ${freeBytes / (1024 * 1024)} MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。	手機可用儲存空間不足（剩餘約 ${freeBytes / (1024 * 1024)} MB）。複製匯入需要額外空間，建議改用“引用資料夾/檔案”，不會複製檔案、不佔空間。
+打开 Cloudflare 创建令牌（需已登录 / 注册）	開啟 Cloudflare 建立令牌（需已登入 / 註冊）
+打开 GitHub 生成令牌（需已登录 / 注册）	開啟 GitHub 生成令牌（需已登入 / 註冊）
+打开 Netlify 生成令牌（需已登录 / 注册）	開啟 Netlify 生成令牌（需已登入 / 註冊）
+打开「网站」文件夹	開啟「網站」資料夾
+打开令牌生成页	開啟令牌生成頁
+打开受保护站点，显示密码输入页	開啟受保護站點，顯示密碼輸入頁
+打开密码页	開啟密碼頁
+打开应用时	開啟應用時
+打开提取页	開啟提取頁
+打开提取页，等待输入提取码	開啟提取頁，等待輸入提取碼
+打开日志文件（lanpage-gui.log）	開啟日誌檔案（lanpage-gui.log）
+打开测速页	開啟測速頁
+打开站点	開啟站點
+打开站点：	開啟站點：
+打开站点：${s.title} → $url	開啟站點：${s.title} → $url
+打开选中站点	開啟選中站點
+打开门户首页	開啟門戶首頁
+打开页面不存在或不是具体文件：	開啟頁面不存在或不是具體檔案：
+打开页面不存在或不是具体文件：$landing（留空表示站点首页）	開啟頁面不存在或不是具體檔案：$landing（留空表示站點首頁）
+打开页面路径不合法	開啟頁面路徑不合法
+托盘图标注册失败，稍后会自动重试	托盤圖示註冊失敗，稍後會自動重試
+扫描「网站」目录	掃描「網站」目錄
+扫描完成：新增或更新 	掃描完成：新增或更新 
+扫描完成：新增或更新 {n} 个站点	掃描完成：新增或更新 {n} 個站點
+扫码打开站点门户	掃碼開啟站點門戶
+批量导入访客	批次匯入訪客
+批量操作不合法	批次操作不合法
+批量操作站点	批次操作站點
+找不到主机	找不到主機
+找不到后台内核 app\\lanpage.jar	找不到後臺核心 app\\lanpage.jar
+拒绝	拒絕
+拦截	攔截
+指定 IP（仅「仅指定 IP」时使用）	指定 IP（僅「僅指定 IP」時使用）
+指定入口：	指定入口：
+指定网卡：	指定網絡卡：
+指定网卡：${i.name}（${i.ip}）	指定網絡卡：${i.name}（${i.ip}）
+按 Ctrl+C 停止服务。	按 Ctrl+C 停止服務。
+按公式估算约	按公式估算約
+按公式估算约 	按公式估算約 
+按公式估算约 $distText，但由抖动折算的误差约 ±$errText；RTT 还包含网卡/协议栈/Wi-Fi 排队开销，	按公式估算約 $distText，但由抖動折算的誤差約 ±$errText；RTT 還包含網絡卡/協議棧/Wi-Fi 排隊開銷，
+按回车键退出…	按回車鍵退出…
+按步骤安装。注意必须装进「CA 证书」分类，不能装成「VPN 和应用」，装完要把浏览器彻底关掉重开；\n	按步驟安裝。注意必須裝進「CA 證書」分類，不能裝成「VPN 和應用」，裝完要把瀏覽器徹底關掉重開；\n
+按钮文字最多	按鈕文字最多
+按钮文字最多 	按鈕文字最多 
+按钮文字最多 ${ExtractCodesRules.MAX_BUTTON_LEN} 个字符，且不能换行	按鈕文字最多 ${ExtractCodesRules.MAX_BUTTON_LEN} 個字元，且不能換行
+排队中	排隊中
+排队中，马上开始构建	排隊中，馬上開始構建
+接口不存在	介面不存在
+接口不存在，用法：/api/store/<站点路径>/<集合名>	介面不存在，用法：/api/store/<站點路徑>/<集合名>
+提交说明	提交說明
+提取成功	提取成功
+提取文件	提取檔案
+提取码=	提取碼=
+提取码「	提取碼「
+提取码「${ec.code}」对应的文件或文件夹不存在：${ec.target}	提取碼「${ec.code}」對應的檔案或資料夾不存在：${ec.target}
+提取码不正确（该 IP 已连续输错	提取碼不正確（該 IP 已連續輸錯
+提取码不正确（该 IP 已连续输错 	提取碼不正確（該 IP 已連續輸錯 
+提取码不正确（该 IP 已连续输错 $failCount 次，还可尝试 $remaining 次）	提取碼不正確（該 IP 已連續輸錯 $failCount 次，還可嘗試 $remaining 次）
+提取码不正确，请重新输入	提取碼不正確，請重新輸入
+提取码正确：	提取碼正確：
+提取码错误	提取碼錯誤
+提取页主标题最多	提取頁主標題最多
+提取页主标题最多 	提取頁主標題最多 
+提取页主标题最多 ${ExtractCodesRules.MAX_HEADING_LEN} 个字符，且不能换行	提取頁主標題最多 ${ExtractCodesRules.MAX_HEADING_LEN} 個字元，且不能換行
+提取页浏览器标题最多	提取頁瀏覽器標題最多
+提取页浏览器标题最多 	提取頁瀏覽器標題最多 
+提取页浏览器标题最多 ${ExtractCodesRules.MAX_TITLE_LEN} 个字符，且不能换行	提取頁瀏覽器標題最多 ${ExtractCodesRules.MAX_TITLE_LEN} 個字元，且不能換行
+提取页说明最多	提取頁說明最多
+提取页说明最多 	提取頁說明最多 
+提取页说明最多 ${ExtractCodesRules.MAX_MESSAGE_LEN} 个字符	提取頁說明最多 ${ExtractCodesRules.MAX_MESSAGE_LEN} 個字元
+提示：${if (running)	提示：${if (running)
+提示：隐藏文件（.git、.env 等）和密钥文件会自动跳过；单文件最大 20MB，总计最大 45MB。上传完成后通常几秒到 1 分钟生效。	提示：隱藏檔案（.git、.env 等）和金鑰檔案會自動跳過；單檔案最大 20MB，總計最大 45MB。上傳完成後通常幾秒到 1 分鐘生效。
+提示：隐藏文件（.git、.env 等）和密钥文件会自动跳过；单文件最大 20MB，总计最大 45MB。首次部署后通常 1–3 分钟生效。	提示：隱藏檔案（.git、.env 等）和金鑰檔案會自動跳過；單檔案最大 20MB，總計最大 45MB。首次部署後通常 1–3 分鐘生效。
+撤销一次性表单链接	撤銷一次性表單連結
+撤销通行券	撤銷通行券
+操作人	操作人
+操作人 	操作人 
+操作人 $curUser · 目标 $target · $summary	操作人 $curUser · 目標 $target · $summary
+操作出错：	操作出錯：
+操作出错：${t.message ?: t.javaClass.simpleName}	操作出錯：${t.message ?: t.javaClass.simpleName}
+操作失败	操作失敗
+支持 22 种语言 · 22 languages	支援 22 種語言 · 22 languages
+支持直接“引用文件夹/文件”（不复制、不占空间，几十 GB 也能用），也支持“复制导入”。每次加入都会成为一个独立站点，自动分配 /home/、/game/ 这样的路径；HTML 优先作为首页，带图片、CSS、JS 的网页建议引用整个文件夹。	支援直接“引用資料夾/檔案”（不復制、不佔空間，幾十 GB 也能用），也支援“複製匯入”。每次加入都會成為一個獨立站點，自動分配 /home/、/game/ 這樣的路徑；HTML 優先作為首頁，帶圖片、CSS、JS 的網頁建議引用整個資料夾。
+收到来自	收到來自
+收到来自 	收到來自 
+收到来自 $src 的 ICMP Echo Request（对方正在 ping 本机）\n	收到來自 $src 的 ICMP Echo Request（對方正在 ping 本機）\n
+收起复制导入	收起復制匯入
+改用复制导入（会占用应用空间）	改用複製匯入（會佔用應用空間）
+敏感文件防护	敏感檔案防護
+敏感路径扫描（	敏感路徑掃描（
+敏感路径扫描（$p）	敏感路徑掃描（$p）
+数据接口写入上限需在 0–600 之间（0 表示不限）	資料介面寫入上限需在 0–600 之間（0 表示不限）
+数据目录	資料目錄
+数据目录：	資料目錄：
+数据：	資料：
+整个站点	整個站點
+文件	檔案
+文件${index + 1}	檔案${index + 1}
+文件「	檔案「
+文件「${f.rel}」超过单个文件上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}	檔案「${f.rel}」超過單個檔案上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}
+文件「${tooBig.rel}」大小 ${formatBytes(tooBig.size)} 超过单个文件上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}	檔案「${tooBig.rel}」大小 ${formatBytes(tooBig.size)} 超過單個檔案上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}
+文件不存在	檔案不存在
+文件不存在：	檔案不存在：
+文件不存在：${file.absolutePath}	檔案不存在：${file.absolutePath}
+文件分享	檔案分享
+文件列表	檔案列表
+文件名不可导入	檔名不可匯入
+文件名不合法	檔名不合法
+文件名不合法（不能包含斜杠或 ..）	檔名不合法（不能包含斜槓或 ..）
+文件夹	資料夾
+文件夹不存在：	資料夾不存在：
+文件夹不存在：${folder.absolutePath}	資料夾不存在：${folder.absolutePath}
+文件夹名不合法	資料夾名不合法
+文件夹层级过深，已跳过：	資料夾層級過深，已跳過：
+文件夹层级过深，已跳过：$prefix	資料夾層級過深，已跳過：$prefix
+文件夹授权未生效	資料夾授權未生效
+文件夹里没有可发布的文件	資料夾裡沒有可釋出的檔案
+文件夹里没有可导入的文件：	資料夾裡沒有可匯入的檔案：
+文件夹里没有可导入的文件：${folder.absolutePath}	資料夾裡沒有可匯入的檔案：${folder.absolutePath}
+文件授权未生效	檔案授權未生效
+文件提取	檔案提取
+文件数量超过	檔案數量超過
+文件数量超过 	檔案數量超過 
+文件数量超过 $MAX_FILES 个，其余未导入	檔案數量超過 $MAX_FILES 個，其餘未匯入
+文件超过站点下载上限	檔案超過站點下載上限
+文件：	檔案：
+文本	文字
+断开 	斷開 
+断开 $label 账号	斷開 $label 賬號
+断开 $label 账号？	斷開 $label 賬號？
+断开 GitHub 账号	斷開 GitHub 賬號
+断开后会删除本机保存的	斷開後會刪除本機儲存的
+断开后会删除本机保存的 	斷開後會刪除本機儲存的 
+断开后会删除本机保存的 $label 令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。	斷開後會刪除本機儲存的 $label 令牌，下次部署需要重新貼上；已經部署出去的網站不受影響，仍可正常訪問。
+断开当前平台账号	斷開當前平臺賬號
+断开连接	斷開連線
+断开部署账号	斷開部署賬號
+新名称不合法	新名稱不合法
+新增后台账号	新增後臺賬號
+新增：accounts add <用户名> <密码> [admin|user]；改角色：accounts role <用户名> <admin|user>；改密码：accounts passwd <用户名> <新密码>；删除：accounts delete <用户名>	新增：accounts add <使用者名稱> <密碼> [admin|user]；改角色：accounts role <使用者名稱> <admin|user>；改密碼：accounts passwd <使用者名稱> <新密碼>；刪除：accounts delete <使用者名稱>
+新密码已写入：${File(dataDir(),	新密碼已寫入：${File(dataDir(),
+新密码已写入：${File(dataDir(), 	新密碼已寫入：${File(dataDir(), 
+新密码（4–32 位）	新密碼（4–32 位）
+新建文件夹失败	新建資料夾失敗
+无效，应为 1–65535	無效，應為 1–65535
+无数据	無資料
+无法分辨真实距离：RTT 最小	無法分辨真實距離：RTT 最小
+无法分辨真实距离：RTT 最小 	無法分辨真實距離：RTT 最小 
+无法分辨真实距离：RTT 最小 ${fmt(min, 3)} ms、抖动 ${fmt(jitter, 3)} ms、基线 ${fmt(cleanBase, 3)} ms，	無法分辨真實距離：RTT 最小 ${fmt(min, 3)} ms、抖動 ${fmt(jitter, 3)} ms、基線 ${fmt(cleanBase, 3)} ms，
+无法分辨（抖动 ≥ 传播延迟）	無法分辨（抖動 ≥ 傳播延遲）
+无法创建 NAS 文件夹	無法建立 NAS 資料夾
+无法创建 NAS 文件夹：	無法建立 NAS 資料夾：
+无法创建 NAS 文件夹：${f.absolutePath}	無法建立 NAS 資料夾：${f.absolutePath}
+无法创建临时目录	無法建立臨時目錄
+无法创建临时目录：	無法建立臨時目錄：
+无法创建临时目录：${cleanMessage(t)}	無法建立臨時目錄：${cleanMessage(t)}
+无法创建子目录：	無法建立子目錄：
+无法创建子目录：$relative	無法建立子目錄：$relative
+无法创建快捷方式	無法建立快捷方式
+无法创建目录	無法建立目錄
+无法创建站点目录	無法建立站點目錄
+无法发起管理员授权监听：	無法發起管理員授權監聽：
+无法发起管理员授权监听：${e.message ?: e.javaClass.simpleName}	無法發起管理員授權監聽：${e.message ?: e.javaClass.simpleName}
+无法发送命令到后台内核：	無法傳送命令到後臺核心：
+无法启动 PowerShell	無法啟動 PowerShell
+无法启动 tcpdump 入站监听：	無法啟動 tcpdump 入站監聽：
+无法启动 tcpdump 入站监听：${e.message ?: e.javaClass.simpleName}	無法啟動 tcpdump 入站監聽：${e.message ?: e.javaClass.simpleName}
+无法启动入站 ping 监听（Windows PowerShell 不可用）：	無法啟動入站 ping 監聽（Windows PowerShell 不可用）：
+无法启动入站 ping 监听（Windows PowerShell 不可用）：${e.message ?: e.javaClass.simpleName}	無法啟動入站 ping 監聽（Windows PowerShell 不可用）：${e.message ?: e.javaClass.simpleName}
+无法启动后台内核进程	無法啟動後臺核心程序
+无法启动管理员进程	無法啟動管理員程序
+无法打开修改窗口：	無法開啟修改視窗：
+无法打开修改窗口：${t.message ?: t.javaClass.simpleName}	無法開啟修改視窗：${t.message ?: t.javaClass.simpleName}
+无法打开图形界面：	無法開啟圖形介面：
+无法打开图形界面：${t.message ?: t.javaClass.simpleName}	無法開啟圖形介面：${t.message ?: t.javaClass.simpleName}
+无法打开应用内浏览器：	無法開啟應用內瀏覽器：
+无法打开应用内浏览器：${t.message ?: t.javaClass.simpleName}	無法開啟應用內瀏覽器：${t.message ?: t.javaClass.simpleName}
+无法打开文件	無法開啟檔案
+无法打开浏览器：	無法開啟瀏覽器：
+无法打开浏览器：${t.message ?: t.javaClass.simpleName}	無法開啟瀏覽器：${t.message ?: t.javaClass.simpleName}
+无法打开系统文件夹选择器：	無法開啟系統資料夾選擇器：
+无法打开系统文件夹选择器：${t.message ?: t.javaClass.simpleName}	無法開啟系統資料夾選擇器：${t.message ?: t.javaClass.simpleName}
+无法打开系统文件夹选择器：${t.message ?: t.javaClass.simpleName}。可以改用“选择文件 / HTML”再试。	無法開啟系統資料夾選擇器：${t.message ?: t.javaClass.simpleName}。可以改用“選擇檔案 / HTML”再試。
+无法打开系统文件选择器：	無法開啟系統檔案選擇器：
+无法打开系统文件选择器：${t2.message ?: t2.javaClass.simpleName}	無法開啟系統檔案選擇器：${t2.message ?: t2.javaClass.simpleName}
+无法打开系统证书安装界面：	無法開啟系統證書安裝介面：
+无法打开结果窗口：	無法開啟結果視窗：
+无法打开结果窗口：${t.message ?: t.javaClass.simpleName}	無法開啟結果視窗：${t.message ?: t.javaClass.simpleName}
+无法打开编辑窗口：	無法開啟編輯視窗：
+无法打开编辑窗口：${t.message ?: t.javaClass.simpleName}	無法開啟編輯視窗：${t.message ?: t.javaClass.simpleName}
+无法打开连接窗口：	無法開啟連線視窗：
+无法打开连接窗口：${t.message ?: t.javaClass.simpleName}	無法開啟連線視窗：${t.message ?: t.javaClass.simpleName}
+无法打开部署窗口：	無法開啟部署視窗：
+无法打开部署窗口：${t.message ?: t.javaClass.simpleName}	無法開啟部署視窗：${t.message ?: t.javaClass.simpleName}
+无法执行系统 ping 命令：	無法執行系統 ping 命令：
+无法执行系统 ping 命令：${e.message ?: e.javaClass.simpleName}	無法執行系統 ping 命令：${e.message ?: e.javaClass.simpleName}
+无法监听	無法監聽
+无法监听 	無法監聽 
+无法监听 $bindIp:$port（端口可能已被其他程序占用），设置未保存	無法監聽 $bindIp:$port（埠可能已被其他程式佔用），設定未儲存
+无法监听 $bindIp:$port（端口可能已被占用），设置未保存	無法監聽 $bindIp:$port（埠可能已被佔用），設定未儲存
+无法监听 UDP	無法監聽 UDP
+无法监听 UDP 	無法監聽 UDP 
+无法监听 UDP $port 端口：$msg（可能被其他应用占用，或系统限制 1024 以下端口；标准 DNS 端口为 53）	無法監聽 UDP $port 埠：$msg（可能被其他應用佔用，或系統限制 1024 以下埠；標準 DNS 埠為 53）
+无法监听 UDP $port 端口：$msg（可能被其他程序占用；Linux 下 1024 以下端口需要管理员权限，标准 DNS 端口为 53）	無法監聽 UDP $port 埠：$msg（可能被其他程式佔用；Linux 下 1024 以下埠需要管理員許可權，標準 DNS 埠為 53）
+无法解析目标地址	無法解析目標地址
+无法访问目标主机	無法訪問目標主機
+无法读取压缩包（仅支持 ZIP 格式）	無法讀取壓縮包（僅支援 ZIP 格式）
+无法读取所选的 ZIP 文件	無法讀取所選的 ZIP 檔案
+无法读取文件夹，请换一个文件管理器重试	無法讀取資料夾，請換一個檔案管理器重試
+无法通过 pkexec 启动 tcpdump 入站监听：	無法透過 pkexec 啟動 tcpdump 入站監聽：
+无法通过 pkexec 启动 tcpdump 入站监听：${e.message ?: e.javaClass.simpleName}	無法透過 pkexec 啟動 tcpdump 入站監聽：${e.message ?: e.javaClass.simpleName}
+日志同时写入 数据目录\\lanpage-gui.log	日誌同時寫入 資料目錄\\lanpage-gui.log
+日本語	日本語
+时间,IP,动作,详情,成功\r\n	時間,IP,動作,詳情,成功\r\n
+时间,IP,访客,站点,方法,路径,状态,字节,类型,UA\r\n	時間,IP,訪客,站點,方法,路徑,狀態,位元組,型別,UA\r\n
+是	是
+显示主窗口	顯示主視窗
+显示文件列表	顯示檔案列表
+普通用户账号不能删除文件	普通使用者賬號不能刪除檔案
+普通用户账号不能重命名文件	普通使用者賬號不能重新命名檔案
+普通用户账号仅可浏览、下载和上传，不能新建文件夹	普通使用者賬號僅可瀏覽、下載和上傳，不能新建資料夾
+普通用户运行时 80 端口会被拒绝并自动改用 8080（地址带 :8080）。	普通使用者執行時 80 埠會被拒絕並自動改用 8080（地址帶 :8080）。
+普通用户（只读）	普通使用者（只讀）
+暂不启动	暫不啟動
+暂不支持刷新该平台的部署状态	暫不支援重新整理該平臺的部署狀態
+更新于	更新於
+更新于 	更新於 
+更新分支失败（	更新分支失敗（
+更新分支失败（${r.code}）	更新分支失敗（${r.code}）
+更新分支失败：仓库刚刚有了新提交（409），请重新点一次部署	更新分支失敗：倉庫剛剛有了新提交（409），請重新點一次部署
+最多	最多
+最短\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*最长\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*平均\\s*=\\s*([0-9]+)ms	最短\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*最長\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*平均\\s*=\\s*([0-9]+)ms
+最近一个包大小：	最近一個包大小：
+最近一个包大小：$lastSize 字节（含 IP/ICMP 头）；最小 $minS / 最大 $maxS 字节\n	最近一個包大小：$lastSize 位元組（含 IP/ICMP 頭）；最小 $minS / 最大 $maxS 位元組\n
+最近到达：	最近到達：
+最近到达：${tf.format(Date(lastAt))}\n	最近到達：${tf.format(Date(lastAt))}\n
+最近部署记录：	最近部署記錄：
+有人 ping 本机：来源	有人 ping 本機：來源
+有人 ping 本机：来源 	有人 ping 本機：來源 
+有人 ping 本机：来源 $src → 本机 $dst，共收到 $packets 个 ICMP Echo Request（$seqTxt，$sizeTxt$span），本机系统已自动回复 Echo Reply	有人 ping 本機：來源 $src → 本機 $dst，共收到 $packets 個 ICMP Echo Request（$seqTxt，$sizeTxt$span），本機系統已自動回覆 Echo Reply
+有改动 · 应用后生效	有改動 · 應用後生效
+有效	有效
+有效期不合法	有效期不合法
+有效期必须晚于现在	有效期必須晚於現在
+有效期格式不正确	有效期格式不正確
+有效期需为 0–525600 分钟（0 表示首次打开前永久有效）	有效期需為 0–525600 分鐘（0 表示首次開啟前永久有效）
+有效期需在 10 分钟到 7 天（10080 分钟）之间	有效期需在 10 分鐘到 7 天（10080 分鐘）之間
+有效通行券最多 50 张，请先撤销不再使用的券	有效通行券最多 50 張，請先撤銷不再使用的券
+服务器当前连接已满，请稍后再试	伺服器當前連線已滿，請稍後再試
+服务已停止。	服務已停止。
+服务已启动 · {(string.IsNullOrEmpty(st.PrimaryIp) ? 	服務已啟動 · {(string.IsNullOrEmpty(st.PrimaryIp) ? 
+服务已启动：门户	服務已啟動：門戶
+服务已启动：门户 	服務已啟動：門戶 
+服务已启动：门户 $portal   后台 $admin	服務已啟動：門戶 $portal   後臺 $admin
+服务已重启。	服務已重啟。
+服务未启动	服務未啟動
+服务未启动 · v	服務未啟動 · v
+服务未启动 · v{snap.Version}	服務未啟動 · v{snap.Version}
+服务未启动：请先点「启动服务」	服務未啟動：請先點「啟動服務」
+服务未在运行。	服務未在執行。
+服务设置	服務設定
+服务运行中 · 	服務執行中 · 
+服务运行中 · {snap.PrimaryIp}:{snap.Port} · v{snap.Version}	服務執行中 · {snap.PrimaryIp}:{snap.Port} · v{snap.Version}
+服务还没启动。点一下右上角的「启动服务」，这里就会加载完整管理功能。	服務還沒啟動。點一下右上角的「啟動服務」，這裡就會載入完整管理功能。
+未加载，已回退到纯 Kotlin 实现	未載入，已回退到純 Kotlin 實現
+未填写	未填寫
+未处理异常：	未處理異常：
+未开启 HTTPS（局域网 HTTP 也可以用，只是浏览器不显示安全锁）	未開啟 HTTPS（區域網 HTTP 也可以用，只是瀏覽器不顯示安全鎖）
+未开启，仅使用账号密码登录	未開啟，僅使用賬號密碼登入
+未找到 tcpdump，无法监听别人 ping 本机。请先安装 tcpdump（例如 sudo apt install tcpdump 或 sudo dnf install tcpdump），	未找到 tcpdump，無法監聽別人 ping 本機。請先安裝 tcpdump（例如 sudo apt install tcpdump 或 sudo dnf install tcpdump），
+未找到 tcpdump，请先安装（sudo apt install tcpdump）	未找到 tcpdump，請先安裝（sudo apt install tcpdump）
+未找到「网站/示例网站」文件夹；桌面版示例站随安装包提供，请查看安装目录	未找到「網站/示例網站」資料夾；桌面版示例站隨安裝包提供，請檢視安裝目錄
+未收到回复	未收到回覆
+未检测到局域网 IP：请先连接 Wi‑Fi 或开启热点。当前只有这台手机自己能打开。	未檢測到區域網 IP：請先連線 Wi‑Fi 或開啟熱點。當前只有這臺手機自己能開啟。
+未检测到局域网 IP：请先连接 Wi‑Fi 或开启热点；连接后这里会显示局域网地址。	未檢測到區域網 IP：請先連線 Wi‑Fi 或開啟熱點；連線後這裡會顯示區域網地址。
+未知	未知
+未知命令：	未知命令：
+未知命令：$cmd	未知命令：$cmd
+未知命令：$first	未知命令：$first
+未知指令。回车=刷新地址，o=打开后台，w=打开门户，p=显示密码，r=重启，q=退出	未知指令。回車=重新整理地址，o=開啟後臺，w=開啟門戶，p=顯示密碼，r=重啟，q=退出
+未知的 NAS 接口	未知的 NAS 介面
+未知的 accounts 子命令：	未知的 accounts 子命令：
+未知的 accounts 子命令：$action	未知的 accounts 子命令：$action
+未知的 deploy 子命令：	未知的 deploy 子命令：
+未知的 deploy 子命令：$action	未知的 deploy 子命令：$action
+未知设备	未知裝置
+未知错误	未知錯誤
+未知错误，请稍后重试	未知錯誤，請稍後重試
+未能获取管理员授权或防火墙规则命令执行失败	未能獲取管理員授權或防火牆規則命令執行失敗
+未能获得管理员权限：${err.ifEmpty {	未能獲得管理員許可權：${err.ifEmpty {
+未能获得管理员权限：${err.ifEmpty { 	未能獲得管理員許可權：${err.ifEmpty { 
+未设置默认入口，打开时显示文件列表；文本/图片/PDF/音视频点击可直接打开，其他文件点击下载。	未設定預設入口，開啟時顯示檔案列表；文字/圖片/PDF/音影片點選可直接開啟，其他檔案點選下載。
+本地 DNS	本地 DNS
+本地 DNS    ${if (dns.enabled)	本地 DNS    ${if (dns.enabled)
+本地 DNS   ${dns.ip.ifBlank { primaryIp ?:	本地 DNS   ${dns.ip.ifBlank { primaryIp ?:
+本地 DNS   未启动：	本地 DNS   未啟動：
+本地 HTTPS  ${if (snap.httpsEnabled)	本地 HTTPS  ${if (snap.httpsEnabled)
+本地备份目录可写	本地備份目錄可寫
+本地存储不可用	本地儲存不可用
+本地存储不可用或目录不可写	本地儲存不可用或目錄不可寫
+本地数据 JSON	本地資料 JSON
+本地端口扫描	本地埠掃描
+本机	本機
+本机服务端口：	本機服務埠：
+本机服务端口：${r.boundPort}	本機服務埠：${r.boundPort}
+本机（回环地址，0 米）	本機（迴環地址，0 米）
+本次回环 RTT 最小	本次迴環 RTT 最小
+本次回环 RTT 最小 	本次迴環 RTT 最小 
+本次回环 RTT 最小 ${fmt(min ?: 0.0, 3)} ms，可作为「固定开销基线」参考。	本次迴環 RTT 最小 ${fmt(min ?: 0.0, 3)} ms，可作為「固定開銷基線」參考。
+本次回环 ping 没有回复。	本次迴環 ping 沒有回覆。
+本次抖动折算距离误差约 ±	本次抖動折算距離誤差約 ±
+本次抖动折算距离误差约 ±$errText，按光速上限「即使零处理开销距离也 ≤ $maxText」。	本次抖動折算距離誤差約 ±$errText，按光速上限「即使零處理開銷距離也 ≤ $maxText」。
+权限不足	許可權不足
+条	條
+条提取码	條提取碼
+条本地行为数据	條本地行為資料
+条目路径不合法	條目路徑不合法
+条记录	條記錄
+条输入密码 / 解锁记录	條輸入密碼 / 解鎖記錄
+条），请先在后台清理	條），請先在後臺清理
+条）：	條）：
+条，跳过	條，跳過
+条：${err ?:	條：${err ?:
+来源：	來源：
+来源：$src\n	來源：$src\n
+来源：原地引用（不复制文件，不占用 App 空间）\n	來源：原地引用（不復制檔案，不佔用 App 空間）\n
+构建中	構建中
+构建失败	構建失敗
+构建失败，请打开 GitHub 仓库检查是否有超大文件或非法文件名	構建失敗，請開啟 GitHub 倉庫檢查是否有超大檔案或非法檔名
+构建状态：	構建狀態：
+查询 Pages 失败（	查詢 Pages 失敗（
+查询 Pages 失败（${r.code}）	查詢 Pages 失敗（${r.code}）
+查询仓库失败（	查詢倉庫失敗（
+查询仓库失败（${r.code}）	查詢倉庫失敗（${r.code}）
+查询构建状态失败（	查詢構建狀態失敗（
+查询构建状态失败（${r.code}）	查詢構建狀態失敗（${r.code}）
+标签=${cur.label.ifBlank {	標籤=${cur.label.ifBlank {
+标签=${cur?.label ?:	標籤=${cur?.label ?:
+标签=${label.ifBlank {	標籤=${label.ifBlank {
+标签不能超过 24 个字，且不能包含控制字符	標籤不能超過 24 個字，且不能包含控制字元
+标签最多	標籤最多
+标签最多 	標籤最多 
+标签最多 ${FormLinkStore.MAX_LABEL_LEN} 个字符，且不能包含控制字符	標籤最多 ${FormLinkStore.MAX_LABEL_LEN} 個字元，且不能包含控制字元
+桌面壳 0.0.1 · 内核 	桌面殼 0.0.1 · 核心 
+桌面壳 0.0.1 · 内核 {s.KernelVersion} · 数据目录：{s.DataDir}	桌面殼 0.0.1 · 核心 {s.KernelVersion} · 資料目錄：{s.DataDir}
+桌面壳和后台内核的实时日志。	桌面殼和後臺核心的實時日誌。
+检查 Cloudflare Pages 项目	檢查 Cloudflare Pages 專案
+检查 Cloudflare Pages 项目 	檢查 Cloudflare Pages 專案 
+检查 Cloudflare Pages 项目 $projectName …	檢查 Cloudflare Pages 專案 $projectName …
+检查 Cloudflare Pages 项目失败：	檢查 Cloudflare Pages 專案失敗：
+检查 GitHub 仓库失败：	檢查 GitHub 倉庫失敗：
+检查仓库	檢查倉庫
+检查仓库 	檢查倉庫 
+检查仓库 $owner/$repoName …	檢查倉庫 $owner/$repoName …
+次	次
+次/	次/
+次密码，已临时锁定	次密碼，已臨時鎖定
+次提取码，已临时锁定	次提取碼，已臨時鎖定
+次访问</span>	次訪問</span>
+次请求，请	次請求，請
+次错误请求（最后状态	次錯誤請求（最後狀態
+次）	次）
+次），已达到上限。	次），已達到上限。
+次，你的设备今天已达到上限（IP：	次，你的裝置今天已達到上限（IP：
+次，请约	次，請約
+次，超过上限	次，超過上限
+次，还可尝试	次，還可嘗試
+次：	次：
+正在保存…	正在儲存…
+正在共享 · 访问地址	正在共享 · 訪問地址
+正在关闭阻止 Ping，但防火墙规则还在：请重新关闭并允许管理员授权。	正在關閉阻止 Ping，但防火牆規則還在：請重新關閉並允許管理員授權。
+正在准备入站 ping 监听…	正在準備入站 ping 監聽…
+正在启动…	正在啟動…
+正在启动服务…	正在啟動服務…
+正在处理中，请稍候…	正在處理中，請稍候…
+正在处理所选内容并创建站点，请稍候…	正在處理所選內容並建立站點，請稍候…
+正在导入…	正在匯入…
+正在应用…	正在應用…
+正在构建，通常 1–3 分钟	正在構建，通常 1–3 分鐘
+正在检测本机 IP 与端口…	正在檢測本機 IP 與埠…
+正在检测本机各 IP 的通道与端口（最多约	正在檢測本機各 IP 的通道與埠（最多約
+正在检测防火墙规则…	正在檢測防火牆規則…
+正在监听	正在監聽
+正在监听 	正在監聽 
+正在监听 ${boundPort} 端口（${if (isTls) 	正在監聽 ${boundPort} 埠（${if (isTls) 
+正在监听入站 ICMP（Windows 抓包模式，管理员权限）。有人 ping 本机时会自动出现在下方列表。	正在監聽入站 ICMP（Windows 抓包模式，管理員許可權）。有人 ping 本機時會自動出現在下方列表。
+正在监听入站 ICMP（tcpdump -i any）。有人 ping 本机时会自动出现在下方列表。	正在監聽入站 ICMP（tcpdump -i any）。有人 ping 本機時會自動出現在下方列表。
+正在监听入站 ICMP（管理员权限 Windows 抓包模式）。有人 ping 本机时会自动出现在下方列表。	正在監聽入站 ICMP（管理員許可權 Windows 抓包模式）。有人 ping 本機時會自動出現在下方列表。
+正在等待管理员授权，请在系统弹出的 UAC 提示里点「是」…	正在等待管理員授權，請在系統彈出的 UAC 提示裡點「是」…
+正在请求管理员授权运行 tcpdump（如系统弹出密码/授权框请确认）。授权后有人 ping 本机时会自动出现在下方列表。	正在請求管理員授權執行 tcpdump（如系統彈出密碼/授權框請確認）。授權後有人 ping 本機時會自動出現在下方列表。
+正在运行 · {(string.IsNullOrEmpty(PrimaryIp) ? 	正在執行 · {(string.IsNullOrEmpty(PrimaryIp) ? 
+正在连接	正在連線
+正在连接 	正在連線 
+正在连接 ${DeployProviders.label(pv)} …	正在連線 ${DeployProviders.label(pv)} …
+正在连接后台内核…	正在連線後臺核心…
+正在部署「	正在部署「
+正在部署中，请稍候…	正在部署中，請稍候…
+正在部署到	正在部署到
+正在部署到 	正在部署到 
+正在部署到 $label…	正在部署到 $label…
+正在部署到 ${DeployProviders.label(pv)}…	正在部署到 ${DeployProviders.label(pv)}…
+正在重启服务…	正在重啟服務…
+正在验证	正在驗證
+正在验证…	正在驗證…
+正在验证令牌…	正在驗證令牌…
+正常运行	正常執行
+每 IP 每分钟请求上限需在 0–600 之间（0 表示不限）	每 IP 每分鐘請求上限需在 0–600 之間（0 表示不限）
+每 IP 每日请求上限需在 0–1000000 之间（0 表示不限）	每 IP 每日請求上限需在 0–1000000 之間（0 表示不限）
+每个站点最多设置	每個站點最多設定
+每个站点最多设置 	每個站點最多設定 
+每个站点最多设置 $MAX_CODES 条提取码	每個站點最多設定 $MAX_CODES 條提取碼
+每个站点最多设置 10 个自定义域名	每個站點最多設定 10 個自定義域名
+每个站点最多设置 3 个别名	每個站點最多設定 3 個別名
+每个设备每天最多请求	每個裝置每天最多請求
+每个设备每天最多请求 	每個裝置每天最多請求 
+每个设备每天最多请求 $dailyIpCap 次，你的设备今天已达到上限（IP：$ip），请明天再试。	每個裝置每天最多請求 $dailyIpCap 次，你的裝置今天已達到上限（IP：$ip），請明天再試。
+每分钟最多	每分鐘最多
+每分钟最多 	每分鐘最多 
+每分钟最多 $globalLimit 次请求，请 $retry 秒后再试。	每分鐘最多 $globalLimit 次請求，請 $retry 秒後再試。
+每小时请求上限需为 0–100000 的整数	每小時請求上限需為 0–100000 的整數
+每日定时停止时间格式应为 HH:mm（如 23:30），留空表示关闭	每日定時停止時間格式應為 HH:mm（如 23:30），留空表示關閉
+每日流量上限需为 0–1048576 的整数（单位 MB）	每日流量上限需為 0–1048576 的整數（單位 MB）
+没有 ping 输出	沒有 ping 輸出
+没有与指定标准	沒有與指定標準
+没有与指定标准相匹配的规则	沒有與指定標準相匹配的規則
+没有可导入的数据行	沒有可匯入的資料行
+没有可导入的数据行（只发现了表头）	沒有可匯入的資料行（只發現了表頭）
+没有可导入的文件	沒有可匯入的檔案
+没有响应 ping（${ping.error ?:	沒有響應 ping（${ping.error ?:
+没有导入任何内容	沒有匯入任何內容
+没有导入任何文件，原因：\n	沒有匯入任何檔案，原因：\n
+没有收到 ping 回复（目标可能禁 ping，或被防火墙拦截）	沒有收到 ping 回覆（目標可能禁 ping，或被防火牆攔截）
+没有收到所选内容	沒有收到所選內容
+没有收到文件夹授权	沒有收到資料夾授權
+没有收到文件授权	沒有收到檔案授權
+没有选中 ZIP 文件	沒有選中 ZIP 檔案
+没有选中文件	沒有選中檔案
+没有选中文件夹	沒有選中資料夾
+注销后台会话	登出後臺會話
+测速页未开启：请在「网页管理后台 → 设置 → 高级设置」或「网络工具」里一键开启 /speedtest	測速頁未開啟：請在「網頁管理後臺 → 設定 → 高階設定」或「網路工具」裡一鍵開啟 /speedtest
+浏览器打开	瀏覽器開啟
+添加访客	新增訪客
+添加黑名单	新增黑名單
+清理其他后台会话	清理其他後臺會話
+清空 Ping 日志	清空 Ping 日誌
+清空全部站点数据	清空全部站點資料
+清空实时请求列表	清空實時請求列表
+清空审计日志	清空審計日誌
+清空日志	清空日誌
+清空显示	清空顯示
+清空本地数据	清空本地資料
+清空站点密码记录	清空站點密碼記錄
+清空访问记录	清空訪問記錄
+清空请求分析数据	清空請求分析資料
+清空防火墙记录	清空防火牆記錄
+点击打开或下载文件 →	點選開啟或下載檔案 →
+点击打开站点 →	點選開啟站點 →
+点击查看证书与信任引导 ›	點選檢視證書與信任引導 ›
+点击直接下载文件 →	點選直接下載檔案 →
+点按打开应用	點按開啟應用
+然后以 root / sudo 运行本程序，或在桌面环境点击「以管理员权限启用监听」授权。Windows 版以管理员运行即可。	然後以 root / sudo 執行本程式，或在桌面環境點選「以管理員許可權啟用監聽」授權。Windows 版以管理員執行即可。
+状态已刷新	狀態已重新整理
+独立入口 IP	獨立入口 IP
+独立入口 IP 	獨立入口 IP 
+独立入口 IP $eip 已被其他站点使用	獨立入口 IP $eip 已被其他站點使用
+现在手机连同一个 WiFi，浏览器打开 	現在手機連同一個 WiFi，瀏覽器開啟 
+现在手机连同一个 WiFi，浏览器打开 {snap.PortalUrl} 即可访问。	現在手機連同一個 WiFi，瀏覽器開啟 {snap.PortalUrl} 即可訪問。
+生成一次性表单链接	生成一次性表單連結
+生成失败	生成失敗
+生成失败，请重试	生成失敗，請重試
+生成文件快照（	生成檔案快照（
+生成文件快照（${files.size} 个文件）…	生成檔案快照（${files.size} 個檔案）…
+生成证书失败：	生成證書失敗：
+生成证书失败：${t.message ?: t.javaClass.simpleName}	生成證書失敗：${t.message ?: t.javaClass.simpleName}
+生成通行券	生成通行券
+用户名「	使用者名稱「
+用户名「$cleanUser」已被其他后台账号使用，请先修改或删除该账号	使用者名稱「$cleanUser」已被其他後臺賬號使用，請先修改或刪除該賬號
+用户名「$name」已被其他账号使用	使用者名稱「$name」已被其他賬號使用
+用户名「$user」已被其他后台账号使用，请先修改或删除该账号	使用者名稱「$user」已被其他後臺賬號使用，請先修改或刪除該賬號
+用户名或密码不正确	使用者名稱或密碼不正確
+用法：accounts [list | add <用户名> <密码> [admin|user] | role <用户名> <admin|user> | passwd <用户名> <新密码> | delete <用户名>]	用法：accounts [list | add <使用者名稱> <密碼> [admin|user] | role <使用者名稱> <admin|user> | passwd <使用者名稱> <新密碼> | delete <使用者名稱>]
+用法：accounts add <用户名> <密码> [admin|user]	用法：accounts add <使用者名稱> <密碼> [admin|user]
+用法：accounts passwd <用户名> <新密码>	用法：accounts passwd <使用者名稱> <新密碼>
+用法：add <网站文件夹> [--name 站点名称]	用法：add <網站資料夾> [--name 站點名稱]
+用法：deploy [list | connect <平台> <令牌> [账户ID] | run <站点> ... | disconnect <平台> | history]	用法：deploy [list | connect <平臺> <令牌> [賬戶ID] | run <站點> ... | disconnect <平臺> | history]
+用法：deploy connect <github|cloudflare|netlify> <访问令牌> [Cloudflare 账户ID（可选）]	用法：deploy connect <github|cloudflare|netlify> <訪問令牌> [Cloudflare 賬戶ID（可選）]
+用法：deploy disconnect <github|cloudflare|netlify>	用法：deploy disconnect <github|cloudflare|netlify>
+用法：deploy run <站点名|访问路径|ID> [--provider github|cloudflare|netlify] [--target 仓库/项目名] [--private] [--message 提交说明]	用法：deploy run <站點名|訪問路徑|ID> [--provider github|cloudflare|netlify] [--target 倉庫/專案名] [--private] [--message 提交說明]
+用法：remove <站点名 | 访问路径 | 站点ID>	用法：remove <站點名 | 訪問路徑 | 站點ID>
+由手机「轻页」在局域网共享 · 只读静态文件	由手機「輕頁」在區域網共享 · 只讀靜態檔案
+由系统管理，不能自定义	由系統管理，不能自定義
+申请管理员权限启用监听	申請管理員許可權啟用監聽
+留空默认用 <站点路径>-site；同名轻页仓库会更新为新版本，不会覆盖别人的仓库。	留空預設用 <站點路徑>-site；同名輕頁倉庫會更新為新版本，不會覆蓋別人的倉庫。
+登录失败	登入失敗
+登录失败锁定次数需在 3–10 之间	登入失敗鎖定次數需在 3–10 之間
+登录成功	登入成功
+登录时请自己点一下「密码」输入框 → 粘贴（Ctrl+V）→ 点登录，<b>不会自动填充</b>。</body></html>	登入時請自己點一下「密碼」輸入框 → 貼上（Ctrl+V）→ 點登入，<b>不會自動填充</b>。</body></html>
+登录锁定时长需在 1–30 分钟之间	登入鎖定時長需在 1–30 分鐘之間
+的 ICMP Echo Request（对方正在 ping 本机）\n	的 ICMP Echo Request（對方正在 ping 本機）\n
+的值不合法或超过 200 个字符	的值不合法或超過 200 個字元
+的回复…」。\n	的回覆…」。\n
+的访问令牌	的訪問令牌
+监听	監聽
+监听 	監聽 
+监听 $bindIp:$port	監聽 $bindIp:$port
+监听 IP 地址	監聽 IP 地址
+监听地址不可用	監聽地址不可用
+监听方式	監聽方式
+监听方式不合法	監聽方式不合法
+监听端口：	監聽埠：
+监听端口：{s.Port}	監聽埠：{s.Port}
+监听网卡	監聽網絡卡
+监听网卡：	監聽網絡卡：
+监听网卡：{s.BindMode} {(string.IsNullOrEmpty(s.ManualIp) ? 	監聽網絡卡：{s.BindMode} {(string.IsNullOrEmpty(s.ManualIp) ? 
+监听进程已退出	監聽程序已退出
+目录不存在	目錄不存在
+目录列表已关闭，请直接访问具体文件	目錄列表已關閉，請直接訪問具體檔案
+目录太大，无法在线打包	目錄太大，無法線上打包
+目录最多显示条数需为 50–5000 的整数	目錄最多顯示條數需為 50–5000 的整數
+目录路径不合法	目錄路徑不合法
+目标	目標
+目标 	目標 
+目标 ${target} 没有响应 ping（${ping.error ?: 	目標 ${target} 沒有響應 ping（${ping.error ?: 
+目标不可达	目標不可達
+目标不合法	目標不合法
+目标不合法：请输入 IP 地址或域名（例如 192.168.1.1）	目標不合法：請輸入 IP 地址或域名（例如 192.168.1.1）
+目标就是本机回环地址，距离 = 0 米（同一台设备内部，不经过任何网线或无线链路）。	目標就是本機迴環地址，距離 = 0 米（同一臺裝置內部，不經過任何網線或無線鏈路）。
+目标目录不存在	目標目錄不存在
+目标：	目標：
+目标：$dst\n	目標：$dst\n
+直链下载	直鏈下載
+知道了	知道了
+确定删除「	確定刪除「
+确定删除「{site.Title}」吗？\n	確定刪除「{site.Title}」嗎？\n
+确定删除站点「	確定刪除站點「
+确定删除站点「${s.title}」（/${s.slug}/）吗？\n\n· 只删除轻页里的站点副本与记录，不会删除你的源文件夹。\n· 如果它来自「网站」目录，删除后不会再次自动导入（想恢复可重新用「导入网站文件夹」）。	確定刪除站點「${s.title}」（/${s.slug}/）嗎？\n\n· 只刪除輕頁裡的站點副本與記錄，不會刪除你的原始檔夾。\n· 如果它來自「網站」目錄，刪除後不會再次自動匯入（想恢復可重新用「匯入網站資料夾」）。
+确定断开	確定斷開
+确定断开 	確定斷開 
+确定断开 ${DeployProviders.label(pv)} 账号（${acc.login}）吗？\n令牌会从本机删除，已部署的网站不受影响。	確定斷開 ${DeployProviders.label(pv)} 賬號（${acc.login}）嗎？\n令牌會從本機刪除，已部署的網站不受影響。
+示例	示例
+示例网站	示例網站
+示例聊天室	示例聊天室
+禁止其他网站引用本站资源	禁止其他網站引用本站資源
+禁止名单最多保存 200 条	禁止名單最多儲存 200 條
+禁止扩展名最多 30 个	禁止副檔名最多 30 個
+禁止访问的 IP	禁止訪問的 IP
+禁止访问的扩展名不合法：	禁止訪問的副檔名不合法：
+禁止访问的扩展名不合法：$t（仅限字母数字，不带点）	禁止訪問的副檔名不合法：$t（僅限字母數字，不帶點）
+秒	秒
+秒后再试	秒後再試
+秒后再试。	秒後再試。
+秒）…	秒）…
+移除了	移除了
+移除了 	移除了 
+移除了 $removed 条本地行为数据	移除了 $removed 條本地行為資料
+空闲停止服务	空閒停止服務
+空闲自动停止需在 0–1440 分钟之间（0 表示关闭）	空閒自動停止需在 0–1440 分鐘之間（0 表示關閉）
+空闲（未占用）	空閒（未佔用）
+窗口保持打开即服务可用；关闭窗口会停止服务并退出。	視窗保持開啟即服務可用；關閉視窗會停止服務並退出。
+站点 	站點 
+站点 ${rec.repo} · 部署 ${rec.commit.take(8)}	站點 ${rec.repo} · 部署 ${rec.commit.take(8)}
+站点 ${site.slug} 本地数据 JSON	站點 ${site.slug} 本地資料 JSON
+站点 ${site.slug} 集合 $col CSV（${records.size} 行）	站點 ${site.slug} 集合 $col CSV（${records.size} 行）
+站点「	站點「
+站点「${mount.title}」仅允许通过指定网卡 IP 访问（${opts.bindIps.joinToString(	站點「${mount.title}」僅允許透過指定網絡卡 IP 訪問（${opts.bindIps.joinToString(
+站点「${mount.title}」关闭了文件下载或设置为强制单文件下载，不能在线打包下载。	站點「${mount.title}」關閉了檔案下載或設定為強制單檔案下載，不能線上打包下載。
+站点「${mount.title}」关闭了文件下载，只能直接预览网页、文本、图片或媒体内容。	站點「${mount.title}」關閉了檔案下載，只能直接預覽網頁、文字、圖片或媒體內容。
+站点「${mount.title}」单文件下载上限为 ${opts.maxFileMb} MB，这个文件（${formatBytes(stat.size)}）超过上限。	站點「${mount.title}」單檔案下載上限為 ${opts.maxFileMb} MB，這個檔案（${formatBytes(stat.size)}）超過上限。
+站点「${mount.title}」原地引用的文件或文件夹已被移动、删除或无法读取。请恢复原位置，或在后台删除后重新发布/引用。	站點「${mount.title}」原地引用的檔案或資料夾已被移動、刪除或無法讀取。請恢復原位置，或在後臺刪除後重新發布/引用。
+站点「${mount.title}」已被管理员停用，请稍后再访问。	站點「${mount.title}」已被管理員停用，請稍後再訪問。
+站点「${mount.title}」开启了防盗链，只允许本站页面或管理员放行的来源引用。	站點「${mount.title}」開啟了防盜鏈，只允許本站頁面或管理員放行的來源引用。
+站点「${mount.title}」正在维护中，请稍后再访问。	站點「${mount.title}」正在維護中，請稍後再訪問。
+站点「${mount.title}」每天仅在 ${opts.openFrom}–${opts.openTo} 开放，现在不在开放时段，请稍后再访问。	站點「${mount.title}」每天僅在 ${opts.openFrom}–${opts.openTo} 開放，現在不在開放時段，請稍後再訪問。
+站点「${mount.title}」的共享期限已于 ${java.text.SimpleDateFormat(	站點「${mount.title}」的共享期限已於 ${java.text.SimpleDateFormat(
+站点「${mount.title}」的文件暂时不可用。	站點「${mount.title}」的檔案暫時不可用。
+站点「${mount.title}」禁止访问 .$ext 类型的文件。	站點「${mount.title}」禁止訪問 .$ext 型別的檔案。
+站点「${mount.title}」设置了总访问次数上限（${opts.totalLimit} 次），已达到上限。	站點「${mount.title}」設定了總訪問次數上限（${opts.totalLimit} 次），已達到上限。
+站点「${mount.title}」设置了每日流量上限（${opts.dailyBytesLimit / (1024L * 1024L)} MB），今日已用完，明天会自动恢复。	站點「${mount.title}」設定了每日流量上限（${opts.dailyBytesLimit / (1024L * 1024L)} MB），今日已用完，明天會自動恢復。
+站点「${site.title}」（/${site.slug}/）\n\n删除后这个路径会立即无法访问，App 私有目录里该站点已复制导入的网页文件也会被清除，不会影响手机里原来的文件。	站點「${site.title}」（/${site.slug}/）\n\n刪除後這個路徑會立即無法訪問，App 私有目錄裡該站點已複製匯入的網頁檔案也會被清除，不會影響手機裡原來的檔案。
+站点「${site.title}」（/${site.slug}/）是原地引用站点。\n\n删除后这个路径会立即无法访问，App 只会移除授权记录，不会删除或修改手机里原来的文件夹和文件。	站點「${site.title}」（/${site.slug}/）是原地引用站點。\n\n刪除後這個路徑會立即無法訪問，App 只會移除授權記錄，不會刪除或修改手機裡原來的資料夾和檔案。
+站点不存在	站點不存在
+站点不存在或已被删除	站點不存在或已被刪除
+站点不存在或当前域名未绑定站点	站點不存在或當前域名未繫結站點
+站点与文件	站點與檔案
+站点分类最多 8 个字，且不能包含控制字符	站點分類最多 8 個字，且不能包含控制字元
+站点别名不能使用系统保留名：	站點別名不能使用系統保留名：
+站点别名不能使用系统保留名：$a	站點別名不能使用系統保留名：$a
+站点别名只能包含小写字母、数字、- 和 _，长度 1–32：	站點別名只能包含小寫字母、數字、- 和 _，長度 1–32：
+站点别名只能包含小写字母、数字、- 和 _，长度 1–32：$a	站點別名只能包含小寫字母、數字、- 和 _，長度 1–32：$a
+站点副本	站點副本
+站点名不合法：Netlify 站点名只能包含小写字母、数字和连字符（例如 my-site）	站點名不合法：Netlify 站點名只能包含小寫字母、數字和連字元（例如 my-site）
+站点名称（显示在门户和后台里）：	站點名稱（顯示在門戶和後臺裡）：
+站点已不存在	站點已不存在
+站点已停用	站點已停用
+站点已到期	站點已到期
+站点徽标最多 4 个字符，且不能包含控制字符	站點徽標最多 4 個字元，且不能包含控制字元
+站点总大小	站點總大小
+站点总大小 	站點總大小 
+站点总大小 ${formatBytes(totalBytes)} 超过一键部署上限 ${formatBytes(DeployLimits.MAX_TOTAL_BYTES)}，请删除大视频等文件后再试	站點總大小 ${formatBytes(totalBytes)} 超過一鍵部署上限 ${formatBytes(DeployLimits.MAX_TOTAL_BYTES)}，請刪除大影片等檔案後再試
+站点数量：	站點數量：
+站点文件不可用	站點檔案不可用
+站点文件不可用（原地引用授权可能已失效，请重新选择文件夹/文件）	站點檔案不可用（原地引用授權可能已失效，請重新選擇資料夾/檔案）
+站点文件可用性	站點檔案可用性
+站点文件当前不可用，请检查原文件夹是否还在	站點檔案當前不可用，請檢查原資料夾是否還在
+站点文件授权不可用，请重新选择文件夹/文件	站點檔案授權不可用，請重新選擇資料夾/檔案
+站点文件暂时不可用	站點檔案暫時不可用
+站点文件目录不存在：	站點檔案目錄不存在：
+站点文件目录不存在：${dir.absolutePath}	站點檔案目錄不存在：${dir.absolutePath}
+站点文件过多（	站點檔案過多（
+站点文件过多（${files.size} 个），一键部署最多支持 ${DeployLimits.MAX_FILES} 个文件	站點檔案過多（${files.size} 個），一鍵部署最多支援 ${DeployLimits.MAX_FILES} 個檔案
+站点正在维护中	站點正在維護中
+站点目录不存在	站點目錄不存在
+站点简介不能超过 80 个字符，且不能包含换行或控制字符	站點簡介不能超過 80 個字元，且不能包含換行或控制字元
+站点管理	站點管理
+站点管理员已开启维护模式，所有站点暂时停止访问，请稍后再来。	站點管理員已開啟維護模式，所有站點暫時停止訪問，請稍後再來。
+站点绑定的本机 IP	站點繫結的本機 IP
+站点维护中	站點維護中
+站点设置不合法	站點設定不合法
+站点访问口令需为 4–32 位可见字符，且不能包含空格	站點訪問口令需為 4–32 位可見字元，且不能包含空格
+站点里没有可上传的文件（隐藏文件和密钥文件会被自动跳过）	站點裡沒有可上傳的檔案（隱藏檔案和金鑰檔案會被自動跳過）
+站点链接	站點連結
+站点门户已关闭，请直接访问站点路径或打开 /admin/ 管理后台	站點門戶已關閉，請直接訪問站點路徑或開啟 /admin/ 管理後臺
+端口	埠
+端口 	埠 
+端口 $port，监听 $bindMode，门户 ${if (portalEnabled) 	埠 $port，監聽 $bindMode，門戶 ${if (portalEnabled) 
+端口 {p} · 已被占用\n	埠 {p} · 已被佔用\n
+端口 {p} · 空闲（本机未监听）	埠 {p} · 空閒（本機未監聽）
+端口号	埠號
+端口号 	埠號 
+端口号 $port 无效，应为 1–65535	埠號 $port 無效，應為 1–65535
+端口开放（其他服务）	埠開放（其他服務）
+端口未开放或被防火墙拦截	埠未開放或被防火牆攔截
+端口被占用或没有权限监听	埠被佔用或沒有許可權監聽
+端口请填写 1024–65535 之间的数字	埠請填寫 1024–65535 之間的數字
+端口请填写 1–65535 之间的数字（80 表示直接输入 IP 访问）	埠請填寫 1–65535 之間的數字（80 表示直接輸入 IP 訪問）
+端口需要在 1–65535 之间	埠需要在 1–65535 之間
+端口需要是 1024–65535 的整数	埠需要是 1024–65535 的整數
+端口（${if (isTls)	埠（${if (isTls)
+端口：	埠：
+第	第
+第 	第 
+第 $lineNo 行备注超过 $MAX_NOTE_LEN 个字符或包含控制字符	第 $lineNo 行備註超過 $MAX_NOTE_LEN 個字元或包含控制字元
+第 $lineNo 行对应文件/文件夹路径不合法：$targetRaw	第 $lineNo 行對應檔案/資料夾路徑不合法：$targetRaw
+第 $lineNo 行对方姓名超过 $MAX_NAME_LEN 个字符或包含控制字符	第 $lineNo 行對方姓名超過 $MAX_NAME_LEN 個字元或包含控制字元
+第 $lineNo 行提取码「$code」与第 $prev 行重复	第 $lineNo 行提取碼「$code」與第 $prev 行重複
+第 $lineNo 行提取码为空或超过 $MAX_CODE_LEN 个字符	第 $lineNo 行提取碼為空或超過 $MAX_CODE_LEN 個字元
+第 $lineNo 行身份 ID 超过 $MAX_ID_LEN 个字符或包含控制字符	第 $lineNo 行身份 ID 超過 $MAX_ID_LEN 個字元或包含控制字元
+第 ${idx + 1} 条：${err ?: 	第 ${idx + 1} 條：${err ?: 
+第 ${index + 1} 行：${error ?: 	第 ${index + 1} 行：${error ?: 
+第 ${index + 1} 行：缺少 IP 或网段（格式：名称, IP, 说明）	第 ${index + 1} 行：缺少 IP 或網段（格式：名稱, IP, 說明）
+等	等
+简体中文	簡體中文
+管理后台   ${urlFor(	管理後臺   ${urlFor(
+管理后台   ${urlFor(primaryIp, port,	管理後臺   ${urlFor(primaryIp, port,
+管理后台仅允许白名单设备访问	管理後臺僅允許白名單裝置訪問
+管理后台密码	管理後臺密碼
+管理后台密码：	管理後臺密碼：
+管理后台账号	管理後臺賬號
+管理后台账号：	管理後臺賬號：
+管理后台（应用内）	管理後臺（應用內）
+管理员	管理員
+管理员密码.txt	管理員密碼.txt
+管理员手动封禁	管理員手動封禁
+管理员授权被取消或未获授权（可再次点击「以管理员权限启用监听」）	管理員授權被取消或未獲授權（可再次點選「以管理員許可權啟用監聽」）
+管理员监听出错：	管理員監聽出錯：
+管理员监听已启动但未产生输出文件（可能被系统策略拦截）	管理員監聽已啟動但未產生輸出檔案（可能被系統策略攔截）
+管理员监听进程已结束。可点击「以管理员权限启用监听」重新开启。	管理員監聽程序已結束。可點選「以管理員許可權啟用監聽」重新開啟。
+管理员账号 	管理員賬號 
+管理员账号 ${c.user} · 密码 ${c.pass}	管理員賬號 ${c.user} · 密碼 ${c.pass}
+管理员账号需为 2–24 位字母、数字、点、下划线或短横线	管理員賬號需為 2–24 位字母、數字、點、下劃線或短橫線
+管理员账号：	管理員賬號：
+管理员账号：{s.Username}    密码：{s.Password}	管理員賬號：{s.Username}    密碼：{s.Password}
+管理员：—	管理員：—
+管理站点	管理站點
+类型,名称,规则,说明,创建时间,过期时间,次数上限,已用次数,绑定站点,最后使用\r\n	型別,名稱,規則,說明,建立時間,過期時間,次數上限,已用次數,繫結站點,最後使用\r\n
+类型的文件。	型別的檔案。
+粘贴 Cloudflare API Token	貼上 Cloudflare API Token
+粘贴 Cloudflare API 令牌	貼上 Cloudflare API 令牌
+粘贴 GitHub 令牌	貼上 GitHub 令牌
+粘贴 Netlify 令牌	貼上 Netlify 令牌
+粘贴 Netlify 访问令牌	貼上 Netlify 訪問令牌
+系统命令退出码 	系統命令退出碼 
+系统命令退出码 {proc.ExitCode}	系統命令退出碼 {proc.ExitCode}
+系统没有授予长期读取权限，无法原地引用。可以改用“复制导入文件”，或重新选择一次。	系統沒有授予長期讀取許可權，無法原地引用。可以改用“複製匯入檔案”，或重新選擇一次。
+系统没有授予长期读取权限，无法原地引用。可以改用“复制导入文件夹”，或重新选择一次。	系統沒有授予長期讀取許可權，無法原地引用。可以改用“複製匯入資料夾”，或重新選擇一次。
+繁體中文	繁體中文
+绑定的站点不存在	繫結的站點不存在
+绑定站点路径不合法	繫結站點路徑不合法
+统计	統計
+维护=	維護=
+维护中：除本机、访客名单与通行券外全部暂停访问	維護中：除本機、訪客名單與通行券外全部暫停訪問
+维护提示不能超过 200 个字符	維護提示不能超過 200 個字元
+维护模式提示不能超过 200 个字符，且不能包含控制字符	維護模式提示不能超過 200 個字元，且不能包含控制字元
+缓存时长不合法	快取時長不合法
+缓存时长仅支持 0（不缓存）、300、3600、86400 秒	快取時長僅支援 0（不快取）、300、3600、86400 秒
+编辑站点	編輯站點
+编辑路径/首页	編輯路徑/首頁
+缺少 Cloudflare Account ID，请断开后重新连接并填写 Account ID	缺少 Cloudflare Account ID，請斷開後重新連線並填寫 Account ID
+缺少 Cloudflare Account ID，请重新连接	缺少 Cloudflare Account ID，請重新連線
+缺少内置聊天室示例资源：	缺少內建聊天室示例資源：
+缺少内置聊天室示例资源：$name	缺少內建聊天室示例資源：$name
+缺少后台资源 admin/	缺少後臺資源 admin/
+缺少后台资源 admin/$name	缺少後臺資源 admin/$name
+缺少平台	缺少平臺
+缺少站点 ID	缺少站點 ID
+网段	網段
+网站	網站
+网站来源       ${File(home,	網站來源       ${File(home,
+网站页面是公开的只读静态文件：同一局域网内知道地址的人都能打开，请只共享愿意公开的内容。管理后台（/admin/）和其中的设置受账号密码保护；密码请妥善保管，忘记可在本页重置。	網站頁面是公開的只讀靜態檔案：同一區域網內知道地址的人都能開啟，請只共享願意公開的內容。管理後臺（/admin/）和其中的設定受賬號密碼保護；密碼請妥善保管，忘記可在本頁重置。
+网线 / 双绞线（约 0.67c）	網線 / 雙絞線（約 0.67c）
+网络工具	網路工具
+网络检测失败：	網路檢測失敗：
+网络检测失败：${t.message ?: t.javaClass.simpleName}	網路檢測失敗：${t.message ?: t.javaClass.simpleName}
+网络检测结果	網路檢測結果
+网页	網頁
+网页文件组	網頁檔案組
+网页管理后台	網頁管理後臺
+聊天	聊天
+自动 0.0.0.0（所有网卡）	自動 0.0.0.0（所有網絡卡）
+自动 · 所有网卡（推荐）	自動 · 所有網絡卡（推薦）
+自动·所有网卡（推荐）	自動·所有網絡卡（推薦）
+自动启动	自動啟動
+自动启动失败：${bindError ?:	自動啟動失敗：${bindError ?:
+自动启动失败：${bindError ?: 	自動啟動失敗：${bindError ?: 
+自动启动失败：端口请填写 1024–65535 之间的数字	自動啟動失敗：埠請填寫 1024–65535 之間的數字
+自动备份保留份数需在 1–30 之间	自動備份保留份數需在 1–30 之間
+自动备份时间格式应为 HH:mm（如 03:00）	自動備份時間格式應為 HH:mm（如 03:00）
+自动封禁时长需在 1–1440 分钟之间	自動封禁時長需在 1–1440 分鐘之間
+自动封禁阈值需在 5–200 之间	自動封禁閾值需在 5–200 之間
+自动选择（${siteInfo.resolvedEntry ?:	自動選擇（${siteInfo.resolvedEntry ?:
+自动选择（${siteInfo.resolvedEntry ?: 	自動選擇（${siteInfo.resolvedEntry ?: 
+自动（index.html 优先）	自動（index.html 優先）
+自动（index.html 优先，否则文件列表）	自動（index.html 優先，否則檔案列表）
+自动（index.html）	自動（index.html）
+自动（所有网卡 0.0.0.0，推荐）	自動（所有網絡卡 0.0.0.0，推薦）
+自定义 404 页面不存在：	自定義 404 頁面不存在：
+自定义 404 页面不存在：${next.custom404}	自定義 404 頁面不存在：${next.custom404}
+自定义 404 页面路径不合法	自定義 404 頁面路徑不合法
+自定义 MIME 映射最多 20 条	自定義 MIME 對映最多 20 條
+自定义响应头最多 5 条	自定義響應頭最多 5 條
+自定义响应头格式应为“名称: 值”，每行一条	自定義響應頭格式應為“名稱: 值”，每行一條
+自定义域名	自定義域名
+自定义域名 	自定義域名 
+自定义域名 $d 已被其他站点使用	自定義域名 $d 已被其他站點使用
+自定义域名最多 10 个	自定義域名最多 10 個
+自定义域名格式不正确，请填写如 lan.home、nas.lan 的域名（不含 http:// 与端口）	自定義域名格式不正確，請填寫如 lan.home、nas.lan 的域名（不含 http:// 與埠）
+自定义域名格式不正确：	自定義域名格式不正確：
+自定义域名格式不正确：$d（只填域名，如 nas.home，不要带 http:// 或端口）	自定義域名格式不正確：$d（只填域名，如 nas.home，不要帶 http:// 或埠）
+自签名证书，首次开启会生成 CA	自簽名證書，首次開啟會生成 CA
+至少需要保留一个管理员账号	至少需要保留一個管理員賬號
+若要提高可信度，请把「固定开销基线」设为你用已知距离设备校准出的 RTT，并保持局域网空闲。	若要提高可信度，請把「固定開銷基線」設為你用已知距離裝置校準出的 RTT，並保持區域網空閒。
+范围 	範圍 
+范围 {start}–{end} · 已占用 {result.OccupiedCount} 个	範圍 {start}–{end} · 已佔用 {result.OccupiedCount} 個
+行${if (siteFilter.isEmpty())	行${if (siteFilter.isEmpty())
+行备注超过	行備註超過
+行对应文件/文件夹路径不合法：	行對應檔案/資料夾路徑不合法：
+行对方姓名超过	行對方姓名超過
+行提取码「	行提取碼「
+行提取码为空或超过	行提取碼為空或超過
+行身份 ID 超过	行身份 ID 超過
+行重复	行重複
+行）	行）
+行：${error ?:	行：${error ?:
+行：缺少 IP 或网段（格式：名称, IP, 说明）	行：缺少 IP 或網段（格式：名稱, IP, 說明）
+被临时锁定	被臨時鎖定
+规则不存在或已被删除	規則不存在或已被刪除
+视频	影片
+角色只能是 admin 或 user	角色只能是 admin 或 user
+角色只能选择管理员或普通用户	角色只能選擇管理員或普通使用者
+解锁成功	解鎖成功
+解除临时封禁	解除臨時封禁
+计算哈希失败	計算雜湊失敗
+计算文件指纹（	計算檔案指紋（
+计算文件指纹（${files.size} 个文件）…	計算檔案指紋（${files.size} 個檔案）…
+让同一 Wi‑Fi 下的人用浏览器打开上面的地址，输入账号密码登录，就能修改站点路径（如 /home/、/game/）、首页、端口、监听 IP、自动启动和后台账号密码，也能停止服务。新增或替换站点文件仍需回到本页导入。	讓同一 Wi‑Fi 下的人用瀏覽器開啟上面的地址，輸入賬號密碼登入，就能修改站點路徑（如 /home/、/game/）、首頁、埠、監聽 IP、自動啟動和後臺賬號密碼，也能停止服務。新增或替換站點檔案仍需回到本頁匯入。
+让对方连接同一个 Wi‑Fi，在浏览器输入这个地址会打开站点门户；管理后台入口在 /admin/，账号密码见下方卡片。	讓對方連線同一個 Wi‑Fi，在瀏覽器輸入這個地址會開啟站點門戶；管理後臺入口在 /admin/，賬號密碼見下方卡片。
+让对方连接同一个 Wi‑Fi，在浏览器里输入这个地址会打开站点门户；下方卡片里有管理后台地址和账号密码。	讓對方連線同一個 Wi‑Fi，在瀏覽器裡輸入這個地址會開啟站點門戶；下方卡片裡有管理後臺地址和賬號密碼。
+让对方连接同一个 Wi‑Fi，用相机或微信扫一扫打开；页面底部有管理后台入口。	讓對方連線同一個 Wi‑Fi，用相機或微信掃一掃開啟；頁面底部有管理後臺入口。
+记录不存在或已被删除	記錄不存在或已被刪除
+记录编号不合法	記錄編號不合法
+记录里的仓库名不合法	記錄裡的倉庫名不合法
+设备存储空间	裝置儲存空間
+设备未上报存储信息	裝置未上報儲存資訊
+设置不合法	設定不合法
+设置两步验证	設定兩步驗證
+设置已保存	設定已儲存
+设置已保存：端口	設定已儲存：埠
+设置已保存：端口 	設定已儲存：埠 
+设置已保存：端口 $port，监听 $mode${if (manualIp.isNotEmpty()) 	設定已儲存：埠 $port，監聽 $mode${if (manualIp.isNotEmpty()) 
+访客	訪客
+访客,	訪客,
+访客/黑名单/通行券 CSV	訪客/黑名單/通行券 CSV
+访客不存在或已被删除	訪客不存在或已被刪除
+访客名单 / 黑名单 / 通行券 JSON	訪客名單 / 黑名單 / 通行券 JSON
+访客名单最多保存	訪客名單最多儲存
+访客名单最多保存 	訪客名單最多儲存 
+访客名单最多保存 ${Visitors.count()} 条	訪客名單最多儲存 ${Visitors.count()} 條
+访客访问地址	訪客訪問地址
+访问地址 	訪問地址 
+访问地址 $eip 已被其他站点使用（每个地址只能给一个站点）	訪問地址 $eip 已被其他站點使用（每個地址只能給一個站點）
+访问地址格式不正确	訪問地址格式不正確
+访问地址：http://	訪問地址：http://
+访问太频繁了	訪問太頻繁了
+访问日志保留天数需在 0–365 之间（0 表示不自动清理）	訪問日誌保留天數需在 0–365 之間（0 表示不自動清理）
+访问日志保留条数需在 50–2000 之间	訪問日誌保留條數需在 50–2000 之間
+访问模式不合法	訪問模式不合法
+访问端口	訪問埠
+访问记录 CSV（	訪問記錄 CSV（
+访问记录 CSV（${logRows.size} 行${if (siteFilter.isEmpty()) 	訪問記錄 CSV（${logRows.size} 行${if (siteFilter.isEmpty()) 
+访问记录 JSON	訪問記錄 JSON
+访问路径 /	訪問路徑 /
+访问路径 /$slug/ 已被其他站点使用	訪問路徑 /$slug/ 已被其他站點使用
+访问路径 /$slug/ 已被其他站点用作别名	訪問路徑 /$slug/ 已被其他站點用作別名
+访问路径不合法：请使用 1–32 位小写字母、数字、- 或 _，以字母或数字开头，且不能使用 admin、api 等保留名	訪問路徑不合法：請使用 1–32 位小寫字母、數字、- 或 _，以字母或數字開頭，且不能使用 admin、api 等保留名
+访问路径（IP 后缀）	訪問路徑（IP 字尾）
+访问路径：/	訪問路徑：/
+诊断包 JSON	診斷包 JSON
+该 IP 已被防火墙临时封禁：	該 IP 已被防火牆臨時封禁：
+该 IP 已被防火墙临时封禁：${ban.reason}	該 IP 已被防火牆臨時封禁：${ban.reason}
+该文件受到保护	該檔案受到保護
+该站点不允许下载文件	該站點不允許下載檔案
+该站点仅允许指定设备访问	該站點僅允許指定裝置訪問
+该站点仅限访客名单设备访问	該站點僅限訪客名單裝置訪問
+该站点今日流量已用完	該站點今日流量已用完
+该站点已禁止下载文件	該站點已禁止下載檔案
+该站点未开启本地数据接口，请在管理后台的站点编辑里开启	該站點未開啟本地資料介面，請在管理後臺的站點編輯裡開啟
+该站点未绑定到当前 IP	該站點未繫結到當前 IP
+该站点未绑定到当前访问的本机 IP	該站點未繫結到當前訪問的本機 IP
+该站点禁止你的设备访问	該站點禁止你的裝置訪問
+该站点访问次数已用完	該站點訪問次數已用完
+该站点访问次数已达上限	該站點訪問次數已達上限
+该站点需要访问口令，请先在浏览器里打开站点并输入口令解锁	該站點需要訪問口令，請先在瀏覽器裡開啟站點並輸入口令解鎖
+该类型文件禁止访问	該型別檔案禁止訪問
+说明：Linux 下监听 80 端口需要 root 或给 java 授予 CAP_NET_BIND_SERVICE 能力；	說明：Linux 下監聽 80 埠需要 root 或給 java 授予 CAP_NET_BIND_SERVICE 能力；
+说明：对方设备屏幕上的 ping 输出文字在对方设备本地，本机无法读取；以上是本机实际收到的请求包解码内容。	說明：對方裝置螢幕上的 ping 輸出文字在對方裝置本地，本機無法讀取；以上是本機實際收到的請求包解碼內容。
+说明：首次运行如弹出 Windows 防火墙提示，请勾选「专用网络」并点「允许访问」。	說明：首次執行如彈出 Windows 防火牆提示，請勾選「專用網路」並點「允許訪問」。
+请使用 GET 或 POST	請使用 GET 或 POST
+请使用 POST	請使用 POST
+请使用 POST 发布文件	請使用 POST 釋出檔案
+请使用 POST 登录	請使用 POST 登入
+请先启动局域网共享	請先啟動區域網共享
+请先启动局域网共享，再打开管理后台	請先啟動區域網共享，再開啟管理後臺
+请先启动服务	請先啟動服務
+请先启动服务，再打开管理后台	請先啟動服務，再開啟管理後臺
+请先在上方连接	請先在上方連線
+请先在上方连接 	請先在上方連線 
+请先在上方连接 ${DeployProviders.label(pv)} 账号	請先在上方連線 ${DeployProviders.label(pv)} 賬號
+请先在下方“监听 IP 地址”里填写本机当前网卡 IP；启动后同一 Wi‑Fi 下的设备即可在浏览器打开后台。	請先在下方“監聽 IP 地址”裡填寫本機當前網絡卡 IP；啟動後同一 Wi‑Fi 下的裝置即可在瀏覽器開啟後臺。
+请先在列表里选中一个站点	請先在列表裡選中一個站點
+请先在列表里选中要删除的站点	請先在列表裡選中要刪除的站點
+请先填写本机网卡 IP	請先填寫本機網絡卡 IP
+请先生成两步验证密钥	請先生成兩步驗證金鑰
+请先登录 NAS	請先登入 NAS
+请先粘贴	請先貼上
+请先粘贴 	請先貼上 
+请先粘贴 $label 的访问令牌	請先貼上 $label 的訪問令牌
+请先粘贴 ${DeployProviders.label(pv)} 的访问令牌	請先貼上 ${DeployProviders.label(pv)} 的訪問令牌
+请先粘贴访问令牌	請先貼上訪問令牌
+请先连接	請先連線
+请先连接 	請先連線 
+请先连接 ${DeployProviders.label(provider)} 账号	請先連線 ${DeployProviders.label(provider)} 賬號
+请先选择一个要部署的站点（还没有站点就先在「站点」页导入）	請先選擇一個要部署的站點（還沒有站點就先在「站點」頁匯入）
+请先选择要操作的站点	請先選擇要操作的站點
+请在登录页<b>自己点一下密码输入框 → 粘贴（Ctrl+V）→ 点登录</b>（不会自动填充）。账号：	請在登入頁<b>自己點一下密碼輸入框 → 貼上（Ctrl+V）→ 點登入</b>（不會自動填充）。賬號：
+请在登录页<b>自己点一下密码输入框 → 粘贴（Ctrl+V）→ 点登录</b>（不会自动填充）。账号：${c.user}</body></html>	請在登入頁<b>自己點一下密碼輸入框 → 貼上（Ctrl+V）→ 點登入</b>（不會自動填充）。賬號：${c.user}</body></html>
+请在系统弹窗里确认安装（必须是“CA 证书”）	請在系統彈窗裡確認安裝（必須是“CA 證書”）
+请填写初始密码（4–32 位可见字符）	請填寫初始密碼（4–32 位可見字元）
+请填写名称（1–24 个字）	請填寫名稱（1–24 個字）
+请填写局域网内的 IPv4 地址，例如 192.168.1.20	請填寫區域網內的 IPv4 地址，例如 192.168.1.20
+请填写正确的 IPv4 地址	請填寫正確的 IPv4 地址
+请填写正确的 IPv4 地址，例如 192.168.1.23	請填寫正確的 IPv4 地址，例如 192.168.1.23
+请填写正确的 IPv4 地址，例如 192.168.1.50	請填寫正確的 IPv4 地址，例如 192.168.1.50
+请填写站点名称（1–40 个字）	請填寫站點名稱（1–40 個字）
+请填写要发布的文件或文件夹路径	請填寫要釋出的檔案或資料夾路徑
+请填写访客名称（1–24 个字）	請填寫訪客名稱（1–24 個字）
+请求=	請求=
+请求体不是合法的 JSON	請求體不是合法的 JSON
+请求失败	請求失敗
+请求已被防火墙拦截	請求已被防火牆攔截
+请求已被防火墙拦截：	請求已被防火牆攔截：
+请求已被防火墙拦截：$attack	請求已被防火牆攔截：$attack
+请求已被防火墙拦截：${dec.reason}	請求已被防火牆攔截：${dec.reason}
+请求方式不支持	請求方式不支援
+请求超时	請求超時
+请求超时（目标可能禁 ping 或不在线）	請求超時（目標可能禁 ping 或不線上）
+请粘贴	請貼上
+请粘贴 	請貼上 
+请粘贴 GitHub 令牌（Personal Access Token）	請貼上 GitHub 令牌（Personal Access Token）
+请粘贴要导入的 JSON 数组或 CSV 文本	請貼上要匯入的 JSON 陣列或 CSV 文字
+请粘贴要导入的名单，每行格式：名称, IP, 说明（支持逗号 / 制表符 / 分号）	請貼上要匯入的名單，每行格式：名稱, IP, 說明（支援逗號 / 製表符 / 分號）
+请输入合法的 IP 地址或域名，例如 192.168.1.1	請輸入合法的 IP 地址或域名，例如 192.168.1.1
+请输入手机上当前有效的 6 位验证码以关闭两步验证	請輸入手機上當前有效的 6 位驗證碼以關閉兩步驗證
+请输入提取码	請輸入提取碼
+请输入提取码后获取文件	請輸入提取碼後獲取檔案
+请阅读并同意以下安全声明与免责声明后再使用本应用。	請閱讀並同意以下安全宣告與免責宣告後再使用本應用。
+读取 Cloudflare 账户列表失败（	讀取 Cloudflare 賬戶列表失敗（
+读取 Cloudflare 账户列表失败（${r.code}）：	讀取 Cloudflare 賬戶列表失敗（${r.code}）：
+读取仓库分支失败：	讀取倉庫分支失敗：
+读取分支失败（	讀取分支失敗（
+读取分支失败（${r.code}）	讀取分支失敗（${r.code}）
+读取文件失败	讀取檔案失敗
+读取文件夹失败	讀取資料夾失敗
+读取概览失败：	讀取概覽失敗：
+读取站点失败：	讀取站點失敗：
+读取站点文件失败	讀取站點檔案失敗
+读取设置失败：	讀取設定失敗：
+读取部署状态失败：	讀取部署狀態失敗：
+读取部署状态失败：${t.message ?: t.javaClass.simpleName}	讀取部署狀態失敗：${t.message ?: t.javaClass.simpleName}
+调整方向不合法	調整方向不合法
+调整站点顺序	調整站點順序
+账号	賬號
+账号「	賬號「
+账号「$name」已存在，请直接编辑该账号	賬號「$name」已存在，請直接編輯該賬號
+账号不存在或已被删除	賬號不存在或已被刪除
+账号不存在：	賬號不存在：
+账号不存在：$user	賬號不存在：$user
+账号已复制	賬號已複製
+账号或密码不正确	賬號或密碼不正確
+账号（	賬號（
+账号，令牌已从本机删除。	賬號，令牌已從本機刪除。
+账号，请先执行：deploy connect	賬號，請先執行：deploy connect
+账号：	賬號：
+账号？	賬號？
+账户 ID	賬戶 ID
+超过	超過
+超过 	超過 
+超过 $idle 分钟没有访问，自动停止	超過 $idle 分鐘沒有訪問，自動停止
+超过一键部署上限	超過一鍵部署上限
+超过单个文件上限	超過單個檔案上限
+距离 = 信号速度 × 单程传播时间 =	距離 = 訊號速度 × 單程傳播時間 =
+距离 = 信号速度 × 单程传播时间 = 	距離 = 訊號速度 × 單程傳播時間 = 
+距离 = 信号速度 × 单程传播时间 = ${fmtSpeed(v)} × ${oneWayText} ms = $distText	距離 = 訊號速度 × 單程傳播時間 = ${fmtSpeed(v)} × ${oneWayText} ms = $distText
+路径不合法	路徑不合法
+路径不合法：	路徑不合法：
+路径不合法：$rawPath	路徑不合法：$rawPath
+路径不存在：	路徑不存在：
+路径不存在：${canonical.absolutePath}	路徑不存在：${canonical.absolutePath}
+路径不存在：${target.absolutePath}	路徑不存在：${target.absolutePath}
+路径穿越探测	路徑穿越探測
+跳转=	跳轉=
+轻页 LanPage	輕頁 LanPage
+轻页 LanPage 	輕頁 LanPage 
+轻页 LanPage ${ServerController.VERSION} · Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台	輕頁 LanPage ${ServerController.VERSION} · Kotlin + C++ · 原地引用 + HTTPS + 網頁管理後臺
+轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION} 已启动（图形界面）。数据目录：${dataDir.absolutePath}	輕頁 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION} 已啟動（圖形介面）。資料目錄：${dataDir.absolutePath}
+轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}（命令行版；服务端内核 ${DesktopBackend.KERNEL_VERSION}）	輕頁 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}（命令列版；服務端核心 ${DesktopBackend.KERNEL_VERSION}）
+轻页 LanPage ${platformLabel()} · 桌面控制台  v${DesktopBackend.APP_VERSION}	輕頁 LanPage ${platformLabel()} · 桌面控制檯  v${DesktopBackend.APP_VERSION}
+轻页 LanPage · 	輕頁 LanPage · 
+轻页 LanPage · 服务未启动	輕頁 LanPage · 服務未啟動
+轻页 LanPage 服务	輕頁 LanPage 服務
+轻页 LanPage 服务：○ 未在运行	輕頁 LanPage 服務：○ 未在執行
+轻页 LanPage 服务：● 运行中（PID	輕頁 LanPage 服務：● 執行中（PID
+轻页 LanPage 本地根证书	輕頁 LanPage 本地根證書
+轻页 · 我的局域网小站	輕頁 · 我的區域網小站
+轻页后台密码	輕頁後臺密碼
+轻页正在共享局域网网页	輕頁正在共享區域網網頁
+轻页示例站	輕頁示例站
+轻页管理后台\n	輕頁管理後臺\n
+输入新密码	輸入新密碼
+输入框提示最多	輸入框提示最多
+输入框提示最多 	輸入框提示最多 
+输入框提示最多 ${ExtractCodesRules.MAX_PLACEHOLDER_LEN} 个字符，且不能换行	輸入框提示最多 ${ExtractCodesRules.MAX_PLACEHOLDER_LEN} 個字元，且不能換行
+运行中 https://	執行中 https://
+运行中 https://${currentBaseIp()}:$hp	執行中 https://${currentBaseIp()}:$hp
+运行日志	執行日誌
+返回上一级	返回上一級
+返回门户	返回門戶
+还没有根证书：请先开启 HTTPS 并保存，或点“重签服务器证书”	還沒有根證書：請先開啟 HTTPS 並儲存，或點“重籤伺服器證書”
+还没有站点	還沒有站點
+还没有站点。把含 index.html 的网站文件夹放进：${File(homeDir(),	還沒有站點。把含 index.html 的網站資料夾放進：${File(homeDir(),
+还没有站点。点击「引用文件夹…」选一个文件夹，或者把文件夹放进「网站」目录后点「扫描」。	還沒有站點。點選「引用資料夾…」選一個資料夾，或者把資料夾放進「網站」目錄後點「掃描」。
+还没有站点：先在上方导入 HTML 文件或文件夹，再回来一键部署。	還沒有站點：先在上方匯入 HTML 檔案或資料夾，再回來一鍵部署。
+还没有连接 Cloudflare 账号。连接后站点会以 Direct Upload 方式直接上传到 Cloudflare Pages，公网链接形如 https://项目名.pages.dev/ 。	還沒有連線 Cloudflare 賬號。連線後站點會以 Direct Upload 方式直接上傳到 Cloudflare Pages，公網連結形如 https://專案名.pages.dev/ 。
+还没有连接 Cloudflare 账号，请先粘贴 API 令牌连接	還沒有連線 Cloudflare 賬號，請先貼上 API 令牌連線
+还没有连接 GitHub 账号。连接后站点会推送到 GitHub 仓库并开启 GitHub Pages，公网链接形如 https://用户名.github.io/仓库名/ 。	還沒有連線 GitHub 賬號。連線後站點會推送到 GitHub 倉庫並開啟 GitHub Pages，公網連結形如 https://使用者名稱.github.io/倉庫名/ 。
+还没有连接 GitHub 账号，请先粘贴令牌连接	還沒有連線 GitHub 賬號，請先貼上令牌連線
+还没有连接 Netlify 账号。连接后站点会直接上传到 Netlify 站点，公网链接形如 https://站点名.netlify.app/ 。	還沒有連線 Netlify 賬號。連線後站點會直接上傳到 Netlify 站點，公網連結形如 https://站點名.netlify.app/ 。
+还没有连接 Netlify 账号，请先粘贴访问令牌连接	還沒有連線 Netlify 賬號，請先貼上訪問令牌連線
+还没有部署记录。	還沒有部署記錄。
+还没有部署记录。连接平台并部署一次后，这里会记录每次部署的时间、平台、站点、状态和公网链接。	還沒有部署記錄。連線平臺並部署一次後，這裡會記錄每次部署的時間、平臺、站點、狀態和公網連結。
+还没有部署链接	還沒有部署連結
+这个 IP / 网段已经在名单里了	這個 IP / 網段已經在名單裡了
+这个 IP / 网段已经在禁止名单里了	這個 IP / 網段已經在禁止名單裡了
+这个 IP 不是本机当前网卡地址。	這個 IP 不是本機當前網絡卡地址。
+这个 IP 不是本机当前网卡地址。$available	這個 IP 不是本機當前網絡卡地址。$available
+这个一次性表单链接已经使用过或已失效。刷新页面、离开页面或再次打开都会使链接失效；如仍需要填写，请联系分享人重新生成。	這個一次性表單連結已經使用過或已失效。重新整理頁面、離開頁面或再次開啟都會使連結失效；如仍需要填寫，請聯絡分享人重新生成。
+这个站点保存的数据已达上限（	這個站點儲存的資料已達上限（
+这个站点保存的数据已达上限（${SiteData.MAX_RECORDS_PER_SITE} 条），请先在后台清理	這個站點儲存的資料已達上限（${SiteData.MAX_RECORDS_PER_SITE} 條），請先在後臺清理
+这个站点每小时最多访问	這個站點每小時最多訪問
+这个站点每小时最多访问 	這個站點每小時最多訪問 
+这个站点每小时最多访问 ${opts.hourlyLimit} 次，请约 $retry 秒后再试。	這個站點每小時最多訪問 ${opts.hourlyLimit} 次，請約 $retry 秒後再試。
+这个路径已经在「网站」文件夹里，点“刷新文件”或等待自动扫描即可。若要原地引用其他位置，请填写外部路径。	這個路徑已經在「網站」資料夾裡，點“重新整理檔案”或等待自動掃描即可。若要原地引用其他位置，請填寫外部路徑。
+这台设备已被禁止访问	這臺裝置已被禁止訪問
+这台设备暂时不在访问名单中	這臺裝置暫時不在訪問名單中
+这张临时通行券无效、已过期、已撤销或使用次数已用尽。请联系管理员重新生成。	這張臨時通行券無效、已過期、已撤銷或使用次數已用盡。請聯絡管理員重新生成。
+这是可保存聊天记录与用户信息的示例聊天室（后台数据集合 messages / users）。	這是可儲存聊天記錄與使用者資訊的示例聊天室（後臺資料集合 messages / users）。
+这条记录缺少 Cloudflare 部署 ID，无法刷新	這條記錄缺少 Cloudflare 部署 ID，無法重新整理
+这条记录缺少 Netlify 部署 ID，无法刷新	這條記錄缺少 Netlify 部署 ID，無法重新整理
+这里还没有站点	這裡還沒有站點
+进入完整功能区	進入完整功能區
+连接 	連線 
+连接 $label 账号	連線 $label 賬號
+连接 GitHub 账号	連線 GitHub 賬號
+连接后部署	連線後部署
+连接失败	連線失敗
+连接失败（	連線失敗（
+连接失败（${DeployProviders.label(pv)}）：${out.error ?: 	連線失敗（${DeployProviders.label(pv)}）：${out.error ?: 
+连续输错	連續輸錯
+连续输错 	連續輸錯 
+连续输错 $maxFails 次密码，已临时锁定 ${lockMs / 1000} 秒	連續輸錯 $maxFails 次密碼，已臨時鎖定 ${lockMs / 1000} 秒
+连续输错 $maxFails 次提取码，已临时锁定 ${lockMs / 1000} 秒	連續輸錯 $maxFails 次提取碼，已臨時鎖定 ${lockMs / 1000} 秒
+退出	退出
+退出 LanPage	退出 LanPage
+退出登录	退出登入
+退出轻页	退出輕頁
+选中的内容里没有可读取的文件，或文件太大超出单次导入限制。	選中的內容裡沒有可讀取的檔案，或檔案太大超出單次匯入限制。
+选择 ZIP 文件	選擇 ZIP 檔案
+选择一个文件夹，或一个 / 多个 HTML 文件（如 /home/、/game/）：默认原地引用，只记录系统授权，不复制文件、不占应用空间，几十 GB 的网站文件夹也能直接用。文本/图片/PDF/音视频直接打开，其他文件点击下载；路径、名称、入口和下载方式之后都能修改。	選擇一個資料夾，或一個 / 多個 HTML 檔案（如 /home/、/game/）：預設原地引用，只記錄系統授權，不復制檔案、不佔應用空間，幾十 GB 的網站資料夾也能直接用。文字/圖片/PDF/音影片直接開啟，其他檔案點選下載；路徑、名稱、入口和下載方式之後都能修改。
+选择了「仅指定 IP」时需要填写 IP 地址	選擇了「僅指定 IP」時需要填寫 IP 地址
+选择文件	選擇檔案
+选择文件 / HTML	選擇檔案 / HTML
+选择文件夹	選擇資料夾
+选择站点	選擇站點
+选择网站 ZIP 压缩包	選擇網站 ZIP 壓縮包
+选择网站文件夹（里面应有 index.html 等文件）	選擇網站資料夾（裡面應有 index.html 等檔案）
+选择要公开的站点（将部署到	選擇要公開的站點（將部署到
+选择要公开的站点（将部署到 	選擇要公開的站點（將部署到 
+选择要公开的站点（将部署到 $label）	選擇要公開的站點（將部署到 $label）
+选择要原地引用的文件	選擇要原地引用的檔案
+选择部署平台	選擇部署平臺
+通常几秒到 1 分钟生效；可在部署记录里点“刷新状态”查看是否已上线。	通常幾秒到 1 分鐘生效；可在部署記錄裡點“重新整理狀態”檢視是否已上線。
+通行券,	通行券,
+通行券不可用	通行券不可用
+通行券不存在	通行券不存在
+部署为私有仓库（GitHub Pages 私有仓库通常需要付费套餐，默认不勾选）	部署為私有倉庫（GitHub Pages 私有倉庫通常需要付費套餐，預設不勾選）
+部署为私有仓库（仅 GitHub；Pages 在私有仓库通常需要付费套餐）	部署為私有倉庫（僅 GitHub；Pages 在私有倉庫通常需要付費套餐）
+部署出错：	部署出錯：
+部署出错：${t.message ?: t.javaClass.simpleName}	部署出錯：${t.message ?: t.javaClass.simpleName}
+部署到公网	部署到公網
+部署失败	部署失敗
+部署失败：	部署失敗：
+部署失败：$why	部署失敗：$why
+部署成功	部署成功
+部署成功后的公网访问链接	部署成功後的公網訪問連結
+部署成功：	部署成功：
+部署成功：${site.title}	部署成功：${site.title}
+部署模块不可用	部署模組不可用
+部署模块不可用：无法写入数据目录（	部署模組不可用：無法寫入資料目錄（
+部署模块不可用：无法写入数据目录（${dataDir.absolutePath}）。	部署模組不可用：無法寫入資料目錄（${dataDir.absolutePath}）。
+部署模块不可用：无法写入数据目录（请检查 LanPage数据 文件夹权限或磁盘空间）	部署模組不可用：無法寫入資料目錄（請檢查 LanPage資料 資料夾許可權或磁碟空間）
+部署记录不存在	部署記錄不存在
+部署记录（	部署記錄（
+部署记录：暂无	部署記錄：暫無
+部署账号连接状态：	部署賬號連線狀態：
+配置备份 JSON	配置備份 JSON
+重启失败：	重啟失敗：
+重启失败：$err	重啟失敗：$err
+重命名失败	重新命名失敗
+重复	重複
+重新 serve 后生效：站内访问 http://电脑IP/	重新 serve 後生效：站內訪問 http://電腦IP/
+重新扫描「网站」目录	重新掃描「網站」目錄
+重新检测	重新檢測
+重新读取	重新讀取
+重新运行 serve 后生效。	重新執行 serve 後生效。
+重签 HTTPS 证书	重籤 HTTPS 證書
+重置	重置
+重置 HTTPS 根证书	重置 HTTPS 根證書
+重置后台密码？	重置後臺密碼？
+重置密码	重置密碼
+重置密码：password --reset	重置密碼：password --reset
+重置访问统计	重置訪問統計
+链接不存在或已被删除	連結不存在或已被刪除
+链接已复制：	連結已複製：
+链接已复制：$u	連結已複製：$u
+链接已失效	連結已失效
+链接编号不合法	連結編號不合法
+锁定=	鎖定=
+门户主题色需为 #RRGGBB 格式（如 #1E6B58），留空使用配色方案	門戶主題色需為 #RRGGBB 格式（如 #1E6B58），留空使用配色方案
+门户公告不能超过 200 个字符，且不能包含控制字符	門戶公告不能超過 200 個字元，且不能包含控制字元
+门户副标题不能超过 80 个字符，且不能包含控制字符	門戶副標題不能超過 80 個字元，且不能包含控制字元
+门户地址已复制	門戶地址已複製
+门户标题需为 1–40 个字符，且不能包含控制字符	門戶標題需為 1–40 個字元，且不能包含控制字元
+门户配色不合法	門戶配色不合法
+门户页脚不能超过 80 个字符，且不能包含控制字符	門戶頁尾不能超過 80 個字元，且不能包含控制字元
+门户首页	門戶首頁
+防火墙放行	防火牆放行
+防火墙解除封禁	防火牆解除封禁
+阻止被 Ping	阻止被 Ping
+限速=	限速=
+隐藏	隱藏
+隐藏文件规则不合法（不含 / \\ 与控制字符，最长 48 字）：	隱藏檔案規則不合法（不含 / \\ 與控制字元，最長 48 字）：
+隐藏文件规则不合法（不含 / \\ 与控制字符，最长 48 字）：$t	隱藏檔案規則不合法（不含 / \\ 與控制字元，最長 48 字）：$t
+隐藏文件规则最多 20 条	隱藏檔案規則最多 20 條
+集合	集合
+集合 	集合 
+集合 $collection 已达上限（${SiteData.MAX_RECORDS_PER_COLLECTION} 条），请先在后台清理	集合 $collection 已達上限（${SiteData.MAX_RECORDS_PER_COLLECTION} 條），請先在後臺清理
+集合 $collection：成功 $added 条，跳过 $skipped 条	集合 $collection：成功 $added 條，跳過 $skipped 條
+集合名不合法	集合名不合法
+集合名称不合法：请使用 1–24 位小写字母、数字、_ 或 -	集合名稱不合法：請使用 1–24 位小寫字母、數字、_ 或 -
+集合名需为 1–24 位小写字母、数字、- 或 _	集合名需為 1–24 位小寫字母、數字、- 或 _
+需填写本机当前网卡地址：	需填寫本機當前網絡卡地址：
+需要 root 或 CAP_NET_RAW 权限：请用 sudo ./lanpage serve，或在桌面点击「以管理员权限启用监听」授权	需要 root 或 CAP_NET_RAW 許可權：請用 sudo ./lanpage serve，或在桌面點選「以管理員許可權啟用監聽」授權
+需要以管理员身份运行 LanPage 才能监听别人 ping 本机	需要以管理員身份執行 LanPage 才能監聽別人 ping 本機
+音频	音訊
+页脚/横幅 HTML 不能超过 4096 个字符（脚本与事件属性会被移除）	頁尾/橫幅 HTML 不能超過 4096 個字元（指令碼與事件屬性會被移除）
+项不是合法的对象或值	項不是合法的物件或值
+项目	專案
+项目 	專案 
+项目 ${rec.repo} · 部署 ${rec.commit.take(8)}	專案 ${rec.repo} · 部署 ${rec.commit.take(8)}
+项目名不合法：Cloudflare Pages 项目名只能包含小写字母、数字和连字符（例如 my-site）	專案名不合法：Cloudflare Pages 專案名只能包含小寫字母、數字和連字元（例如 my-site）
+项（可在管理后台调大「目录最多显示条数」）。</p>	項（可在管理後臺調大「目錄最多顯示條數」）。</p>
+项）：\n	項）：\n
+项，按当前限制只显示前	項，按當前限制只顯示前
+首次到达：	首次到達：
+首次到达：${tf.format(Date(firstAt))}\n	首次到達：${tf.format(Date(firstAt))}\n
+首次部署通常 1–3 分钟生效；可在部署记录里点“刷新状态”查看是否已上线。	首次部署通常 1–3 分鐘生效；可在部署記錄裡點“重新整理狀態”檢視是否已上線。
+首页	首頁
+首页：	首頁：
+首页：${resolved ?:	首頁：${resolved ?:
+首页：${resolved ?: 	首頁：${resolved ?: 
+验证 Cloudflare 令牌失败（	驗證 Cloudflare 令牌失敗（
+验证 Cloudflare 令牌失败（${r.code}）：	驗證 Cloudflare 令牌失敗（${r.code}）：
+验证 Cloudflare 令牌失败：	驗證 Cloudflare 令牌失敗：
+验证 GitHub 账号失败（	驗證 GitHub 賬號失敗（
+验证 GitHub 账号失败（${r.code}）：	驗證 GitHub 賬號失敗（${r.code}）：
+验证 Netlify 令牌失败（	驗證 Netlify 令牌失敗（
+验证 Netlify 令牌失败（${r.code}）：	驗證 Netlify 令牌失敗（${r.code}）：
+验证并连接	驗證並連線
+验证码不正确，请核对手机上的 6 位数字	驗證碼不正確，請核對手機上的 6 位數字
+高级设置不合法	高階設定不合法
+黑名单,	黑名單,
+黑名单规则不存在或已被删除	黑名單規則不存在或已被刪除
+默认 80：别人直接输入 http://电脑IP 就能访问，不用输端口号	預設 80：別人直接輸入 http://電腦IP 就能訪問，不用輸埠號
+默认“先设置再启动”：打开 App 后先确认端口、IP 和站点，再决定是否启动；也可以在网页后台的高级设置里修改。	預設“先設定再啟動”：開啟 App 後先確認埠、IP 和站點，再決定是否啟動；也可以在網頁後臺的高階設定裡修改。
+默认入口（访问站点根路径时打开，可选任意文件）	預設入口（訪問站點根路徑時開啟，可選任意檔案）
+（80 = 直接输入 IP 访问）	（80 = 直接輸入 IP 訪問）
+（临时至	（臨時至
+（临时至 	（臨時至 
+（临时至 ${AdminJson.timeText(rule.expiresAt)}）	（臨時至 ${AdminJson.timeText(rule.expiresAt)}）
+（仅限字母、数字和短横线）	（僅限字母、數字和短橫線）
+（仅限字母数字，不带点）	（僅限字母數字，不帶點）
+（信任根证书后不弹警告）\n	（信任根證書後不彈警告）\n
+（分支	（分支
+（分支 	（分支 
+（只填 IP，例如 192.168.1.50，不要带 http:// 或 /路径/）	（只填 IP，例如 192.168.1.50，不要帶 http:// 或 /路徑/）
+（只填域名，如 nas.home，不要带 http:// 或端口）	（只填域名，如 nas.home，不要帶 http:// 或埠）
+（可在后台卡片手动查看密码）	（可在後臺卡片手動檢視密碼）
+（可能被其他应用占用，或系统限制 1024 以下端口；标准 DNS 端口为 53）	（可能被其他應用佔用，或系統限制 1024 以下埠；標準 DNS 埠為 53）
+（可能被其他程序占用；Linux 下 1024 以下端口需要管理员权限，标准 DNS 端口为 53）	（可能被其他程式佔用；Linux 下 1024 以下埠需要管理員許可權，標準 DNS 埠為 53）
+（可选 github / cloudflare / netlify）	（可選 github / cloudflare / netlify）
+（同步到「管理员密码.txt」）	（同步到「管理員密碼.txt」）
+（启动服务后在控制台查看地址）	（啟動服務後在控制檯檢視地址）
+（命令行版；服务端内核	（命令列版；服務端核心
+（命令行版；服务端内核 	（命令列版；服務端核心 
+（和手机版同一个后台：站点、访问记录、访问密码与输密记录、一键部署、本地 DNS、HTTPS 等都能用）	（和手機版同一個後臺：站點、訪問記錄、訪問密碼與輸密記錄、一鍵部署、本地 DNS、HTTPS 等都能用）
+（填 192.168.1.5 或 192.168.1.*）	（填 192.168.1.5 或 192.168.1.*）
+（填域名或 *.example.com）	（填域名或 *.example.com）
+（如使用私有仓库，GitHub Pages 需要付费套餐；可改用公开仓库再部署）	（如使用私有倉庫，GitHub Pages 需要付費套餐；可改用公開倉庫再部署）
+（已保存到：${File(dataDir,	（已儲存到：${File(dataDir,
+（已失效）	（已失效）
+（当前会话）	（當前會話）
+（无变化）	（無變化）
+（显示前	（顯示前
+（显示前 	（顯示前 
+（显示前 ${top.size} 个）	（顯示前 ${top.size} 個）
+（普通用户）尝试执行	（普通使用者）嘗試執行
+（普通用户）尝试执行 	（普通使用者）嘗試執行 
+（最近	（最近
+（最近 	（最近 
+（最近 ${formatVisitTime(info.lastAt)}）	（最近 ${formatVisitTime(info.lastAt)}）
+（服务未在运行；以下为按当前设置计算的地址，启动后生效）	（服務未在執行；以下為按當前設定計算的地址，啟動後生效）
+（服务正在运行：新密码立即生效；旧的后台登录会话可点「退出」后重新登录）	（服務正在執行：新密碼立即生效；舊的後臺登入會話可點「退出」後重新登入）
+（服务端内核	（服務端核心
+（未能自动打开浏览器，请手动访问：	（未能自動開啟瀏覽器，請手動訪問：
+（本次新增/更新	（本次新增/更新
+（本次新增/更新 	（本次新增/更新 
+（本次新增/更新 $lastSynced 个）	（本次新增/更新 $lastSynced 個）
+（检测到文件变化：	（檢測到檔案變化：
+（检测到文件变化：$note）	（檢測到檔案變化：$note）
+（用 sites 命令查看列表）	（用 sites 命令檢視列表）
+（用 sites 查看列表）	（用 sites 檢視列表）
+（留空表示站点首页）	（留空表示站點首頁）
+（疑似请求洪水）	（疑似請求洪水）
+（疑似连接洪水）	（疑似連線洪水）
+（端口可能已被其他程序占用），设置未保存	（埠可能已被其他程式佔用），設定未儲存
+（端口可能已被占用），设置未保存	（埠可能已被佔用），設定未儲存
+（端口可能已被占用，换一个端口再试）	（埠可能已被佔用，換一個埠再試）
+（请填写 IP，如 223.5.5.5）	（請填寫 IP，如 223.5.5.5）
+（阶段：	（階段：
+（阶段：$stageName）	（階段：$stageName）
+（首次部署可能需要 1–3 分钟生效；可复制到手机浏览器访问）	（首次部署可能需要 1–3 分鐘生效；可複製到手機瀏覽器訪問）
+）\n可在网页后台“高级设置 / HTTPS”里开启，同开 HTTP 与 HTTPS。	）\n可在網頁後臺“高階設定 / HTTPS”裡開啟，同開 HTTP 與 HTTPS。
+）。公网链接：	）。公網連結：
+）。如有疑问请联系管理员。	）。如有疑問請聯絡管理員。
+）不能与 HTTP 端口相同	）不能與 HTTP 埠相同
+）及本机局域网 IP 签发服务器证书；\n	）及本機區域網 IP 簽發伺服器證書；\n
+）吗？\n令牌会从本机删除，已部署的网站不受影响。	）嗎？\n令牌會從本機刪除，已部署的網站不受影響。
+）相同	）相同
+）超过上限。	）超過上限。
+），已临时限制访问，请约	），已臨時限制訪問，請約
+），已临时限制访问，请约 	），已臨時限制訪問，請約 
+），本机系统已自动回复 Echo Reply	），本機系統已自動回覆 Echo Reply
+），标题「	），標題「
+），请明天再试。	），請明天再試。
+），请重新生成并粘贴	），請重新生成並貼上
+＋ 导入网站文件夹…	＋ 匯入網站資料夾…
+，上游 ${ups.joinToString(	，上游 ${ups.joinToString(
+，上行=	，上行=
+，与手机版同一套服务端与后台页面）	，與手機版同一套服務端與後臺頁面）
+，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如	，且不是由輕頁建立的。為避免覆蓋你現有的程式碼，請換一個倉庫名（例如
+，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如 	，且不是由輕頁建立的。為避免覆蓋你現有的程式碼，請換一個倉庫名（例如 
+，丢包	，丟包
+，丢包 	，丟包 
+，但由抖动折算的误差约 ±	，但由抖動折算的誤差約 ±
+，共	，共
+，共 	，共 
+，共收到	，共收到
+，共收到 	，共收到 
+，已跳过	，已跳過
+，已跳过 	，已跳過 
+，已跳过 $skippedUnreadable 个隐藏或无法读取的文件	，已跳過 $skippedUnreadable 個隱藏或無法讀取的檔案
+，平均	，平均
+，平均 	，平均 
+，平均 ${String.format(Locale.ROOT,	，平均 ${String.format(Locale.ROOT,
+，平均 ${String.format(Locale.ROOT, 	，平均 ${String.format(Locale.ROOT, 
+，持续	，持續
+，持续 	，持續 
+，持续 ${fmtSec(lastAt - firstAt)}	，持續 ${fmtSec(lastAt - firstAt)}
+，按光速上限「即使零处理开销距离也 ≤	，按光速上限「即使零處理開銷距離也 ≤
+，按光速上限「即使零处理开销距离也 ≤ 	，按光速上限「即使零處理開銷距離也 ≤ 
+，接收	，接收
+，接收 	，接收 
+，提交	，提交
+，提交 	，提交 
+，监听	，監聽
+，监听 	，監聽 
+，请删除大视频等文件后再试	，請刪除大影片等檔案後再試
+，请手动结束它。	，請手動結束它。
+，请稍后再试	，請稍後再試
+，门户 ${if (portalEnabled)	，門戶 ${if (portalEnabled)
+，门户 ${if (portalEnabled) 	，門戶 ${if (portalEnabled) 
+：启用=	：啟用=
+：已连接 ·	：已連線 ·
+：已连接 · 	：已連線 · 
+：成功	：成功
+：成功 	：成功 
+：文件	：檔案
+：文件 	：檔案 
+：文件 ${before.first} → ${after.first} 个，总大小 ${formatBytes(before.second)} → ${formatBytes(after.second)}	：檔案 ${before.first} → ${after.first} 個，總大小 ${formatBytes(before.second)} → ${formatBytes(after.second)}
+：新增/更新	：新增/更新
+：新增/更新 	：新增/更新 
+：未连接\n	：未連線\n
+；RTT 还包含网卡/协议栈/Wi-Fi 排队开销，	；RTT 還包含網絡卡/協議棧/Wi-Fi 排隊開銷，
+；请用浏览器打开 /trust 按步骤安装	；請用瀏覽器開啟 /trust 按步驟安裝

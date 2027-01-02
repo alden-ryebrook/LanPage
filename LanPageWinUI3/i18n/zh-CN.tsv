@@ -1,0 +1,3119 @@
+# LanPage 0.0.2 i18n — zh-CN
+概览	概览
+站点	站点
+设置	设置
+日志	日志
+一键部署	一键部署
+启动服务	启动服务
+停止服务	停止服务
+重启	重启
+刷新	刷新
+复制	复制
+复制链接	复制链接
+打开	打开
+打开管理后台	打开管理后台
+保存设置	保存设置
+语言	语言
+选择语言	选择语言
+服务状态	服务状态
+运行中	运行中
+已停止	已停止
+未启动	未启动
+启动中…	启动中…
+站点门户	站点门户
+管理后台	管理后台
+管理员账号	管理员账号
+管理员密码	管理员密码
+访问地址	访问地址
+尚未启动	尚未启动
+二维码	二维码
+网站站点	网站站点
+监听端口	监听端口
+监听 IP	监听 IP
+门户标题	门户标题
+门户副标题	门户副标题
+部署平台	部署平台
+访问令牌	访问令牌
+连接	连接
+断开	断开
+已连接	已连接
+未连接	未连接
+取消	取消
+确定	确定
+保存	保存
+删除	删除
+状态	状态
+操作	操作
+打开网站文件夹	打开网站文件夹
+打开数据目录	打开数据目录
+局域网访问地址	局域网访问地址
+常用设置	常用设置
+重启服务	重启服务
+主题	主题
+备份	备份
+导入	导入
+导出	导出
+访问设置	访问设置
+● 运行中	● 运行中
+○ 已停止	○ 已停止
+启动局域网共享 →	启动局域网共享 →
+停止共享	停止共享
+轻页	轻页
+桌面控制台	桌面控制台
+站点门户（手机浏览器输入这个）	站点门户（手机浏览器输入这个）
+管理员密码（登录后台用，保存在 管理员密码.txt）	管理员密码（登录后台用，保存在 管理员密码.txt）
+显示	显示
+复制账号	复制账号
+复制密码	复制密码
+复制密码并打开后台 →	复制密码并打开后台 →
+未检测到局域网网卡	未检测到局域网网卡
+未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。	未检测到局域网网卡：请确认电脑已连接 Wi-Fi 或网线，然后点「刷新」。
+局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）	局域网访问地址（同一 Wi-Fi / 局域网内，用手机、平板、其他电脑的浏览器打开）
+已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）	已导入站点（双击某一行用浏览器打开；更多操作在「站点」页）
+本地 HTTPS	本地 HTTPS
+站点名称	站点名称
+访问路径	访问路径
+入口文件	入口文件
+文件目录	文件目录
+手机上的本地网页小站 · 多站点 + 管理后台	手机上的本地网页小站 · 多站点 + 管理后台
+启动后访问地址	启动后访问地址
+复制地址	复制地址
+安全声明与免责声明	安全声明与免责声明
+查看安全声明与免责声明	查看安全声明与免责声明
+本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。	本项目按“现状”提供，不作任何明示或默示担保。请仅在合法授权的网络和设备上使用，禁止未经授权的访问、攻击或侵害他人权益。使用风险与后果由使用者自行承担；在法律允许的最大范围内，开发者与贡献者不承担任何责任。完整条款见仓库 DISCLAIMER.md 与 SECURITY.md。
+        按 Ctrl+C 停止服务。	        按 Ctrl+C 停止服务。
+        普通用户运行时 80 端口会被拒绝并自动改用 8080（地址带 :8080）。	        普通用户运行时 80 端口会被拒绝并自动改用 8080（地址带 :8080）。
+       文件：	       文件：
+       文件：${File(b.sitesDir, s.id).absolutePath}	       文件：${File(b.sitesDir, s.id).absolutePath}
+       （和手机版同一个后台：站点、访问记录、访问密码与输密记录、一键部署、本地 DNS、HTTPS 等都能用）	       （和手机版同一个后台：站点、访问记录、访问密码与输密记录、一键部署、本地 DNS、HTTPS 等都能用）
+     sudo setcap 'cap_net_bind_service=+ep' \"$home/runtime/bin/java\"   然后重新启动。	     sudo setcap 'cap_net_bind_service=+ep' \"$home/runtime/bin/java\"   然后重新启动。
+     仅本机     ${urlFor(	     仅本机     ${urlFor(
+     其他网卡   ${urlFor(it.ip, port, 	     其他网卡   ${urlFor(it.ip, port, 
+     本地 DNS   ${dns.ip.ifBlank { primaryIp ?: 	     本地 DNS   ${dns.ip.ifBlank { primaryIp ?: 
+     本地 DNS   未启动：	     本地 DNS   未启动：
+     本地 DNS   未启动：${dns.error}	     本地 DNS   未启动：${dns.error}
+     管理后台   ${urlFor(primaryIp, port, 	     管理后台   ${urlFor(primaryIp, port, 
+    ${DeployProviders.label(pv).padEnd(18)} 已连接 · ${acc.login}${if (acc.name.isNotBlank()) 	    ${DeployProviders.label(pv).padEnd(18)} 已连接 · ${acc.login}${if (acc.name.isNotBlank()) 
+    ${DeployProviders.label(pv).padEnd(18)} 未连接	    ${DeployProviders.label(pv).padEnd(18)} 未连接
+    1. 同一 Wi-Fi 下的手机/电脑浏览器直接输入上面的 ★ 站点门户地址（默认 80 端口，不用输端口号）	    1. 同一 Wi-Fi 下的手机/电脑浏览器直接输入上面的 ★ 站点门户地址（默认 80 端口，不用输端口号）
+    2. 打开 ${urlFor(primaryIp ?: 	    2. 打开 ${urlFor(primaryIp ?: 
+    3. 添加网站：把网站文件夹放进「网站」文件夹后重启本程序；或命令行：LanPage-CMD.exe add D:\\我的网站	    3. 添加网站：把网站文件夹放进「网站」文件夹后重启本程序；或命令行：LanPage-CMD.exe add D:\\我的网站
+    ·    与手机版同一套后台	    ·    与手机版同一套后台
+    ·    网站目录：${File(home, 	    ·    网站目录：${File(home, 
+    ★ 站点门户   ${urlFor(primaryIp, port, 	    ★ 站点门户   ${urlFor(primaryIp, port, 
+    先停止它：LanPage-CMD.exe stop    或换一个数据目录：--data <目录>	    先停止它：LanPage-CMD.exe stop    或换一个数据目录：--data <目录>
+    可以换个端口试试：LanPage-CMD.exe serve -p 8080	    可以换个端口试试：LanPage-CMD.exe serve -p 8080
+    启动服务后，同一 Wi-Fi 下打开 http://电脑IP/	    启动服务后，同一 Wi-Fi 下打开 http://电脑IP/
+    启动服务后，同一 Wi-Fi 下打开 http://电脑IP/${site.slug}/ 即可体验。	    启动服务后，同一 Wi-Fi 下打开 http://电脑IP/${site.slug}/ 即可体验。
+    实际监听 	    实际监听 
+    密码：	    密码：
+    密码：$newPass	    密码：$newPass
+    当前账号：	    当前账号：
+    当前账号：${acc.login}${if (acc.name.isNotBlank()) 	    当前账号：${acc.login}${if (acc.name.isNotBlank()) 
+    本地 DNS    ${if (dns.enabled) 	    本地 DNS    ${if (dns.enabled) 
+    本地 HTTPS  ${if (snap.httpsEnabled) 	    本地 HTTPS  ${if (snap.httpsEnabled) 
+    监听方式    	    监听方式    
+    监听方式    ${describeBind(snap.bindMode, snap.manualIp)}    实际监听 ${snap.bindIp}	    监听方式    ${describeBind(snap.bindMode, snap.manualIp)}    实际监听 ${snap.bindIp}
+    监听端口    	    监听端口    
+    监听端口    ${snap.port}    （80 = 直接输入 IP 访问）	    监听端口    ${snap.port}    （80 = 直接输入 IP 访问）
+    访问地址    	    访问地址    
+    访问地址    $portal   ·   $admin	    访问地址    $portal   ·   $admin
+    账号：	    账号：
+    账号：${c.user}	    账号：${c.user}
+    这是可保存聊天记录与用户信息的示例聊天室（后台数据集合 messages / users）。	    这是可保存聊天记录与用户信息的示例聊天室（后台数据集合 messages / users）。
+    门户副标题  	    门户副标题  
+    门户副标题  ${snap.portalSubtitle}	    门户副标题  ${snap.portalSubtitle}
+    门户标题    	    门户标题    
+    门户标题    ${snap.portalTitle}	    门户标题    ${snap.portalTitle}
+    （80 = 直接输入 IP 访问）	    （80 = 直接输入 IP 访问）
+    （服务端内核 	    （服务端内核 
+    （服务端内核 ${DesktopBackend.KERNEL_VERSION}，与手机版同一套服务端与后台页面）	    （服务端内核 ${DesktopBackend.KERNEL_VERSION}，与手机版同一套服务端与后台页面）
+   后台 	   后台 
+   （已保存到：${File(dataDir, 	   （已保存到：${File(dataDir, 
+  ! --bind 只能是 auto 或 loopback（手动指定 IP 用：--bind manual --manual-ip 192.168.1.5）	  ! --bind 只能是 auto 或 loopback（手动指定 IP 用：--bind manual --manual-ip 192.168.1.5）
+  ! 不支持的部署平台：	  ! 不支持的部署平台：
+  ! 不支持的部署平台：$provider（可选 github / cloudflare / netlify）	  ! 不支持的部署平台：$provider（可选 github / cloudflare / netlify）
+  ! 保存失败：	  ! 保存失败：
+  ! 保存失败：${out.error}	  ! 保存失败：${out.error}
+  ! 删除失败：	  ! 删除失败：
+  ! 删除失败：$err	  ! 删除失败：$err
+  ! 后台界面资源加载失败：	  ! 后台界面资源加载失败：
+  ! 后台界面资源加载失败：${t.message ?: t.javaClass.simpleName}	  ! 后台界面资源加载失败：${t.message ?: t.javaClass.simpleName}
+  ! 导入「	  ! 导入「
+  ! 导入「$baseName」失败：$err	  ! 导入「$baseName」失败：$err
+  ! 导入「${folder.name}」失败：$err	  ! 导入「${folder.name}」失败：$err
+  ! 导入失败：${err ?: 	  ! 导入失败：${err ?: 
+  ! 已经有一个轻页服务在运行（PID 	  ! 已经有一个轻页服务在运行（PID 
+  ! 已经有一个轻页服务在运行（PID ${existing.pid}，${existing.primaryUrl}）。	  ! 已经有一个轻页服务在运行（PID ${existing.pid}，${existing.primaryUrl}）。
+  ! 指定的网站文件夹不存在，已跳过：	  ! 指定的网站文件夹不存在，已跳过：
+  ! 指定的网站文件夹不存在，已跳过：${folder.absolutePath}	  ! 指定的网站文件夹不存在，已跳过：${folder.absolutePath}
+  ! 文件夹不存在：	  ! 文件夹不存在：
+  ! 文件夹不存在：${folder.absolutePath}	  ! 文件夹不存在：${folder.absolutePath}
+  ! 无法解析快捷方式「	  ! 无法解析快捷方式「
+  ! 无法解析快捷方式「$label」	  ! 无法解析快捷方式「$label」
+  ! 服务正在运行：请先 stop，再 add，最后重新 serve（也可以把文件夹放进「网站」目录后重启）。	  ! 服务正在运行：请先 stop，再 add，最后重新 serve（也可以把文件夹放进「网站」目录后重启）。
+  ! 服务正在运行：请先 stop，再 import-demo，然后重新 serve（也可以直接在管理后台「站点」里一键导入，无需重启）。	  ! 服务正在运行：请先 stop，再 import-demo，然后重新 serve（也可以直接在管理后台「站点」里一键导入，无需重启）。
+  ! 服务正在运行：请先 stop，再 remove，最后重新 serve。	  ! 服务正在运行：请先 stop，再 remove，最后重新 serve。
+  ! 服务正在运行：请先 stop，再执行 sites scan，然后重新 serve。	  ! 服务正在运行：请先 stop，再执行 sites scan，然后重新 serve。
+  ! 服务正在运行：请先 stop，改完再 serve（或直接在管理后台「设置」里改，会自动重启）。	  ! 服务正在运行：请先 stop，改完再 serve（或直接在管理后台「设置」里改，会自动重启）。
+  ! 服务正在运行：请先 stop，改完再 serve，新的账号设置才会生效。	  ! 服务正在运行：请先 stop，改完再 serve，新的账号设置才会生效。
+  ! 未找到站点：	  ! 未找到站点：
+  ! 未找到站点：$ref （用 sites 命令查看列表）	  ! 未找到站点：$ref （用 sites 命令查看列表）
+  ! 未找到站点：$siteRef（用 sites 查看列表）	  ! 未找到站点：$siteRef（用 sites 查看列表）
+  ! 未能停止进程 	  ! 未能停止进程 
+  ! 未能停止进程 ${rs.pid}，请手动结束它。	  ! 未能停止进程 ${rs.pid}，请手动结束它。
+  ! 站点文件目录不存在：	  ! 站点文件目录不存在：
+  ! 站点文件目录不存在：${dir.absolutePath}	  ! 站点文件目录不存在：${dir.absolutePath}
+  ! 端口 80 无法监听：	  ! 端口 80 无法监听：
+  ! 端口 80 无法监听：$err	  ! 端口 80 无法监听：$err
+  ! 端口号不合法	  ! 端口号不合法
+  ! 缺少访问令牌。GitHub 需要带 repo 权限的 Personal Access Token。	  ! 缺少访问令牌。GitHub 需要带 repo 权限的 Personal Access Token。
+  ! 还没有连接 	  ! 还没有连接 
+  ! 还没有连接 $label 账号，请先执行：deploy connect $provider <令牌>	  ! 还没有连接 $label 账号，请先执行：deploy connect $provider <令牌>
+  ! 连接失败（网络不通或服务不可达）：	  ! 连接失败（网络不通或服务不可达）：
+  ! 连接失败（网络不通或服务不可达）：${t.javaClass.simpleName}${t.message?.let { 	  ! 连接失败（网络不通或服务不可达）：${t.javaClass.simpleName}${t.message?.let { 
+  ! 连接失败：${out.error ?: 	  ! 连接失败：${out.error ?: 
+  ! 部署失败（网络不通或服务不可达）：	  ! 部署失败（网络不通或服务不可达）：
+  ! 部署失败（网络不通或服务不可达）：${t.javaClass.simpleName}${t.message?.let { 	  ! 部署失败（网络不通或服务不可达）：${t.javaClass.simpleName}${t.message?.let { 
+  ! 部署失败：${outcome.error ?: 	  ! 部署失败：${outcome.error ?: 
+  ! 部署模块不可用：无法写入数据目录（	  ! 部署模块不可用：无法写入数据目录（
+  ! 部署模块不可用：无法写入数据目录（${dataDir().absolutePath}）	  ! 部署模块不可用：无法写入数据目录（${dataDir().absolutePath}）
+  ! 重启失败：	  ! 重启失败：
+  ! 重启失败：$e	  ! 重启失败：$e
+  ${i + 1}. ${s.title}   →  /${s.slug}/   入口：${s.entry ?: 	  ${i + 1}. ${s.title}   →  /${s.slug}/   入口：${s.entry ?: 
+  ·  局域网静态网站 + 网页管理后台	  ·  局域网静态网站 + 网页管理后台
+  → 不带端口号即可访问的地址：	  → 不带端口号即可访问的地址：
+  → 暂无 IP 能不带端口号直接访问：请把服务端口设为 80（需管理员/root 权限且未被占用），或改用域名/反向代理。	  → 暂无 IP 能不带端口号直接访问：请把服务端口设为 80（需管理员/root 权限且未被占用），或改用域名/反向代理。
+  → 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请关闭占用 80 端口的程序后重启本程序。	  → 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请关闭占用 80 端口的程序后重启本程序。
+  → 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请用 root 运行，或执行：	  → 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请用 root 运行，或执行：
+  ↻ 服务已按新设置重启。	  ↻ 服务已按新设置重启。
+  ▸ 轻页 LanPage 	  ▸ 轻页 LanPage 
+  ▸ 轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}  ·  局域网静态网站 + 网页管理后台	  ▸ 轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}  ·  局域网静态网站 + 网页管理后台
+  ✓ 已保存：端口 	  ✓ 已保存：端口 
+  ✓ 已保存：端口 ${s2.port}，监听 ${describeBind(s2.bindMode, s2.manualIp)}（${s2.bindIp}），标题「${s2.portalTitle}」	  ✓ 已保存：端口 ${s2.port}，监听 ${describeBind(s2.bindMode, s2.manualIp)}（${s2.bindIp}），标题「${s2.portalTitle}」
+  ✓ 已修改主管理员密码：	  ✓ 已修改主管理员密码：
+  ✓ 已修改主管理员密码：${cur.user}（同步到「管理员密码.txt」）	  ✓ 已修改主管理员密码：${cur.user}（同步到「管理员密码.txt」）
+  ✓ 已修改密码：	  ✓ 已修改密码：
+  ✓ 已修改密码：${cur.user}	  ✓ 已修改密码：${cur.user}
+  ✓ 已修改角色：	  ✓ 已修改角色：
+  ✓ 已修改角色：${cur.user} → ${AccountRoles.label(role)}	  ✓ 已修改角色：${cur.user} → ${AccountRoles.label(role)}
+  ✓ 已删除账号：	  ✓ 已删除账号：
+  ✓ 已删除账号：$user	  ✓ 已删除账号：$user
+  ✓ 已导入「	  ✓ 已导入「
+  ✓ 已导入「${site.title}」 →  /${site.slug}/	  ✓ 已导入「${site.title}」 →  /${site.slug}/
+  ✓ 已新增账号：	  ✓ 已新增账号：
+  ✓ 已新增账号：$user（${AccountRoles.label(role)}）	  ✓ 已新增账号：$user（${AccountRoles.label(role)}）
+  仅本机     ${urlFor(	  仅本机     ${urlFor(
+  保存位置：${File(dataDir(), 	  保存位置：${File(dataDir(), 
+  修改示例：config --port 80 --title \"我的实验室\" --bind auto	  修改示例：config --port 80 --title \"我的实验室\" --bind auto
+  入口文件：${site.entry ?: 	  入口文件：${site.entry ?: 
+  公网链接：	  公网链接：
+  公网链接：$url	  公网链接：$url
+  其他网卡   ${urlFor(it.ip, snap.port, 	  其他网卡   ${urlFor(it.ip, snap.port, 
+  其它设置（HTTPS / DNS / 访问控制等）请在管理后台或 GUI「设置」里修改。	  其它设置（HTTPS / DNS / 访问控制等）请在管理后台或 GUI「设置」里修改。
+  后台已请求停止服务，程序退出。	  后台已请求停止服务，程序退出。
+  后台账号 	  后台账号 
+  后台账号 ${list.size} 个（数据目录：${dataDir().absolutePath}）	  后台账号 ${list.size} 个（数据目录：${dataDir().absolutePath}）
+  启动时间   	  启动时间   
+  启动时间   ${fmt.format(Date(rs.startedAt))}	  启动时间   ${fmt.format(Date(rs.startedAt))}
+  启动服务   LanPage-CMD.exe serve	  启动服务   LanPage-CMD.exe serve
+  在手机 / 其他电脑的浏览器打开（需与本机在同一 Wi-Fi / 局域网）：	  在手机 / 其他电脑的浏览器打开（需与本机在同一 Wi-Fi / 局域网）：
+  已停止轻页服务（PID 	  已停止轻页服务（PID 
+  已停止轻页服务（PID ${rs.pid}）。	  已停止轻页服务（PID ${rs.pid}）。
+  已写入：${File(dataDir(), 	  已写入：${File(dataDir(), 
+  已删除站点：	  已删除站点：
+  已删除站点：${site.title}（/${site.slug}/）。源文件夹没有被删除；若它来自「网站」目录，之后不会自动重新导入。	  已删除站点：${site.title}（/${site.slug}/）。源文件夹没有被删除；若它来自「网站」目录，之后不会自动重新导入。
+  已导入站点 	  已导入站点 
+  已导入站点     	  已导入站点     
+  已导入站点     ${sites.size} 个	  已导入站点     ${sites.size} 个
+  已导入站点     （还没有站点：把一个含 index.html 的网站文件夹放进上面的「网站」文件夹，再重启本程序）	  已导入站点     （还没有站点：把一个含 index.html 的网站文件夹放进上面的「网站」文件夹，再重启本程序）
+  已导入站点 ${sites.size} 个（数据目录：${dataDir().absolutePath}）	  已导入站点 ${sites.size} 个（数据目录：${dataDir().absolutePath}）
+  已导入站点：	  已导入站点：
+  已导入站点：${site.title}  →  /${site.slug}/	  已导入站点：${site.title}  →  /${site.slug}/
+  已扫描 	  已扫描 
+  已扫描 ${root.absolutePath}：新增/更新 $n 个站点	  已扫描 ${root.absolutePath}：新增/更新 $n 个站点
+  已断开 	  已断开 
+  已断开 ${DeployProviders.label(pv)} 账号，令牌已从本机删除。	  已断开 ${DeployProviders.label(pv)} 账号，令牌已从本机删除。
+  已重置管理后台密码：	  已重置管理后台密码：
+  当前设置（	  当前设置（
+  当前设置（${dataDir().absolutePath}）：	  当前设置（${dataDir().absolutePath}）：
+  快捷指令：回车=重新显示地址  o=打开后台  w=打开门户  p=显示密码  r=重启服务  q=退出	  快捷指令：回车=重新显示地址  o=打开后台  w=打开门户  p=显示密码  r=重启服务  q=退出
+  怎么用：	  怎么用：
+  或执行：add <文件夹>	  或执行：add <文件夹>
+  提示：${if (running) 	  提示：${if (running) 
+  数据目录   	  数据目录   
+  数据目录       	  数据目录       
+  数据目录       ${dataDir.absolutePath}	  数据目录       ${dataDir.absolutePath}
+  数据目录   ${dataDir().absolutePath}	  数据目录   ${dataDir().absolutePath}
+  数据目录：	  数据目录：
+  数据目录：${dataDir.absolutePath}    ·    网站目录：${File(home, 	  数据目录：${dataDir.absolutePath}    ·    网站目录：${File(home, 
+  新增：accounts add <用户名> <密码> [admin|user]；改角色：accounts role <用户名> <admin|user>；改密码：accounts passwd <用户名> <新密码>；删除：accounts delete <用户名>	  新增：accounts add <用户名> <密码> [admin|user]；改角色：accounts role <用户名> <admin|user>；改密码：accounts passwd <用户名> <新密码>；删除：accounts delete <用户名>
+  日志同时写入 数据目录\\lanpage-gui.log	  日志同时写入 数据目录\\lanpage-gui.log
+  最近部署记录：	  最近部署记录：
+  服务未在运行。	  服务未在运行。
+  未知指令。回车=刷新地址，o=打开后台，w=打开门户，p=显示密码，r=重启，q=退出	  未知指令。回车=刷新地址，o=打开后台，w=打开门户，p=显示密码，r=重启，q=退出
+  正在检测本机各 IP 的通道与端口（最多约 	  正在检测本机各 IP 的通道与端口（最多约 
+  正在检测本机各 IP 的通道与端口（最多约 ${(timeoutMs / 1000.0 + 1).toInt()} 秒）…	  正在检测本机各 IP 的通道与端口（最多约 ${(timeoutMs / 1000.0 + 1).toInt()} 秒）…
+  正在部署「	  正在部署「
+  正在部署「${site.title}」到 $label${if (target.isNotBlank()) 	  正在部署「${site.title}」到 $label${if (target.isNotBlank()) 
+  正在验证 	  正在验证 
+  正在验证 ${DeployProviders.label(pv)} 令牌…	  正在验证 ${DeployProviders.label(pv)} 令牌…
+  监听       	  监听       
+  监听       ${rs.bindIp}:${rs.port}	  监听       ${rs.bindIp}:${rs.port}
+  站点门户   	  站点门户   
+  站点门户   $portal	  站点门户   $portal
+  站点门户   ${rs.primaryUrl}	  站点门户   ${rs.primaryUrl}
+  端口 	  端口 
+  端口 ${p.port}：$mark\n	  端口 ${p.port}：$mark\n
+  管理后台   	  管理后台   
+  管理后台   $admin	  管理后台   $admin
+  管理后台   ${rs.adminUrl}	  管理后台   ${rs.adminUrl}
+  管理后台   ${urlFor(	  管理后台   ${urlFor(
+  管理后台密码   	  管理后台密码   
+  管理后台密码   ${creds.pass}	  管理后台密码   ${creds.pass}
+  管理后台密码：	  管理后台密码：
+  管理后台密码：${c.pass}	  管理后台密码：${c.pass}
+  管理后台账号   	  管理后台账号   
+  管理后台账号   ${creds.user}	  管理后台账号   ${creds.user}
+  管理后台账号：	  管理后台账号：
+  管理后台账号：${c.user}	  管理后台账号：${c.user}
+  网站来源       ${File(home, 	  网站来源       ${File(home, 
+  说明：Linux 下监听 80 端口需要 root 或给 java 授予 CAP_NET_BIND_SERVICE 能力；	  说明：Linux 下监听 80 端口需要 root 或给 java 授予 CAP_NET_BIND_SERVICE 能力；
+  说明：首次运行如弹出 Windows 防火墙提示，请勾选「专用网络」并点「允许访问」。	  说明：首次运行如弹出 Windows 防火墙提示，请勾选「专用网络」并点「允许访问」。
+  账号：	  账号：
+  账号：${c.user}    密码：${c.pass}	  账号：${c.user}    密码：${c.pass}
+  轻页 LanPage 服务：○ 未在运行	  轻页 LanPage 服务：○ 未在运行
+  轻页 LanPage 服务：● 运行中（PID 	  轻页 LanPage 服务：● 运行中（PID 
+  轻页 LanPage 服务：● 运行中（PID ${rs.pid}）	  轻页 LanPage 服务：● 运行中（PID ${rs.pid}）
+  还没有站点。把含 index.html 的网站文件夹放进：${File(homeDir(), 	  还没有站点。把含 index.html 的网站文件夹放进：${File(homeDir(), 
+  还没有部署记录。	  还没有部署记录。
+  部署记录（	  部署记录（
+  部署记录（${list.size} 条）：	  部署记录（${list.size} 条）：
+  部署记录：暂无	  部署记录：暂无
+  部署账号连接状态：	  部署账号连接状态：
+  重新 serve 后生效：站内访问 http://电脑IP/	  重新 serve 后生效：站内访问 http://电脑IP/
+  重新 serve 后生效：站内访问 http://电脑IP/${site.slug}/	  重新 serve 后生效：站内访问 http://电脑IP/${site.slug}/
+  重新运行 serve 后生效。	  重新运行 serve 后生效。
+  重置密码：password --reset	  重置密码：password --reset
+  （服务未在运行；以下为按当前设置计算的地址，启动后生效）	  （服务未在运行；以下为按当前设置计算的地址，启动后生效）
+  （服务正在运行：新密码立即生效；旧的后台登录会话可点「退出」后重新登录）	  （服务正在运行：新密码立即生效；旧的后台登录会话可点「退出」后重新登录）
+  （未能自动打开浏览器，请手动访问：	  （未能自动打开浏览器，请手动访问：
+  （未能自动打开浏览器，请手动访问：$url）	  （未能自动打开浏览器，请手动访问：$url）
+  （首次部署可能需要 1–3 分钟生效；可复制到手机浏览器访问）	  （首次部署可能需要 1–3 分钟生效；可复制到手机浏览器访问）
+ / 共 	 / 共 
+ / 密码 	 / 密码 
+ / 最大 	 / 最大 
+ / 本地 DNS :	 / 本地 DNS :
+ / 本地 DNS :$dnsListenIp:${dnsServer?.port}	 / 本地 DNS :$dnsListenIp:${dnsServer?.port}
+ / 本地 DNS :${dnsServer?.boundPort}	 / 本地 DNS :${dnsServer?.boundPort}
+ <strong>该站点已禁止下载文件，仅可直接预览的内容可打开。</strong>	 <strong>该站点已禁止下载文件，仅可直接预览的内容可打开。</strong>
+ <令牌>	 <令牌>
+ KB 上限	 KB 上限
+ MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。	 MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。
+ MB），今日已用完，明天会自动恢复。	 MB），今日已用完，明天会自动恢复。
+ MB，这个文件（	 MB，这个文件（
+ ms、基线 	 ms、基线 
+ ms、抖动 	 ms、抖动 
+ ms（最小 	 ms（最小 
+ ms）不大于测量抖动（	 ms）不大于测量抖动（
+ ms，可作为「固定开销基线」参考。	 ms，可作为「固定开销基线」参考。
+ }} 有效期=${if (minutes == 0L) 	 }} 有效期=${if (minutes == 0L) 
+ }} 页面=${landing.ifBlank { 	 }} 页面=${landing.ifBlank { 
+ }}。请换用对应 IP 的地址访问。	 }}。请换用对应 IP 的地址访问。
+ }}（可再次点击「以管理员权限启用监听」）	 }}（可再次点击「以管理员权限启用监听」）
+ · ${sum.files} 个文件 · ${formatBytes(sum.bytes)}	 · ${sum.files} 个文件 · ${formatBytes(sum.bytes)}
+ · Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台	 · Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台
+ · 分支 	 · 分支 
+ · 密码 	 · 密码 
+ · 尚未被访问	 · 尚未被访问
+ · 已占用 	 · 已占用 
+ · 已禁止下载	 · 已禁止下载
+ · 已被占用\n	 · 已被占用\n
+ · 推荐	 · 推荐
+ · 提交 	 · 提交 
+ · 数据目录：	 · 数据目录：
+ · 显示 	 · 显示 
+ · 显示 {result.Items.Count} 个	 · 显示 {result.Items.Count} 个
+ · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 	 · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 
+ · 有效期至 	 · 有效期至 
+ · 桌面控制台  v	 · 桌面控制台  v
+ · 点击下载	 · 点击下载
+ · 点按打开应用	 · 点按打开应用
+ · 目标 	 · 目标 
+ · 空闲（本机未监听）	 · 空闲（本机未监听）
+ · 访问 	 · 访问 
+ · 访问 ${info.requests} 次	 · 访问 ${info.requests} 次
+ · 部署 	 · 部署 
+ → 本机 	 → 本机 
+ 不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。	 不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。
+ 个	 个
+ 个 HTML	 个 HTML
+ 个 HTML）· ${if (info.size > 0) formatBytes(info.size) else 	 个 HTML）· ${if (info.size > 0) formatBytes(info.size) else 
+ 个 HTML，共 	 个 HTML，共 
+ 个 ICMP Echo Request（	 个 ICMP Echo Request（
+ 个其他设备上的会话	 个其他设备上的会话
+ 个唯一文件）…	 个唯一文件）…
+ 个字符	 个字符
+ 个字符或包含控制字符	 个字符或包含控制字符
+ 个字符，且不能包含控制字符	 个字符，且不能包含控制字符
+ 个字符，且不能换行	 个字符，且不能换行
+ 个文件	 个文件
+ 个文件 · 	 个文件 · 
+ 个文件</p>	 个文件</p>
+ 个文件到 Cloudflare Pages（	 个文件到 Cloudflare Pages（
+ 个文件未获得长期读取权限，已跳过。	 个文件未获得长期读取权限，已跳过。
+ 个文件（	 个文件（
+ 个文件）…	 个文件）…
+ 个文件，上传 	 个文件，上传 
+ 个文件，其中 	 个文件，其中 
+ 个文件，点击选择	 个文件，点击选择
+ 个文件，部署 	 个文件，部署 
+ 个文件：	 个文件：
+ 个站点	 个站点
+ 个站点</span></header>	 个站点</span></header>
+ 个站点全部可用	 个站点全部可用
+ 个站点的文件不可用（授权失效或被移除）	 个站点的文件不可用（授权失效或被移除）
+ 个站点（原地引用 	 个站点（原地引用 
+ 个结果	 个结果
+ 个隐藏或无法读取的文件	 个隐藏或无法读取的文件
+ 个（数据目录：	 个（数据目录：
+ 个）	 个）
+ 个），一键部署最多支持 	 个），一键部署最多支持 
+ 个，其余未导入	 个，其余未导入
+ 个，复制导入 	 个，复制导入 
+ 个，总大小 	 个，总大小 
+ 个，部署 	 个，部署 
+ 个；序号 seq：	 个；序号 seq：
+ 主题=	 主题=
+ 仅名单=	 仅名单=
+ 令牌	 令牌
+ 令牌…	 令牌…
+ 令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。	 令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。
+ 写限速=	 写限速=
+ 分 	 分 
+ 分钟没有访问，自动停止	 分钟没有访问，自动停止
+ 分钟（	 分钟（
+ 副本	 副本
+ 即可访问。	 即可访问。
+ 口令=	 口令=
+ 只保存在本机 App 私有目录，不会显示在日志或备份里	 只保存在本机 App 私有目录，不会显示在日志或备份里
+ 地址不合法：	 地址不合法：
+ 字节	 字节
+ 字节\n	 字节\n
+ 字节（含 IP/ICMP 头）；最小 	 字节（含 IP/ICMP 头）；最小 
+ 字节）	 字节）
+ 封禁=	 封禁=
+ 已启动（图形界面）。数据目录：	 已启动（图形界面）。数据目录：
+ 已复制	 已复制
+ 已被其他站点使用	 已被其他站点使用
+ 已被其他站点使用（每个地址只能给一个站点）	 已被其他站点使用（每个地址只能给一个站点）
+ 已达上限（	 已达上限（
+ 已连接 · 	 已连接 · 
+ 开放，现在不在开放时段，请稍后再访问。	 开放，现在不在开放时段，请稍后再访问。
+ 当前未连接	 当前未连接
+ 按步骤安装。注意必须装进「CA 证书」分类，不能装成「VPN 和应用」，装完要把浏览器彻底关掉重开；\n	 按步骤安装。注意必须装进「CA 证书」分类，不能装成「VPN 和应用」，装完要把浏览器彻底关掉重开；\n
+ 提取码=	 提取码=
+ 数据：	 数据：
+ 数据：${dataDir.absolutePath}	 数据：${dataDir.absolutePath}
+ 无效，应为 1–65535	 无效，应为 1–65535
+ 最多 	 最多 
+ 未连接	 未连接
+ 本地数据 JSON	 本地数据 JSON
+ 条	 条
+ 条提取码	 条提取码
+ 条本地行为数据	 条本地行为数据
+ 条记录	 条记录
+ 条输入密码 / 解锁记录	 条输入密码 / 解锁记录
+ 条），请先在后台清理	 条），请先在后台清理
+ 条）：	 条）：
+ 条，跳过 	 条，跳过 
+ 条：${err ?: 	 条：${err ?: 
+ 标签=${cur.label.ifBlank { 	 标签=${cur.label.ifBlank { 
+ 标签=${cur?.label ?: 	 标签=${cur?.label ?: 
+ 标签=${label.ifBlank { 	 标签=${label.ifBlank { 
+ 次	 次
+ 次密码，已临时锁定 	 次密码，已临时锁定 
+ 次提取码，已临时锁定 	 次提取码，已临时锁定 
+ 次访问</span>	 次访问</span>
+ 次请求，请 	 次请求，请 
+ 次错误请求（最后状态 	 次错误请求（最后状态 
+ 次）	 次）
+ 次），已达到上限。	 次），已达到上限。
+ 次，你的设备今天已达到上限（IP：	 次，你的设备今天已达到上限（IP：
+ 次，请约 	 次，请约 
+ 次，超过上限 	 次，超过上限 
+ 次，还可尝试 	 次，还可尝试 
+ 次：	 次：
+ 没有响应 ping（${ping.error ?: 	 没有响应 ping（${ping.error ?: 
+ 由系统管理，不能自定义	 由系统管理，不能自定义
+ 登录成功	 登录成功
+ 的 ICMP Echo Request（对方正在 ping 本机）\n	 的 ICMP Echo Request（对方正在 ping 本机）\n
+ 的值不合法或超过 200 个字符	 的值不合法或超过 200 个字符
+ 的回复…」。\n	 的回复…」。\n
+ 的访问令牌	 的访问令牌
+ 秒	 秒
+ 秒后再试	 秒后再试
+ 秒后再试。	 秒后再试。
+ 秒）…	 秒）…
+ 端口（${if (isTls) 	 端口（${if (isTls) 
+ 端口：	 端口：
+ 等	 等
+ 类型的文件。	 类型的文件。
+ 维护=	 维护=
+ 行${if (siteFilter.isEmpty()) 	 行${if (siteFilter.isEmpty()) 
+ 行备注超过 	 行备注超过 
+ 行对应文件/文件夹路径不合法：	 行对应文件/文件夹路径不合法：
+ 行对方姓名超过 	 行对方姓名超过 
+ 行提取码「	 行提取码「
+ 行提取码为空或超过 	 行提取码为空或超过 
+ 行身份 ID 超过 	 行身份 ID 超过 
+ 行重复	 行重复
+ 行）	 行）
+ 行：${error ?: 	 行：${error ?: 
+ 行：缺少 IP 或网段（格式：名称, IP, 说明）	 行：缺少 IP 或网段（格式：名称, IP, 说明）
+ 请求=	 请求=
+ 账号	 账号
+ 账号（	 账号（
+ 账号，令牌已从本机删除。	 账号，令牌已从本机删除。
+ 账号，请先执行：deploy connect 	 账号，请先执行：deploy connect 
+ 账号？	 账号？
+ 超过一键部署上限 	 超过一键部署上限 
+ 超过单个文件上限 	 超过单个文件上限 
+ 跳转=	 跳转=
+ 退出登录	 退出登录
+ 重复	 重复
+ 锁定=	 锁定=
+ 限速=	 限速=
+ 集合 	 集合 
+ 项不是合法的对象或值	 项不是合法的对象或值
+ 项（可在管理后台调大「目录最多显示条数」）。</p>	 项（可在管理后台调大「目录最多显示条数」）。</p>
+ 项）：\n	 项）：\n
+ 项，按当前限制只显示前 	 项，按当前限制只显示前 
+ （用 sites 命令查看列表）	 （用 sites 命令查看列表）
+! --bind 只能是 auto 或 loopback（手动指定 IP 用：--bind manual --manual-ip 192.168.1.5）	! --bind 只能是 auto 或 loopback（手动指定 IP 用：--bind manual --manual-ip 192.168.1.5）
+! 不支持的部署平台：	! 不支持的部署平台：
+! 保存失败：	! 保存失败：
+! 删除失败：	! 删除失败：
+! 后台界面资源加载失败：	! 后台界面资源加载失败：
+! 导入「	! 导入「
+! 导入失败：${err ?:	! 导入失败：${err ?:
+! 已经有一个轻页服务在运行（PID	! 已经有一个轻页服务在运行（PID
+! 指定的网站文件夹不存在，已跳过：	! 指定的网站文件夹不存在，已跳过：
+! 文件夹不存在：	! 文件夹不存在：
+! 无法解析快捷方式「	! 无法解析快捷方式「
+! 服务正在运行：请先 stop，再 add，最后重新 serve（也可以把文件夹放进「网站」目录后重启）。	! 服务正在运行：请先 stop，再 add，最后重新 serve（也可以把文件夹放进「网站」目录后重启）。
+! 服务正在运行：请先 stop，再 import-demo，然后重新 serve（也可以直接在管理后台「站点」里一键导入，无需重启）。	! 服务正在运行：请先 stop，再 import-demo，然后重新 serve（也可以直接在管理后台「站点」里一键导入，无需重启）。
+! 服务正在运行：请先 stop，再 remove，最后重新 serve。	! 服务正在运行：请先 stop，再 remove，最后重新 serve。
+! 服务正在运行：请先 stop，再执行 sites scan，然后重新 serve。	! 服务正在运行：请先 stop，再执行 sites scan，然后重新 serve。
+! 服务正在运行：请先 stop，改完再 serve（或直接在管理后台「设置」里改，会自动重启）。	! 服务正在运行：请先 stop，改完再 serve（或直接在管理后台「设置」里改，会自动重启）。
+! 服务正在运行：请先 stop，改完再 serve，新的账号设置才会生效。	! 服务正在运行：请先 stop，改完再 serve，新的账号设置才会生效。
+! 未找到站点：	! 未找到站点：
+! 未能停止进程	! 未能停止进程
+! 站点文件目录不存在：	! 站点文件目录不存在：
+! 端口 80 无法监听：	! 端口 80 无法监听：
+! 端口号不合法	! 端口号不合法
+! 缺少访问令牌。GitHub 需要带 repo 权限的 Personal Access Token。	! 缺少访问令牌。GitHub 需要带 repo 权限的 Personal Access Token。
+! 还没有连接	! 还没有连接
+! 连接失败（网络不通或服务不可达）：	! 连接失败（网络不通或服务不可达）：
+! 连接失败：${out.error ?:	! 连接失败：${out.error ?:
+! 部署失败（网络不通或服务不可达）：	! 部署失败（网络不通或服务不可达）：
+! 部署失败：${outcome.error ?:	! 部署失败：${outcome.error ?:
+! 部署模块不可用：无法写入数据目录（	! 部署模块不可用：无法写入数据目录（
+! 重启失败：	! 重启失败：
+$configured（已失效）	$configured（已失效）
+$curUser（普通用户）尝试执行 $action	$curUser（普通用户）尝试执行 $action
+$estWaitSec 秒	$estWaitSec 秒
+$ip · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 	$ip · 最小 ${r.minMs?.let { String.format(Locale.ROOT, 
+$label 地址不合法：$t（填 192.168.1.5 或 192.168.1.*）	$label 地址不合法：$t（填 192.168.1.5 或 192.168.1.*）
+$label 已复制	$label 已复制
+$label 最多 $max 条	$label 最多 $max 条
+$minS 字节	$minS 字节
+$minS–$maxS 字节	$minS–$maxS 字节
+$name · 推荐	$name · 推荐
+$note $netlifyName（${files.size} 个文件，上传 $uploaded 个，部署 ${deployId.take(8)}）。公网链接：$publicUrl	$note $netlifyName（${files.size} 个文件，上传 $uploaded 个，部署 ${deployId.take(8)}）。公网链接：$publicUrl
+$note $owner/$repoName（分支 $branch，${entries.size} 个文件$skipNote，提交 ${commitSha.take(7)}）。公网链接：$url	$note $owner/$repoName（分支 $branch，${entries.size} 个文件$skipNote，提交 ${commitSha.take(7)}）。公网链接：$url
+$note $projectName（${files.size} 个文件，部署 ${depId.take(8)}）。公网链接：$url	$note $projectName（${files.size} 个文件，部署 ${depId.take(8)}）。公网链接：$url
+$target ${minutes} 分钟（$reason）	$target ${minutes} 分钟（$reason）
+$u 退出登录	$u 退出登录
+$unavailable 个站点的文件不可用（授权失效或被移除）	$unavailable 个站点的文件不可用（授权失效或被移除）
+$url · 点按打开应用	$url · 点按打开应用
+${AccountRoles.label(result.role)} ${result.user} 登录成功	${AccountRoles.label(result.role)} ${result.user} 登录成功
+${DeployProviders.label(pv)} 当前未连接	${DeployProviders.label(pv)} 当前未连接
+${cur.slug}/$lid 标签=${cur.label.ifBlank { 	${cur.slug}/$lid 标签=${cur.label.ifBlank { 
+${cur?.slug ?: mount.slug}/$lid 标签=${cur?.label ?: 	${cur?.slug ?: mount.slug}/$lid 标签=${cur?.label ?: 
+${estWaitSec / 60} 分 ${estWaitSec % 60} 秒	${estWaitSec / 60} 分 ${estWaitSec % 60} 秒
+${hist.size} 条	${hist.size} 条
+${list.size} 个站点	${list.size} 个站点
+${mount.slug}/${link.id} 标签=${label.ifBlank { 	${mount.slug}/${link.id} 标签=${label.ifBlank { 
+${mount.slug}：启用=${next.enabled} 维护=${next.maintenance} 口令=${next.passwordSet} 提取码=${next.extractActive}/${next.extractCodes.size} 仅名单=${next.allowlistOnly}	${mount.slug}：启用=${next.enabled} 维护=${next.maintenance} 口令=${next.passwordSet} 提取码=${next.extractActive}/${next.extractCodes.size} 仅名单=${next.allowlistOnly}
+${mountsSnap.size} 个站点全部可用	${mountsSnap.size} 个站点全部可用
+${rec.repo} · 分支 ${rec.branch} · 提交 ${rec.commit.take(7)}	${rec.repo} · 分支 ${rec.branch} · 提交 ${rec.commit.take(7)}
+%.1f 秒	%.1f 秒
+%.1f 米	%.1f 米
+%.2f 公里（%.0f 米）	%.2f 公里（%.0f 米）
+%.2f 米	%.2f 米
+(?i)(?:time|时间)\\s*([=<])\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ms	(?i)(?:time|时间)\\s*([=<])\\s*([0-9]+(?:\\.[0-9]+)?)\\s*ms
+).absolutePath}   （放网站文件夹到这里，重启后自动导入/同步）	).absolutePath}   （放网站文件夹到这里，重启后自动导入/同步）
+)}   （自签名证书，可在后台查看 CA 证书）	)}   （自签名证书，可在后台查看 CA 证书）
+)} 进入管理后台，手动输入上面的账号和密码登录	)} 进入管理后台，手动输入上面的账号和密码登录
+)}。请在手机「轻页」App 的其他设置里调整或清空白名单。	)}。请在手机「轻页」App 的其他设置里调整或清空白名单。
+)}），当前设备不在其中。	)}），当前设备不在其中。
+)}），当前访问命中的本机地址是 ${localIp.ifEmpty {	)}），当前访问命中的本机地址是 ${localIp.ifEmpty {
+)}），当前访问命中的本机地址是 ${localIp.ifEmpty { 	)}），当前访问命中的本机地址是 ${localIp.ifEmpty { 
+, Locale.ROOT).format(Date(opts.expiresAt))} 到期，现已自动关闭。	, Locale.ROOT).format(Date(opts.expiresAt))} 到期，现已自动关闭。
+,\"appName\":\"轻页 LanPage\",\"user\":	,\"appName\":\"轻页 LanPage\",\"user\":
+,\"app\":{\"name\":\"轻页 LanPage\",\"version\":	,\"app\":{\"name\":\"轻页 LanPage\",\"version\":
+/   入口：${s.entry ?:	/   入口：${s.entry ?:
+/   入口：${s.entry ?: 	/   入口：${s.entry ?: 
+/ · 局域网访问	/ · 局域网访问
+/ 共	/ 共
+/ 即可体验。	/ 即可体验。
+/ 可直接访问轻页（无需端口号）\n	/ 可直接访问轻页（无需端口号）\n
+/ 密码	/ 密码
+/ 已被其他站点使用	/ 已被其他站点使用
+/ 已被其他站点用作别名	/ 已被其他站点用作别名
+/ 已被其他站点用作访问路径	/ 已被其他站点用作访问路径
+/ 无法直接访问：80 端口未开放；需要输入端口号 http://	/ 无法直接访问：80 端口未开放；需要输入端口号 http://
+/ 最大	/ 最大
+/ 本地 DNS :	/ 本地 DNS :
+/ 的 80 端口被其他程序占用，不是轻页；请访问 http://	/ 的 80 端口被其他程序占用，不是轻页；请访问 http://
+/${site.slug}/ · 局域网访问	/${site.slug}/ · 局域网访问
+/10秒 总并发=	/10秒 总并发=
+/10秒 连接=	/10秒 连接=
+/</div><div class=\"meta\">文件夹	/</div><div class=\"meta\">文件夹
+/\">返回目录 →</a></footer>	/\">返回目录 →</a></footer>
+/\">返回站点 →</a></p></div></body></html>	/\">返回站点 →</a></p></div></body></html>
+/admin/\n复制信任引导：https://	/admin/\n复制信任引导：https://
+/admin/（信任证书后可用）	/admin/（信任证书后可用）
+/runtime/bin/java\"   然后重新启动。	/runtime/bin/java\"   然后重新启动。
+/（已开启本地数据接口）	/（已开启本地数据接口）
+/（来源：	/（来源：
+/）\n\n删除后这个路径会立即无法访问，App 私有目录里该站点已复制导入的网页文件也会被清除，不会影响手机里原来的文件。	/）\n\n删除后这个路径会立即无法访问，App 私有目录里该站点已复制导入的网页文件也会被清除，不会影响手机里原来的文件。
+/）。源文件夹没有被删除；若它来自「网站」目录，之后不会自动重新导入。	/）。源文件夹没有被删除；若它来自「网站」目录，之后不会自动重新导入。
+/）吗？\n\n· 只删除轻页里的站点副本与记录，不会删除你的源文件夹。\n· 如果它来自「网站」目录，删除后不会再次自动导入（想恢复可重新用「导入网站文件夹」）。	/）吗？\n\n· 只删除轻页里的站点副本与记录，不会删除你的源文件夹。\n· 如果它来自「网站」目录，删除后不会再次自动导入（想恢复可重新用「导入网站文件夹」）。
+/）是原地引用站点。\n\n删除后这个路径会立即无法访问，App 只会移除授权记录，不会删除或修改手机里原来的文件夹和文件。	/）是原地引用站点。\n\n删除后这个路径会立即无法访问，App 只会移除授权记录，不会删除或修改手机里原来的文件夹和文件。
+/）的全部网页文件上传到 GitHub Pages，并生成任何人都能访问的公网链接（https://用户名.github.io/仓库名/）。\n当前账号：@	/）的全部网页文件上传到 GitHub Pages，并生成任何人都能访问的公网链接（https://用户名.github.io/仓库名/）。\n当前账号：@
+/）的全部网页文件以 Direct Upload 方式上传到 Cloudflare Pages，并生成任何人都能访问的公网链接（https://项目名.pages.dev/）。\n当前账号：	/）的全部网页文件以 Direct Upload 方式上传到 Cloudflare Pages，并生成任何人都能访问的公网链接（https://项目名.pages.dev/）。\n当前账号：
+/）的全部网页文件直接上传到 Netlify，并生成任何人都能访问的公网链接（https://站点名.netlify.app/）。\n当前账号：	/）的全部网页文件直接上传到 Netlify，并生成任何人都能访问的公网链接（https://站点名.netlify.app/）。\n当前账号：
+1 分钟内	1 分钟内
+1 分钟内 	1 分钟内 
+1 分钟内 $count 次错误请求（最后状态 $status）	1 分钟内 $count 次错误请求（最后状态 $status）
+1 分钟内连续触发防火墙	1 分钟内连续触发防火墙
+1 分钟内连续触发防火墙 	1 分钟内连续触发防火墙 
+1 分钟内连续触发防火墙 ${q.size} 次：$banReason	1 分钟内连续触发防火墙 ${q.size} 次：$banReason
+1. 同一 Wi-Fi 下的手机/电脑浏览器直接输入上面的 ★ 站点门户地址（默认 80 端口，不用输端口号）	1. 同一 Wi-Fi 下的手机/电脑浏览器直接输入上面的 ★ 站点门户地址（默认 80 端口，不用输端口号）
+1. 点“打开 Cloudflare 创建令牌”，在浏览器里登录或注册 Cloudflare。\n	1. 点“打开 Cloudflare 创建令牌”，在浏览器里登录或注册 Cloudflare。\n
+1. 点“打开 GitHub 生成令牌”，在浏览器里登录或注册 GitHub。\n	1. 点“打开 GitHub 生成令牌”，在浏览器里登录或注册 GitHub。\n
+1. 点“打开 Netlify 生成令牌”，在浏览器里登录或注册 Netlify。\n	1. 点“打开 Netlify 生成令牌”，在浏览器里登录或注册 Netlify。\n
+10 秒内新建连接	10 秒内新建连接
+10 秒内新建连接 	10 秒内新建连接 
+10 秒内新建连接 ${q.size} 次，超过上限 ${cfg.perIpConnectionsPer10s}（疑似连接洪水）	10 秒内新建连接 ${q.size} 次，超过上限 ${cfg.perIpConnectionsPer10s}（疑似连接洪水）
+10 秒内请求	10 秒内请求
+10 秒内请求 	10 秒内请求 
+10 秒内请求 ${q.size} 次，超过上限 ${cfg.perIpRequestsPer10s}（疑似请求洪水）	10 秒内请求 ${q.size} 次，超过上限 ${cfg.perIpRequestsPer10s}（疑似请求洪水）
+100% 丢失	100% 丢失
+127.0.0.1 / ::1 是本机回环地址，数据不离开当前设备，因此距离为 0 米；请填写同一局域网内另一台设备的 IP 来测距。	127.0.0.1 / ::1 是本机回环地址，数据不离开当前设备，因此距离为 0 米；请填写同一局域网内另一台设备的 IP 来测距。
+2. 创建 API 令牌（Custom token）：权限选 Account → Cloudflare Pages → Edit 和 Account → Account Settings → Read。\n	2. 创建 API 令牌（Custom token）：权限选 Account → Cloudflare Pages → Edit 和 Account → Account Settings → Read。\n
+2. 在 Personal access tokens 页面点 New access token，复制生成的令牌。\n	2. 在 Personal access tokens 页面点 New access token，复制生成的令牌。\n
+2. 在令牌页面勾选 repo 权限，点底部的 Generate new token，复制生成的令牌（ghp_… 开头）。\n	2. 在令牌页面勾选 repo 权限，点底部的 Generate new token，复制生成的令牌（ghp_… 开头）。\n
+2. 打开 ${urlFor(primaryIp ?:	2. 打开 ${urlFor(primaryIp ?:
+3. 回到轻页，把令牌粘贴到下面（Account ID 可留空，自动使用第一个账户），点“验证并连接”。\n\n	3. 回到轻页，把令牌粘贴到下面（Account ID 可留空，自动使用第一个账户），点“验证并连接”。\n\n
+3. 回到轻页，把令牌粘贴到下面，点“验证并连接”。\n\n	3. 回到轻页，把令牌粘贴到下面，点“验证并连接”。\n\n
+3. 添加网站：把网站文件夹放进「网站」文件夹后重启本程序；或命令行：LanPage-CMD.exe add D:\\我的网站	3. 添加网站：把网站文件夹放进「网站」文件夹后重启本程序；或命令行：LanPage-CMD.exe add D:\\我的网站
+;font-weight:700\">提取码</label>	;font-weight:700\">提取码</label>
+;font-weight:700\">访问密码</label>	;font-weight:700\">访问密码</label>
+;margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入密码；忘记密码请联系站点管理员。</p>	;margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入密码；忘记密码请联系站点管理员。</p>
+;margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入；如无法提取请联系分享人。</p>	;margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入；如无法提取请联系分享人。</p>
+;margin:10px 0 0\">根证书 SHA-256 指纹：</p><span class=\"fp\">	;margin:10px 0 0\">根证书 SHA-256 指纹：</p><span class=\"fp\">
+;margin:8px 0 0\">服务器证书 SHA-256 指纹：</p><span class=\"fp\">	;margin:8px 0 0\">服务器证书 SHA-256 指纹：</p><span class=\"fp\">
+;margin:8px 0 0\">服务器证书包含的地址：	;margin:8px 0 0\">服务器证书包含的地址：
+<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>LanPage NAS</title></head><body><h2>LanPage NAS</h2><p>NAS 页面资源未加载。</p></body></html>	<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>LanPage NAS</title></head><body><h2>LanPage NAS</h2><p>NAS 页面资源未加载。</p></body></html>
+</a> / 搜索</p>	</a> / 搜索</p>
+</b> 个下载任务<br>你是第 <b id=\"lpPosText\">	</b> 个下载任务<br>你是第 <b id=\"lpPosText\">
+</b> 个，预计等待约 <b id=\"lpWait\">	</b> 个，预计等待约 <b id=\"lpWait\">
+</p><h1>目录	</p><h1>目录
+</p><h1>目录 	</p><h1>目录 
+</span> 个（按文件大小与本机上行带宽自动计算）</div>	</span> 个（按文件大小与本机上行带宽自动计算）</div>
+</span> 人</div>	</span> 人</div>
+</strong> · HTTPS 地址：<code>	</strong> · HTTPS 地址：<code>
+</strong><small>位</small></div>	</strong><small>位</small></div>
+</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 轻页 ·	</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 轻页 ·
+</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 轻页 · 	</style></head><body><div class=\"wrap\"><p class=\"kicker\">LanPage · 轻页 · 
+</style></head><body><div class=\"wrap\"><p class=\"sub\"><a href=\"/\">门户</a> / <a href=\"/	</style></head><body><div class=\"wrap\"><p class=\"sub\"><a href=\"/\">门户</a> / <a href=\"/
+<a class=\"btn\" href=\"/ca.crt\">下载根证书 lanpage-ca.crt</a>	<a class=\"btn\" href=\"/ca.crt\">下载根证书 lanpage-ca.crt</a>
+<a class=\"btn\" href=\"/ca.crt\">下载根证书 lanpage-ca.crt</a> 	<a class=\"btn\" href=\"/ca.crt\">下载根证书 lanpage-ca.crt</a> 
+<a class=\"lanpage-back\" href=\"/\" title=\"返回轻页门户\">← 返回门户</a>	<a class=\"lanpage-back\" href=\"/\" title=\"返回轻页门户\">← 返回门户</a>
+<a href=\"/admin/\">管理后台 →</a>	<a href=\"/admin/\">管理后台 →</a>
+<a href=\"/trust\">HTTPS 证书信任引导</a> ·	<a href=\"/trust\">HTTPS 证书信任引导</a> ·
+<a href=\"/trust\">HTTPS 证书信任引导</a> · 	<a href=\"/trust\">HTTPS 证书信任引导</a> · 
+<button class=\"btn\" type=\"submit\">验证并访问</button>	<button class=\"btn\" type=\"submit\">验证并访问</button>
+<div class=\"block\"><h2>Windows</h2><ol class=\"steps\"><li>下载 <code>lanpage-ca.crt</code>，双击打开 →「安装证书」。</li><li>选择「本地计算机」或「当前用户」→「将所有的证书都放入下列存储」→ 浏览并选择「受信任的根证书颁发机构」→ 完成。</li><li>重启浏览器后打开 HTTPS 地址（Chrome / Edge 会直接信任；Firefox 可在设置中开启“使用操作系统证书存储”或手动导入）。</li></ol></div>	<div class=\"block\"><h2>Windows</h2><ol class=\"steps\"><li>下载 <code>lanpage-ca.crt</code>，双击打开 →「安装证书」。</li><li>选择「本地计算机」或「当前用户」→「将所有的证书都放入下列存储」→ 浏览并选择「受信任的根证书颁发机构」→ 完成。</li><li>重启浏览器后打开 HTTPS 地址（Chrome / Edge 会直接信任；Firefox 可在设置中开启“使用操作系统证书存储”或手动导入）。</li></ol></div>
+<div class=\"block\"><h2>iPhone / iPad</h2><ol class=\"steps\"><li>用 Safari 打开本页并点「下载根证书」，在弹窗里允许下载描述文件。</li><li>打开「设置 → 已下载描述文件」安装它；再到「设置 → 通用 → 关于本机 → 证书信任设置」，为 LanPage Local Root CA 打开完全信任开关。</li><li>回到 Safari 重新打开 HTTPS 地址。</li></ol></div>	<div class=\"block\"><h2>iPhone / iPad</h2><ol class=\"steps\"><li>用 Safari 打开本页并点「下载根证书」，在弹窗里允许下载描述文件。</li><li>打开「设置 → 已下载描述文件」安装它；再到「设置 → 通用 → 关于本机 → 证书信任设置」，为 LanPage Local Root CA 打开完全信任开关。</li><li>回到 Safari 重新打开 HTTPS 地址。</li></ol></div>
+<div class=\"block\"><h2>macOS</h2><ol class=\"steps\"><li>下载并双击 <code>lanpage-ca.crt</code>，把证书加入“系统”钥匙串。</li><li>在钥匙串访问里双击「LanPage Local Root CA」→ 信任 → 设为「始终信任」。</li><li>重启 Safari / Chrome 后打开 HTTPS 地址。</li></ol></div>	<div class=\"block\"><h2>macOS</h2><ol class=\"steps\"><li>下载并双击 <code>lanpage-ca.crt</code>，把证书加入“系统”钥匙串。</li><li>在钥匙串访问里双击「LanPage Local Root CA」→ 信任 → 设为「始终信任」。</li><li>重启 Safari / Chrome 后打开 HTTPS 地址。</li></ol></div>
+<div class=\"brand\"><i class=\"dot\"></i>LanPage · 轻页 · 下载排队</div>	<div class=\"brand\"><i class=\"dot\"></i>LanPage · 轻页 · 下载排队</div>
+<div class=\"card\" style=\"margin-top:14px\"><div class=\"block\"><h2>2. 把根证书安装为受信任证书</h2>	<div class=\"card\" style=\"margin-top:14px\"><div class=\"block\"><h2>2. 把根证书安装为受信任证书</h2>
+<div class=\"card\" style=\"margin-top:14px\"><h2>常见问题</h2><ol class=\"steps\">	<div class=\"card\" style=\"margin-top:14px\"><h2>常见问题</h2><ol class=\"steps\">
+<div class=\"card\"><h2>HTTPS 还没有开启</h2>	<div class=\"card\"><h2>HTTPS 还没有开启</h2>
+<div class=\"empty\"><div class=\"ic\">&lt;/&gt;</div><h2>还没有发布任何站点</h2>	<div class=\"empty\"><div class=\"ic\">&lt;/&gt;</div><h2>还没有发布任何站点</h2>
+<div class=\"empty\">没有找到包含「	<div class=\"empty\">没有找到包含「
+<div class=\"empty\">输入关键词后按回车开始搜索。</div>	<div class=\"empty\">输入关键词后按回车开始搜索。</div>
+<div class=\"ring\"><small>当前排第</small><strong id=\"lpPos\">	<div class=\"ring\"><small>当前排第</small><strong id=\"lpPos\">
+<div class=\"row\"><span class=\"meta\">这个目录是空的。</span></div>	<div class=\"row\"><span class=\"meta\">这个目录是空的。</span></div>
+<div class=\"status\" id=\"lpStatus\">正在等待空闲下载通道…</div>	<div class=\"status\" id=\"lpStatus\">正在等待空闲下载通道…</div>
+<div>同文件并发上限：<span id=\"lpLimit\">	<div>同文件并发上限：<span id=\"lpLimit\">
+<div>当前排队人数：<span id=\"lpWaiting\">	<div>当前排队人数：<span id=\"lpWaiting\">
+<div>排序规则：先到先得，同一文件按队列顺序依次放行</div>	<div>排序规则：先到先得，同一文件按队列顺序依次放行</div>
+<footer class=\"foot\"><span>LanPage · 轻页 · 本地 HTTPS</span><a href=\"/\">返回站点门户 →</a></footer>	<footer class=\"foot\"><span>LanPage · 轻页 · 本地 HTTPS</span><a href=\"/\">返回站点门户 →</a></footer>
+<footer class=\"foot\"><span>由手机「轻页」渲染 · 只读静态文件</span><a href=\"/	<footer class=\"foot\"><span>由手机「轻页」渲染 · 只读静态文件</span><a href=\"/
+<h1 style=\"font-size:21px;margin:0 0 6px\">此网站受到保护</h1>	<h1 style=\"font-size:21px;margin:0 0 6px\">此网站受到保护</h1>
+<h1>下载请求较多，正在为你排队</h1>	<h1>下载请求较多，正在为你排队</h1>
+<h1>站内搜索</h1>	<h1>站内搜索</h1>
+<h2>1. 下载根证书</h2>	<h2>1. 下载根证书</h2>
+<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 本地 HTTPS</p><h1>让浏览器信任本地 HTTPS 证书</h1>	<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 本地 HTTPS</p><h1>让浏览器信任本地 HTTPS 证书</h1>
+<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 轻页</p><h1>	<header class=\"top\"><div class=\"logo\">&lt;/&gt;</div><div><p class=\"kicker\">LANPAGE · 轻页</p><h1>
+<html><body style='width:380px'><b>密码已复制到剪贴板</b>，并已用浏览器打开管理后台。	<html><body style='width:380px'><b>密码已复制到剪贴板</b>，并已用浏览器打开管理后台。
+<html><body style='width:380px'>· 关闭窗口会停止服务并退出。<br>· 站点来自程序旁的「网站」文件夹（每个子文件夹一个站点），也可以在「站点」页从任意文件夹导入。</body></html>	<html><body style='width:380px'>· 关闭窗口会停止服务并退出。<br>· 站点来自程序旁的「网站」文件夹（每个子文件夹一个站点），也可以在「站点」页从任意文件夹导入。</body></html>
+<html><body style='width:380px'>服务还没启动：<b>密码已复制到剪贴板</b>。请先点左侧「启动服务」，再点本按钮打开管理后台。</body></html>	<html><body style='width:380px'>服务还没启动：<b>密码已复制到剪贴板</b>。请先点左侧「启动服务」，再点本按钮打开管理后台。</body></html>
+<html><body style='width:380px'>点它会把后台密码复制到剪贴板，并用默认浏览器打开管理后台登录页。	<html><body style='width:380px'>点它会把后台密码复制到剪贴板，并用默认浏览器打开管理后台登录页。
+<html>GitHub 需要带 <b>repo</b> 权限的 Personal Access Token（令牌仅保存在本机 数据目录\\deploy，不会回显）。<br>Cloudflare 需要 <b>Account → Cloudflare Pages → Edit</b> 权限的 API 令牌；账户 ID 留空会自动取第一个账户。</html>	<html>GitHub 需要带 <b>repo</b> 权限的 Personal Access Token（令牌仅保存在本机 数据目录\\deploy，不会回显）。<br>Cloudflare 需要 <b>Account → Cloudflare Pages → Edit</b> 权限的 API 令牌；账户 ID 留空会自动取第一个账户。</html>
+<html>把含 index.html 的网站文件夹放进程序旁的「网站」目录，再点「重新扫描」即可导入 / 同步更新。	<html>把含 index.html 的网站文件夹放进程序旁的「网站」目录，再点「重新扫描」即可导入 / 同步更新。
+<input id=\"dirFilter\" class=\"filter\" type=\"search\" placeholder=\"筛选当前目录的文件名…\" value=\"	<input id=\"dirFilter\" class=\"filter\" type=\"search\" placeholder=\"筛选当前目录的文件名…\" value=\"
+<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid	<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid
+<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid 	<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid 
+<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid ${p.border};border-radius:12px;padding:11px 12px;font-size:15px;color:${p.ink};background:#fff;width:100%;box-sizing:border-box\">	<input id=\"lanpage-pass\" name=\"pass\" type=\"password\" autocomplete=\"off\" autofocus placeholder=\"请输入访问密码\" style=\"border:1px solid ${p.border};border-radius:12px;padding:11px 12px;font-size:15px;color:${p.ink};background:#fff;width:100%;box-sizing:border-box\">
+<input id=\"siteSearch\" class=\"search\" type=\"search\" placeholder=\"搜索站点名称、路径或简介…\" aria-label=\"搜索站点\">	<input id=\"siteSearch\" class=\"search\" type=\"search\" placeholder=\"搜索站点名称、路径或简介…\" aria-label=\"搜索站点\">
+<label for=\"lanpage-code\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">提取码</label>	<label for=\"lanpage-code\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">提取码</label>
+<label for=\"lanpage-pass\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">访问密码</label>	<label for=\"lanpage-pass\" style=\"font-size:12.5px;color:${p.muted};font-weight:700\">访问密码</label>
+<li><strong>关于自定义域名（如 aiuse.ai）：</strong>它只是写进证书的“名字”，轻页不会也不能替你修改公网 DNS。域名在公网指向别人的服务器时，浏览器当然打开的是外网网站。想让域名访问到这台手机有两种办法：① 在路由器自定义 DNS / 设备的 hosts 文件里把该域名指向手机 IP；② 在后台「HTTPS 与证书 → 本地 DNS」开启本地 DNS，把访问设备的 DNS 改成这台手机的 IP，再把域名填进「自定义域名」。</li>	<li><strong>关于自定义域名（如 aiuse.ai）：</strong>它只是写进证书的“名字”，轻页不会也不能替你修改公网 DNS。域名在公网指向别人的服务器时，浏览器当然打开的是外网网站。想让域名访问到这台手机有两种办法：① 在路由器自定义 DNS / 设备的 hosts 文件里把该域名指向手机 IP；② 在后台「HTTPS 与证书 → 本地 DNS」开启本地 DNS，把访问设备的 DNS 改成这台手机的 IP，再把域名填进「自定义域名」。</li>
+<li><strong>必须选「CA 证书」安装，不要选「VPN 和应用」</strong>（选错分类 Chrome 不会信任它）：<br>· 小米 / HyperOS：设置 → 更多设置 → 系统安全 → 加密与凭据 → 安装证书 → CA 证书<br>· 华为 / 荣耀：设置 → 安全 → 更多安全设置 → 加密和凭据 → 从存储设备安装 → CA 证书<br>· OPPO / vivo / 一加 / 真我：设置 → 安全（或隐私）→ 系统安全 → 加密与凭据 → 安装证书 → CA 证书<br>· 原生 Android / 三星：设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书（可在设置里直接搜索“CA 证书”）</li>	<li><strong>必须选「CA 证书」安装，不要选「VPN 和应用」</strong>（选错分类 Chrome 不会信任它）：<br>· 小米 / HyperOS：设置 → 更多设置 → 系统安全 → 加密与凭据 → 安装证书 → CA 证书<br>· 华为 / 荣耀：设置 → 安全 → 更多安全设置 → 加密和凭据 → 从存储设备安装 → CA 证书<br>· OPPO / vivo / 一加 / 真我：设置 → 安全（或隐私）→ 系统安全 → 加密与凭据 → 安装证书 → CA 证书<br>· 原生 Android / 三星：设置 → 安全 → 加密与凭据 → 安装证书 → CA 证书（可在设置里直接搜索“CA 证书”）</li>
+<li>不安装根证书也能用 HTTPS，只是浏览器会提示“证书不受信任”；点“继续访问”后同样可以打开页面。</li>	<li>不安装根证书也能用 HTTPS，只是浏览器会提示“证书不受信任”；点“继续访问”后同样可以打开页面。</li>
+<li>仍然提示不受信任时：多数是装进了「VPN 和应用用户证书」——先删掉它，再按第 2 步重装到「CA 证书」；无痕模式、隐私空间 / 应用分身不会读取用户证书，请用普通窗口访问。</li></ol></div>	<li>仍然提示不受信任时：多数是装进了「VPN 和应用用户证书」——先删掉它，再按第 2 步重装到「CA 证书」；无痕模式、隐私空间 / 应用分身不会读取用户证书，请用普通窗口访问。</li></ol></div>
+<li>从多任务里把浏览器<strong>彻底划掉再重新打开</strong> <code>	<li>从多任务里把浏览器<strong>彻底划掉再重新打开</strong> <code>
+<li>如果点了「重置根证书」，旧根证书立即失效，所有设备都需要重新下载安装新的根证书。</li>	<li>如果点了「重置根证书」，旧根证书立即失效，所有设备都需要重新下载安装新的根证书。</li>
+<li>想让浏览器不再弹警告，<strong>每个要访问的设备都要各自安装一次根证书</strong>；只在手机上装了，电脑 / 别的手机仍会提示。</li>	<li>想让浏览器不再弹警告，<strong>每个要访问的设备都要各自安装一次根证书</strong>；只在手机上装了，电脑 / 别的手机仍会提示。</li>
+<li>手机换了 Wi‑Fi、IP 变化后，到后台「HTTPS 与证书」点「重签服务器证书」，再用新地址访问即可；根证书不用重装。</li>	<li>手机换了 Wi‑Fi、IP 变化后，到后台「HTTPS 与证书」点「重签服务器证书」，再用新地址访问即可；根证书不用重装。</li>
+<li>证书只对证书信息里列出的地址有效：手机 IP 变了或访问了没写进「自定义域名」的名字，会再次提示不受信任——到后台「HTTPS 与证书」重签服务器证书即可（根证书不用重装）。</li>	<li>证书只对证书信息里列出的地址有效：手机 IP 变了或访问了没写进「自定义域名」的名字，会再次提示不受信任——到后台「HTTPS 与证书」重签服务器证书即可（根证书不用重装）。</li>
+<li>选择刚下载的 <code>lanpage-ca.crt</code>，按提示确认安装（可能需要输入锁屏密码）。</li>	<li>选择刚下载的 <code>lanpage-ca.crt</code>，按提示确认安装（可能需要输入锁屏密码）。</li>
+<li>验证是否成功：设置 → 安全 → 加密与凭据 → 受信任的凭据 →「用户」标签，应能看到 <code>LanPage Local Root CA</code>。</li>	<li>验证是否成功：设置 → 安全 → 加密与凭据 → 受信任的凭据 →「用户」标签，应能看到 <code>LanPage Local Root CA</code>。</li>
+<nav class=\"crumbs\" aria-label=\"面包屑导航\"><a href=\"/\">门户</a>	<nav class=\"crumbs\" aria-label=\"面包屑导航\"><a href=\"/\">门户</a>
+<ol class=\"steps\"><li>在本页点「下载根证书」（文件名 <code>lanpage-ca.crt</code>）。</li>	<ol class=\"steps\"><li>在本页点「下载根证书」（文件名 <code>lanpage-ca.crt</code>）。</li>
+<p class=\"foot\" style=\"justify-content:center\"><span>LanPage · 轻页 · 局域网小站</span></p></div></body></html>	<p class=\"foot\" style=\"justify-content:center\"><span>LanPage · 轻页 · 局域网小站</span></p></div></body></html>
+<p class=\"foot\"><span>LanPage · 轻页 · 站内搜索</span><a href=\"/	<p class=\"foot\"><span>LanPage · 轻页 · 站内搜索</span><a href=\"/
+<p class=\"foot\">由手机「轻页」在局域网共享 · 只读静态文件</p>	<p class=\"foot\">由手机「轻页」在局域网共享 · 只读静态文件</p>
+<p class=\"hint\">请保持此页面打开。轮到你时会自动开始下载，无需手动刷新。</p>	<p class=\"hint\">请保持此页面打开。轮到你时会自动开始下载，无需手动刷新。</p>
+<p class=\"lead\" style=\"margin:6px 0 0\">只安装一次即可；重新打开 HTTPS 后，同一 Wi‑Fi 下的其他设备也需要各自安装这个根证书。</p></div>	<p class=\"lead\" style=\"margin:6px 0 0\">只安装一次即可；重新打开 HTTPS 后，同一 Wi‑Fi 下的其他设备也需要各自安装这个根证书。</p></div>
+<p class=\"lead\" style=\"margin:6px 0 10px\">这是这台手机本地生成的根证书（CA），只用于给本机局域网小站签发证书。下载后请核对下面的指纹再安装。</p>	<p class=\"lead\" style=\"margin:6px 0 10px\">这是这台手机本地生成的根证书（CA），只用于给本机局域网小站签发证书。下载后请核对下面的指纹再安装。</p>
+<p class=\"lead\" style=\"margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#FFF4E5;color:#8A4B00\">看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”= 这台设备还没有信任轻页根证书。按下面步骤装一次即可。如果就在运行轻页的这台手机上访问，可直接打开轻页 App →「HTTPS 证书与信任引导」→「安装根证书到本机」一键调起系统安装界面。</p>	<p class=\"lead\" style=\"margin:8px 0 0;padding:8px 10px;border-radius:8px;background:#FFF4E5;color:#8A4B00\">看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”= 这台设备还没有信任轻页根证书。按下面步骤装一次即可。如果就在运行轻页的这台手机上访问，可直接打开轻页 App →「HTTPS 证书与信任引导」→「安装根证书到本机」一键调起系统安装界面。</p>
+<p class=\"lead\" style=\"margin:8px 0 0\">请先在手机 App 或管理后台的「HTTPS 与证书」里开启 HTTPS。开启后回到本页即可下载根证书。</p></div>	<p class=\"lead\" style=\"margin:8px 0 0\">请先在手机 App 或管理后台的「HTTPS 与证书」里开启 HTTPS。开启后回到本页即可下载根证书。</p></div>
+<p class=\"lead\">下面这些站点都运行在这台手机上。点开卡片即可访问；其他 HTML 页面也可以直接用 <code>/站点路径/</code> 互相链接。文本与图片可直接在浏览器打开，其他文件会提供下载。</p>	<p class=\"lead\">下面这些站点都运行在这台手机上。点开卡片即可访问；其他 HTML 页面也可以直接用 <code>/站点路径/</code> 互相链接。文本与图片可直接在浏览器打开，其他文件会提供下载。</p>
+<p class=\"lead\">前面还有 <b id=\"lpAhead\">	<p class=\"lead\">前面还有 <b id=\"lpAhead\">
+<p class=\"more\">本目录共有	<p class=\"more\">本目录共有
+<p class=\"more\">本目录共有 	<p class=\"more\">本目录共有 
+<p class=\"sub\" style=\"margin:0\">请输入访问密码后再进行访问。</p>	<p class=\"sub\" style=\"margin:0\">请输入访问密码后再进行访问。</p>
+<p class=\"sub\">Markdown 在线预览 · <a href=\"	<p class=\"sub\">Markdown 在线预览 · <a href=\"
+<p class=\"sub\">在「	<p class=\"sub\">在「
+<p class=\"sub\">找到	<p class=\"sub\">找到
+<p class=\"sub\">找到 	<p class=\"sub\">找到 
+<p class=\"sub\">把下面的根证书安装为设备的受信任证书，之后访问 HTTPS 地址就不会再出现“不安全”警告。</p></div></header>	<p class=\"sub\">把下面的根证书安装为设备的受信任证书，之后访问 HTTPS 地址就不会再出现“不安全”警告。</p></div></header>
+<p class=\"tip\">排序：	<p class=\"tip\">排序：
+<p class=\"tip\">点击文件可在线预览：图片图集、音频播放器（歌单/进度/歌手/专辑封面）、视频边下边播、PDF、文本与压缩包目录查看；<strong>右键文件（手机长按或点 ⋯）可检查 MD5 / SHA-1 / SHA-256 哈希</strong>。压缩包内文件只读不可单独下载，可下载整个压缩包。需要直接下载时在地址后加 <code>?download=1</code>，或把路径改成 <code>/dl/站点/文件</code>。	<p class=\"tip\">点击文件可在线预览：图片图集、音频播放器（歌单/进度/歌手/专辑封面）、视频边下边播、PDF、文本与压缩包目录查看；<strong>右键文件（手机长按或点 ⋯）可检查 MD5 / SHA-1 / SHA-256 哈希</strong>。压缩包内文件只读不可单独下载，可下载整个压缩包。需要直接下载时在地址后加 <code>?download=1</code>，或把路径改成 <code>/dl/站点/文件</code>。
+<p id=\"filterEmpty\" class=\"tip\" hidden>没有匹配的文件。</p>	<p id=\"filterEmpty\" class=\"tip\" hidden>没有匹配的文件。</p>
+<p id=\"searchEmpty\" class=\"lead\" style=\"margin-top:14px\" hidden>没有找到匹配的站点。</p>	<p id=\"searchEmpty\" class=\"lead\" style=\"margin-top:14px\" hidden>没有找到匹配的站点。</p>
+<p style=\"font-size:12.5px;color:${p.muted};margin:10px 0 0\">根证书 SHA-256 指纹：</p><span class=\"fp\">	<p style=\"font-size:12.5px;color:${p.muted};margin:10px 0 0\">根证书 SHA-256 指纹：</p><span class=\"fp\">
+<p style=\"font-size:12.5px;color:${p.muted};margin:8px 0 0\">服务器证书 SHA-256 指纹：</p><span class=\"fp\">	<p style=\"font-size:12.5px;color:${p.muted};margin:8px 0 0\">服务器证书 SHA-256 指纹：</p><span class=\"fp\">
+<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入密码；忘记密码请联系站点管理员。</p>	<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入密码；忘记密码请联系站点管理员。</p>
+<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入；如无法提取请联系分享人。</p>	<p style=\"font-size:12px;color:${p.muted};margin:0;text-align:center\">验证通过后，这台设备 12 小时内无需重复输入；如无法提取请联系分享人。</p>
+<p style=\"font-size:12px;color:${p.muted};margin:8px 0 0\">服务器证书包含的地址：	<p style=\"font-size:12px;color:${p.muted};margin:8px 0 0\">服务器证书包含的地址：
+<p style=\"font-size:13px;color:#64706A;margin-top:18px\"><a href=\"/\" style=\"color:#1E6B58;text-decoration:none\">LanPage · 轻页</a></p></body></html>	<p style=\"font-size:13px;color:#64706A;margin-top:18px\"><a href=\"/\" style=\"color:#1E6B58;text-decoration:none\">LanPage · 轻页</a></p></body></html>
+<p style=\"margin:12px 0 0;font-size:12.5px;color:${p.muted}\">HTTPS 端口：<strong>	<p style=\"margin:12px 0 0;font-size:12.5px;color:${p.muted}\">HTTPS 端口：<strong>
+<p>在手机「轻页」里选择文件夹或文件（可原地引用，不占额外空间），会自动创建一个站点并分配访问路径（例如 <strong>/home/</strong>、<strong>/game/</strong>）。<br>也可以登录管理后台修改站点路径、名称、入口文件和访问策略。</p></div>	<p>在手机「轻页」里选择文件夹或文件（可原地引用，不占额外空间），会自动创建一个站点并分配访问路径（例如 <strong>/home/</strong>、<strong>/game/</strong>）。<br>也可以登录管理后台修改站点路径、名称、入口文件和访问策略。</p></div>
+<span class=\"heat\">今日	<span class=\"heat\">今日
+<span class=\"heat\">今日 	<span class=\"heat\">今日 
+<strong>该站点已禁止下载文件，仅可直接预览的内容可打开。</strong>	<strong>该站点已禁止下载文件，仅可直接预览的内容可打开。</strong>
+<title>HTTPS 证书信任引导 · 轻页</title><style>	<title>HTTPS 证书信任引导 · 轻页</title><style>
+<title>搜索 ·	<title>搜索 ·
+<title>搜索 · 	<title>搜索 · 
+<title>正在排队 ·	<title>正在排队 ·
+<title>正在排队 · 	<title>正在排队 · 
+<title>此网站受到保护 ·	<title>此网站受到保护 ·
+<title>此网站受到保护 · 	<title>此网站受到保护 · 
+<title>此网站受到保护 · ${esc(siteTitle)}</title><style>${baseCss(p)}.box{max-width:420px;margin:9vh auto 0}.lock{width:52px;height:52px;border-radius:16px;background:${p.soft};color:${p.primary};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px}</style>	<title>此网站受到保护 · ${esc(siteTitle)}</title><style>${baseCss(p)}.box{max-width:420px;margin:9vh auto 0}.lock{width:52px;height:52px;border-radius:16px;background:${p.soft};color:${p.primary};display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin-bottom:12px}</style>
+<title>目录	<title>目录
+<title>目录 	<title>目录 
+<令牌>	<令牌>
+?download=1\">下载源文件</a></p></div></header>	?download=1\">下载源文件</a></p></div></header>
+Cloudflare API 令牌无效或权限不足（	Cloudflare API 令牌无效或权限不足（
+Cloudflare API 令牌无效或权限不足（${r.code}），请重新生成并粘贴	Cloudflare API 令牌无效或权限不足（${r.code}），请重新生成并粘贴
+Cloudflare Account ID（可选，留空自动选择第一个账户）	Cloudflare Account ID（可选，留空自动选择第一个账户）
+Cloudflare Pages 发布失败，请登录 Cloudflare 控制台查看构建日志	Cloudflare Pages 发布失败，请登录 Cloudflare 控制台查看构建日志
+Cloudflare Pages 正在发布	Cloudflare Pages 正在发布
+Cloudflare Pages 项目名（小写字母、数字、连字符；同名项目会更新为最新版本）	Cloudflare Pages 项目名（小写字母、数字、连字符；同名项目会更新为最新版本）
+Cloudflare 上找不到这次部署（可能已过期或被删除）	Cloudflare 上找不到这次部署（可能已过期或被删除）
+Cloudflare 令牌缺失，请断开后重新连接	Cloudflare 令牌缺失，请断开后重新连接
+Cloudflare 令牌缺失，请重新连接	Cloudflare 令牌缺失，请重新连接
+Cloudflare 账号「${accountName.ifBlank { accountId }}」里已存在同名 Pages 项目「	Cloudflare 账号「${accountName.ifBlank { accountId }}」里已存在同名 Pages 项目「
+Cloudflare 账号「${accountName.ifBlank { accountId }}」里已存在同名 Pages 项目「$projectName」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如 ${projectName}-site）。	Cloudflare 账号「${accountName.ifBlank { accountId }}」里已存在同名 Pages 项目「$projectName」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如 ${projectName}-site）。
+Cloudflare 账号未连接，无法刷新状态	Cloudflare 账号未连接，无法刷新状态
+Cloudflare 账户 ID（留空自动选择第一个账户）	Cloudflare 账户 ID（留空自动选择第一个账户）
+DNS 端口请填写 1–65535 之间的数字	DNS 端口请填写 1–65535 之间的数字
+DNS 端口请填写 1–65535 之间的数字（标准 DNS 端口是 53）	DNS 端口请填写 1–65535 之间的数字（标准 DNS 端口是 53）
+GitHub Pages（用户名.github.io/仓库名/）	GitHub Pages（用户名.github.io/仓库名/）
+GitHub 上已存在同名仓库	GitHub 上已存在同名仓库
+GitHub 上已存在同名仓库 	GitHub 上已存在同名仓库 
+GitHub 上已存在同名仓库 $owner/$repoName，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如 ${repoName}-site）。	GitHub 上已存在同名仓库 $owner/$repoName，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如 ${repoName}-site）。
+GitHub 令牌无效或已过期（401），请重新生成并粘贴	GitHub 令牌无效或已过期（401），请重新生成并粘贴
+GitHub 账号未连接，无法刷新状态	GitHub 账号未连接，无法刷新状态
+GitHub 返回内容缺少 login	GitHub 返回内容缺少 login
+GitHub：ghp_… 或 github_pat_…（需 repo 权限）；Cloudflare：API 令牌；Netlify：Personal Access Token	GitHub：ghp_… 或 github_pat_…（需 repo 权限）；Cloudflare：API 令牌；Netlify：Personal Access Token
+HTTP 地址仍然可用：http://	HTTP 地址仍然可用：http://
+HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为	HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为
+HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为 	HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为 
+HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为 ${snap.httpsPort}）	HTTP 端口不能与 HTTPS 端口相同（HTTPS 当前为 ${snap.httpsPort}）
+HTTP 端口（80 可直接用 IP 访问，无需输端口）	HTTP 端口（80 可直接用 IP 访问，无需输端口）
+HTTP/1.1 429 Too Many Requests\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 36\r\nRetry-After: 5\r\nConnection: close\r\n\r\n同时连接数过多，请稍后再试。	HTTP/1.1 429 Too Many Requests\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Length: 36\r\nRetry-After: 5\r\nConnection: close\r\n\r\n同时连接数过多，请稍后再试。
+HTTPS 与本地证书	HTTPS 与本地证书
+HTTPS 已开启，端口	HTTPS 已开启，端口
+HTTPS 已开启，端口 	HTTPS 已开启，端口 
+HTTPS 已开启，端口 ${backend.httpsPort()}	HTTPS 已开启，端口 ${backend.httpsPort()}
+HTTPS 已开启：	HTTPS 已开启：
+HTTPS 当前未开启。启动共享后，在网页管理后台“设置 → HTTPS 与本地证书”里打开开关，即可同时开启 HTTP 与 HTTPS。\n	HTTPS 当前未开启。启动共享后，在网页管理后台“设置 → HTTPS 与本地证书”里打开开关，即可同时开启 HTTP 与 HTTPS。\n
+HTTPS 端口	HTTPS 端口
+HTTPS 端口不能与 HTTP 端口（	HTTPS 端口不能与 HTTP 端口（
+HTTPS 端口不能与 HTTP 端口（${snap.port}）相同	HTTPS 端口不能与 HTTP 端口（${snap.port}）相同
+HTTPS 端口请填写 1024–65535 之间的数字	HTTPS 端口请填写 1024–65535 之间的数字
+HTTPS 端口需要是 1024–65535 的整数	HTTPS 端口需要是 1024–65535 的整数
+HTTPS 端口（	HTTPS 端口（
+HTTPS 端口（${snap.httpsPort}）不能与 HTTP 端口相同	HTTPS 端口（${snap.httpsPort}）不能与 HTTP 端口相同
+HTTPS 证书不可用	HTTPS 证书不可用
+HTTPS 证书与信任引导	HTTPS 证书与信任引导
+HTTPS（可选）	HTTPS（可选）
+HTTPS：$state\n本地 CA 证书已内置，信任后浏览器不再提示不安全。$tip	HTTPS：$state\n本地 CA 证书已内置，信任后浏览器不再提示不安全。$tip
+HTTPS：https://$hostIp:$hp/admin/（信任证书后可用）	HTTPS：https://$hostIp:$hp/admin/（信任证书后可用）
+HTTPS：未开启（HTTP :	HTTPS：未开启（HTTP :
+HTTPS：未开启（HTTP :${currentPort()}）\n可在网页后台“高级设置 / HTTPS”里开启，同开 HTTP 与 HTTPS。$tip	HTTPS：未开启（HTTP :${currentPort()}）\n可在网页后台“高级设置 / HTTPS”里开启，同开 HTTP 与 HTTPS。$tip
+ICMP 标识符 id：${if (idNo > 0) idNo.toString() else	ICMP 标识符 id：${if (idNo > 0) idNo.toString() else
+ICMP 标识符 id：${if (idNo > 0) idNo.toString() else 	ICMP 标识符 id：${if (idNo > 0) idNo.toString() else 
+IP / 端口检测	IP / 端口检测
+IP 未知	IP 未知
+IP 格式不正确，请填写如 192.168.1.23 或 192.168.1.* 的地址	IP 格式不正确，请填写如 192.168.1.23 或 192.168.1.* 的地址
+IP 格式不正确，请填写如 192.168.1.50 或 192.168.1.* 的地址	IP 格式不正确，请填写如 192.168.1.50 或 192.168.1.* 的地址
+IP 通道与端口检测	IP 通道与端口检测
+JSON 数组中有	JSON 数组中有
+JSON 数组中有 	JSON 数组中有 
+JSON 数组中有 ${items.size - valid.size} 项不是合法的对象或值	JSON 数组中有 ${items.size - valid.size} 项不是合法的对象或值
+JSON 数组是空的	JSON 数组是空的
+KB 上限	KB 上限
+LanPage 一键部署的静态网站（由轻页 App 创建）	LanPage 一键部署的静态网站（由轻页 App 创建）
+LanPage 轻页 - 阻止其他设备 Ping 本机 (IPv4)	LanPage 轻页 - 阻止其他设备 Ping 本机 (IPv4)
+LanPage 轻页 - 阻止其他设备 Ping 本机 (IPv6)	LanPage 轻页 - 阻止其他设备 Ping 本机 (IPv6)
+LanPage 轻页局域网服务 (Java)	LanPage 轻页局域网服务 (Java)
+LanPage数据	LanPage数据
+Linux 版	Linux 版
+MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。	MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。
+MB），今日已用完，明天会自动恢复。	MB），今日已用完，明天会自动恢复。
+MB，这个文件（	MB，这个文件（
+MIME 映射格式应为 扩展名=类型，例如 md=text/markdown：	MIME 映射格式应为 扩展名=类型，例如 md=text/markdown：
+MIME 映射格式应为 扩展名=类型，例如 md=text/markdown：$t	MIME 映射格式应为 扩展名=类型，例如 md=text/markdown：$t
+Mbps，阈值=	Mbps，阈值=
+NAS 文件夹不可用	NAS 文件夹不可用
+NAS 模式仅限局域网访问	NAS 模式仅限局域网访问
+Netlify 上找不到这次部署（可能已过期或被删除）	Netlify 上找不到这次部署（可能已过期或被删除）
+Netlify 令牌无效或已过期（401），请重新生成并粘贴	Netlify 令牌无效或已过期（401），请重新生成并粘贴
+Netlify 令牌缺失，请断开后重新连接	Netlify 令牌缺失，请断开后重新连接
+Netlify 令牌缺失，请重新连接	Netlify 令牌缺失，请重新连接
+Netlify 发布失败，请登录 Netlify 控制台查看部署日志	Netlify 发布失败，请登录 Netlify 控制台查看部署日志
+Netlify 发布状态：	Netlify 发布状态：
+Netlify 发布状态：$state	Netlify 发布状态：$state
+Netlify 正在发布，请稍后再试	Netlify 正在发布，请稍后再试
+Netlify 没有返回站点 id	Netlify 没有返回站点 id
+Netlify 没有返回部署 id	Netlify 没有返回部署 id
+Netlify 站点名「	Netlify 站点名「
+Netlify 站点名「$wantedName」已被占用，请换一个名称再试（例如 ${wantedName}-2）	Netlify 站点名「$wantedName」已被占用，请换一个名称再试（例如 ${wantedName}-2）
+Netlify 站点名（小写字母、数字、连字符；同名站点会更新为最新版本）	Netlify 站点名（小写字母、数字、连字符；同名站点会更新为最新版本）
+Netlify 账号未连接，无法刷新状态	Netlify 账号未连接，无法刷新状态
+Netlify 返回内容缺少用户信息	Netlify 返回内容缺少用户信息
+Pages 已开启，等待首次构建（链接：	Pages 已开启，等待首次构建（链接：
+Pages 已开启，等待首次构建（链接：$url）	Pages 已开启，等待首次构建（链接：$url）
+Ping 入站监听	Ping 入站监听
+Ping 测试	Ping 测试
+QQ浏览器	QQ浏览器
+UA 黑名单关键字不能包含控制字符	UA 黑名单关键字不能包含控制字符
+UA 黑名单关键字不能超过 40 个字符：	UA 黑名单关键字不能超过 40 个字符：
+UA 黑名单关键字不能超过 40 个字符：${t.take(20)}…	UA 黑名单关键字不能超过 40 个字符：${t.take(20)}…
+UA 黑名单最多 30 个关键字	UA 黑名单最多 30 个关键字
+WebView2 初始化失败（内置 WebView2Runtime 目录缺失或损坏）：	WebView2 初始化失败（内置 WebView2Runtime 目录缺失或损坏）：
+Wi-Fi / 空气（约 1.0c）	Wi-Fi / 空气（约 1.0c）
+Windows 版	Windows 版
+Windows 防火墙没有放行时，手机等局域网设备打不开页面。点右侧按钮，在系统弹窗里点「是」，程序会自动把当前目录的 Java 服务加入放行名单。	Windows 防火墙没有放行时，手机等局域网设备打不开页面。点右侧按钮，在系统弹窗里点「是」，程序会自动把当前目录的 Java 服务加入放行名单。
+ZIP 内单个文件超过 256 MB：	ZIP 内单个文件超过 256 MB：
+ZIP 内单个文件超过 256 MB：$rawName	ZIP 内单个文件超过 256 MB：$rawName
+ZIP 内含不安全的路径：	ZIP 内含不安全的路径：
+ZIP 内含不安全的路径：$rawName	ZIP 内含不安全的路径：$rawName
+ZIP 内文件数量超过 4000 个，请精简后再导入	ZIP 内文件数量超过 4000 个，请精简后再导入
+ZIP 压缩比异常（可能是压缩炸弹），已中止导入	ZIP 压缩比异常（可能是压缩炸弹），已中止导入
+ZIP 文件已损坏或格式不支持	ZIP 文件已损坏或格式不支持
+ZIP 文件是空的	ZIP 文件是空的
+ZIP 解压后超过 1 GB，已中止导入	ZIP 解压后超过 1 GB，已中止导入
+\" aria-label=\"筛选文件名\">	\" aria-label=\"筛选文件名\">
+\" placeholder=\"输入关键词，如 课程表、更新说明…\" autofocus><button type=\"submit\">搜索</button></form>	\" placeholder=\"输入关键词，如 课程表、更新说明…\" autofocus><button type=\"submit\">搜索</button></form>
+\">HTTPS 端口：<strong>	\">HTTPS 端口：<strong>
+\">下载</a>	\">下载</a>
+\">修改时间	\">修改时间
+\">名称	\">名称
+\">大小	\">大小
+\">打包下载 ZIP</a>	\">打包下载 ZIP</a>
+\">打开 HTTPS 地址</a>	\">打开 HTTPS 地址</a>
+\">打开</a>	\">打开</a>
+\n  ! 重启服务失败：	\n  ! 重启服务失败：
+\n  ! 重启服务失败：$err	\n  ! 重启服务失败：$err
+\n\n【本机 IP 通道 / 端口检测】\n	\n\n【本机 IP 通道 / 端口检测】\n
+\n\n可以在「设置」里换一个端口（例如 8080）。	\n\n可以在「设置」里换一个端口（例如 8080）。
+\n\n可以在站点卡片里修改访问路径、名称和首页，也可以打开管理后台统一管理。	\n\n可以在站点卡片里修改访问路径、名称和首页，也可以打开管理后台统一管理。
+\n\n可以改用命令行：LanPage-CMD.exe serve	\n\n可以改用命令行：LanPage-CMD.exe serve
+\n\n提示：这次没有导入到 HTML 文件，站点打开时显示文件列表；文本/图片/PDF/音视频点击可直接打开，其他文件点击下载。也可以在站点卡片里把入口设为某个文件，或在管理后台设置“入口强制下载”。	\n\n提示：这次没有导入到 HTML 文件，站点打开时显示文件列表；文本/图片/PDF/音视频点击可直接打开，其他文件点击下载。也可以在站点卡片里把入口设为某个文件，或在管理后台设置“入口强制下载”。
+\n\n有	\n\n有
+\n\n有 	\n\n有 
+\n\n请确认端口、监听 IP 和已导入的站点是否符合预期；需要调整可先点“暂不启动”关闭本窗口，在页面里设置好后再启动。	\n\n请确认端口、监听 IP 和已导入的站点是否符合预期；需要调整可先点“暂不启动”关闭本窗口，在页面里设置好后再启动。
+\n\n部分内容未能读取（共	\n\n部分内容未能读取（共
+\n\n部分内容未能读取（共 	\n\n部分内容未能读取（共 
+\n【不带端口号（80 端口）访问检测】\n	\n【不带端口号（80 端口）访问检测】\n
+\n你的 IP 地址：	\n你的 IP 地址：
+\n你的 IP 地址：$ip	\n你的 IP 地址：$ip
+\n复制 HTTPS 后台地址：https://	\n复制 HTTPS 后台地址：https://
+\n复制 HTTPS 后台地址：https://$ip:$hp/admin/\n复制信任引导：https://$ip:$hp/trust	\n复制 HTTPS 后台地址：https://$ip:$hp/admin/\n复制信任引导：https://$ip:$hp/trust
+\n如有疑问请联系管理员。	\n如有疑问请联系管理员。
+\n当前后台访问白名单只允许：${tokens.joinToString(	\n当前后台访问白名单只允许：${tokens.joinToString(
+\n本地 CA 证书已内置，信任后浏览器不再提示不安全。	\n本地 CA 证书已内置，信任后浏览器不再提示不安全。
+\n本地证书说明：\n	\n本地证书说明：\n
+\n短时间内错误请求过多（	\n短时间内错误请求过多（
+\n站点「	\n站点「
+\n该设备在管理后台的 IP 黑名单中（规则：	\n该设备在管理后台的 IP 黑名单中（规则：
+\n请让手机「轻页」的管理员登录管理后台 → 访问控制，把这个 IP 或所在网段（例如 192.168.1.*）加入访客名单，或生成一张临时通行券。	\n请让手机「轻页」的管理员登录管理后台 → 访问控制，把这个 IP 或所在网段（例如 192.168.1.*）加入访客名单，或生成一张临时通行券。
+\n请让管理员把这个 IP 加入访客名单，或使用临时通行券访问。	\n请让管理员把这个 IP 加入访客名单，或使用临时通行券访问。
+\n这个站点不接受当前浏览器 / 客户端（User-Agent 命中黑名单关键字：	\n这个站点不接受当前浏览器 / 客户端（User-Agent 命中黑名单关键字：
+action 只能是 on 或 off	action 只能是 on 或 off
+action 只能是 restart / stop / elevate	action 只能是 restart / stop / elevate
+dir.我的网站	dir.我的网站
+dir.示例网站	dir.示例网站
+else{setText('lpStatus','当前有 '+d.active+' 个下载进行中，等待队列前进中…');}	else{setText('lpStatus','当前有 '+d.active+' 个下载进行中，等待队列前进中…');}
+function fmtSec(s){s=Math.max(0,Number(s)||0);return s>=120?Math.floor(s/60)+' 分 '+(s%60)+' 秒':s+' 秒';}	function fmtSec(s){s=Math.max(0,Number(s)||0);return s>=120?Math.floor(s/60)+' 分 '+(s%60)+' 秒':s+' 秒';}
+ghp_… 或 github_pat_…	ghp_… 或 github_pat_…
+http(s)://IP:端口/trust	http(s)://IP:端口/trust
+if(d.ok===false){setText('lpStatus','排队信息已更新，正在重新排队…');location.href=location.pathname;return;}	if(d.ok===false){setText('lpStatus','排队信息已更新，正在重新排队…');location.href=location.pathname;return;}
+if(d.ready){started=true;setText('lpStatus','轮到你了，正在开始下载…');clearInterval(timer);setTimeout(function(){location.replace(dlUrl);},450);}	if(d.ready){started=true;setText('lpStatus','轮到你了，正在开始下载…');clearInterval(timer);setTimeout(function(){location.replace(dlUrl);},450);}
+ip地址	ip地址
+ms、基线	ms、基线
+ms、抖动	ms、抖动
+ms（最小	ms（最小
+ms）不大于测量抖动（	ms）不大于测量抖动（
+ms，可作为「固定开销基线」参考。	ms，可作为「固定开销基线」参考。
+ping 没有返回任何文本（命令可能不存在或被执行策略拦截）	ping 没有返回任何文本（命令可能不存在或被执行策略拦截）
+ping 超时未完成	ping 超时未完成
+{\"ok\":false,\"error\":\"两步验证码不正确或已使用过，请输入手机上最新的 6 位验证码\",\"totp\":true}	{\"ok\":false,\"error\":\"两步验证码不正确或已使用过，请输入手机上最新的 6 位验证码\",\"totp\":true}
+{\"ok\":false,\"error\":\"普通用户为只读账号，仅管理员可以执行此操作\",\"readonly\":true}	{\"ok\":false,\"error\":\"普通用户为只读账号，仅管理员可以执行此操作\",\"readonly\":true}
+{\"ok\":false,\"error\":\"请先登录 NAS\",\"auth\":false}	{\"ok\":false,\"error\":\"请先登录 NAS\",\"auth\":false}
+{\"ok\":false,\"error\":\"请先登录\",\"auth\":false}	{\"ok\":false,\"error\":\"请先登录\",\"auth\":false}
+{\"ok\":true,\"authenticated\":$authenticated,\"version\":${jstr(backend.version())},\"appName\":\"轻页 LanPage\",\"user\":${jstr(curUser)},\"role\":${jstr(curRole)},\"roleLabel\":${jstr(AccountRoles.label(curRole))},\"primaryUser\":${jstr(backend.credentials().user)},\"totp\":$totpOn}	{\"ok\":true,\"authenticated\":$authenticated,\"version\":${jstr(backend.version())},\"appName\":\"轻页 LanPage\",\"user\":${jstr(curUser)},\"role\":${jstr(curRole)},\"roleLabel\":${jstr(AccountRoles.label(curRole))},\"primaryUser\":${jstr(backend.credentials().user)},\"totp\":$totpOn}
+}    文件副本：	}    文件副本：
+}    文件副本：${File(b.sitesDir, site.id).absolutePath}	}    文件副本：${File(b.sitesDir, site.id).absolutePath}
+} · ${info.files} 个文件（${info.htmls} 个 HTML）· ${if (info.size > 0) formatBytes(info.size) else 	} · ${info.files} 个文件（${info.htmls} 个 HTML）· ${if (info.size > 0) formatBytes(info.size) else 
+}).catch(function(){busy=false;setText('lpStatus','网络波动，正在重试…');});}	}).catch(function(){busy=false;setText('lpStatus','网络波动，正在重试…');});}
+}\n\n任何人（不需要同一个 Wi‑Fi）都可以打开这个链接。	}\n\n任何人（不需要同一个 Wi‑Fi）都可以打开这个链接。
+}\n\n任何人（不需要同一个 Wi‑Fi）都可以打开这个链接。$tip	}\n\n任何人（不需要同一个 Wi‑Fi）都可以打开这个链接。$tip
+}} 有效期=${if (minutes == 0L)	}} 有效期=${if (minutes == 0L)
+}} 页面=${landing.ifBlank {	}} 页面=${landing.ifBlank {
+}}。请换用对应 IP 的地址访问。	}}。请换用对应 IP 的地址访问。
+}}（可再次点击「以管理员权限启用监听」）	}}（可再次点击「以管理员权限启用监听」）
+}端口	}端口
+}端口 	}端口 
+}端口 $port	}端口 $port
+}）。可改用管理员 ping 测试确认它是否在线；距离估算仅在收到 ICMP 回复时才有数据。	}）。可改用管理员 ping 测试确认它是否在线；距离估算仅在收到 ICMP 回复时才有数据。
+}，共	}，共
+}，共 	}，共 
+}，共 $removed 条	}，共 $removed 条
+}，标题「	}，标题「
+}，标题「$title」	}，标题「$title」
+}，目录列表 ${if (directoryListing)	}，目录列表 ${if (directoryListing)
+}，目录列表 ${if (directoryListing) 	}，目录列表 ${if (directoryListing) 
+}，访客模式	}，访客模式
+}，访客模式 	}，访客模式 
+}，访客模式 $visitorMode	}，访客模式 $visitorMode
+·    与手机版同一套后台	·    与手机版同一套后台
+·    网站目录：${File(home,	·    网站目录：${File(home,
+·  局域网静态网站 + 网页管理后台	·  局域网静态网站 + 网页管理后台
+· Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台	· Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台
+· 分支	· 分支
+· 密码	· 密码
+· 尚未被访问	· 尚未被访问
+· 已禁止下载	· 已禁止下载
+· 推荐	· 推荐
+· 提交	· 提交
+· 最小 ${r.minMs?.let { String.format(Locale.ROOT,	· 最小 ${r.minMs?.let { String.format(Locale.ROOT,
+· 有效期至	· 有效期至
+· 桌面控制台  v	· 桌面控制台  v
+· 浏览器默认不信任自建 CA。如果看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”，说明当前设备还没有信任根证书：在这台手机上点下方「安装根证书到本机」一键安装（弹窗里选“CA 证书”）；其他设备打开	· 浏览器默认不信任自建 CA。如果看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”，说明当前设备还没有信任根证书：在这台手机上点下方「安装根证书到本机」一键安装（弹窗里选“CA 证书”）；其他设备打开
+· 浏览器默认不信任自建 CA。如果看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”，说明当前设备还没有信任根证书：在这台手机上点下方「安装根证书到本机」一键安装（弹窗里选“CA 证书”）；其他设备打开 	· 浏览器默认不信任自建 CA。如果看到“你的连接不是专用连接 / NET::ERR_CERT_AUTHORITY_INVALID”，说明当前设备还没有信任根证书：在这台手机上点下方「安装根证书到本机」一键安装（弹窗里选“CA 证书”）；其他设备打开 
+· 点击下载	· 点击下载
+· 点按打开应用	· 点按打开应用
+· 目标	· 目标
+· 自定义域名（如 example.lan）只写进证书，不会自动改公网 DNS；域名在公网指向别人时浏览器会打开外网。要让域名访问到本机：在路由器 / hosts 里把它指向手机 IP，或在网页后台开启「本地 DNS」并把访问设备的 DNS 改成手机 IP。\n	· 自定义域名（如 example.lan）只写进证书，不会自动改公网 DNS；域名在公网指向别人时浏览器会打开外网。要让域名访问到本机：在路由器 / hosts 里把它指向手机 IP，或在网页后台开启「本地 DNS」并把访问设备的 DNS 改成手机 IP。\n
+· 访问	· 访问
+· 证书下载直链：	· 证书下载直链：
+· 证书由 App 在本机离线生成，不会上传到任何服务器。可在网页后台的 HTTPS 页重签服务器证书或重置根证书（重置后所有设备需要重新安装）。\n	· 证书由 App 在本机离线生成，不会上传到任何服务器。可在网页后台的 HTTPS 页重签服务器证书或重置根证书（重置后所有设备需要重新安装）。\n
+· 轻页内置自建根证书 CA，并为 localhost、lanpage.local、自定义域名（	· 轻页内置自建根证书 CA，并为 localhost、lanpage.local、自定义域名（
+· 部署	· 部署
+“自动”会监听手机的所有网卡，Wi‑Fi 或热点下其他设备都能访问。运行中修改端口或监听 IP 后，点上方“应用并重启”才会生效；在网页管理后台保存这些设置时，服务会自动重启。HTTPS 开关、端口、自定义域名、证书重签与门户外观等更细的设置都在网页后台的“高级设置 / HTTPS”里。	“自动”会监听手机的所有网卡，Wi‑Fi 或热点下其他设备都能访问。运行中修改端口或监听 IP 后，点上方“应用并重启”才会生效；在网页管理后台保存这些设置时，服务会自动重启。HTTPS 开关、端口、自定义域名、证书重签与门户外观等更细的设置都在网页后台的“高级设置 / HTTPS”里。
+← 返回	← 返回
+→ 不带端口号即可访问的地址：	→ 不带端口号即可访问的地址：
+→ 暂无 IP 能不带端口号直接访问：请把服务端口设为 80（需管理员/root 权限且未被占用），或改用域名/反向代理。	→ 暂无 IP 能不带端口号直接访问：请把服务端口设为 80（需管理员/root 权限且未被占用），或改用域名/反向代理。
+→ 本机	→ 本机
+→ 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请关闭占用 80 端口的程序后重启本程序。	→ 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请关闭占用 80 端口的程序后重启本程序。
+→ 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请用 root 运行，或执行：	→ 本次自动改用端口 8080（访问地址会带 :8080）。想用纯 IP 访问，请用 root 运行，或执行：
+↻ 服务已按新设置重启	↻ 服务已按新设置重启
+↻ 服务已按新设置重启。	↻ 服务已按新设置重启。
+① 连接部署账号（公网一键部署，和手机版同一套功能）	① 连接部署账号（公网一键部署，和手机版同一套功能）
+② 上传并部署站点（部署完成后这里会出现公网链接，可复制或打开）	② 上传并部署站点（部署完成后这里会出现公网链接，可复制或打开）
+③ 部署记录	③ 部署记录
+▸ 轻页 LanPage	▸ 轻页 LanPage
+○ ${DeployProviders.label(pv)}：未连接\n	○ ${DeployProviders.label(pv)}：未连接\n
+○ 开放 ·	○ 开放 ·
+○ 开放 · 	○ 开放 · 
+○ 开放 · ${p.detail} · ${p.latencyMs} ms	○ 开放 · ${p.detail} · ${p.latencyMs} ms
+● ${DeployProviders.label(pv)}：已连接 · ${acc.login}	● ${DeployProviders.label(pv)}：已连接 · ${acc.login}
+● 运行中   ·   ${if (snap.httpsEnabled)	● 运行中   ·   ${if (snap.httpsEnabled)
+● 运行中   ·   ${if (snap.httpsEnabled) 	● 运行中   ·   ${if (snap.httpsEnabled) 
+★ 站点门户   ${urlFor(primaryIp, port,	★ 站点门户   ${urlFor(primaryIp, port,
+✓ http://$ip/ 可直接访问轻页（无需端口号）\n	✓ http://$ip/ 可直接访问轻页（无需端口号）\n
+✓ 已保存并按新设置重启完成	✓ 已保存并按新设置重启完成
+✓ 已保存，启动服务后生效	✓ 已保存，启动服务后生效
+✓ 已保存，服务将按新设置自动重启…	✓ 已保存，服务将按新设置自动重启…
+✓ 已保存：端口	✓ 已保存：端口
+✓ 已修改主管理员密码：	✓ 已修改主管理员密码：
+✓ 已修改密码：	✓ 已修改密码：
+✓ 已修改角色：	✓ 已修改角色：
+✓ 已删除账号：	✓ 已删除账号：
+✓ 已导入「	✓ 已导入「
+✓ 已新增账号：	✓ 已新增账号：
+✓ 开放 ·	✓ 开放 ·
+✓ 开放 · 	✓ 开放 · 
+✓ 开放 · ${p.detail} · ${p.latencyMs} ms	✓ 开放 · ${p.detail} · ${p.latencyMs} ms
+✗ http://$ip/ 无法直接访问：80 端口未开放；需要输入端口号 http://$ip:${r.boundPort}/\n	✗ http://$ip/ 无法直接访问：80 端口未开放；需要输入端口号 http://$ip:${r.boundPort}/\n
+✗ http://$ip/ 的 80 端口被其他程序占用，不是轻页；请访问 http://$ip:${r.boundPort}/\n	✗ http://$ip/ 的 80 端口被其他程序占用，不是轻页；请访问 http://$ip:${r.boundPort}/\n
+✗ 未开放	✗ 未开放
+✗ 部署失败：	✗ 部署失败：
+✗ 部署失败：$why	✗ 部署失败：$why
+。\n\n文件仍保留在原来的文件夹里，App 只保存系统授权。请不要删除或移动原文件夹；若以后授权失效，站点卡片会提示，重新选择一次即可。	。\n\n文件仍保留在原来的文件夹里，App 只保存系统授权。请不要删除或移动原文件夹；若以后授权失效，站点卡片会提示，重新选择一次即可。
+。\n\n注意：单独引用多个文件时，它们会平铺在同一个站点目录里，原文件夹中的相对路径（如 css/style.css）不会自动带过来；带图片、CSS、JS 的网页建议改为“引用文件夹”。	。\n\n注意：单独引用多个文件时，它们会平铺在同一个站点目录里，原文件夹中的相对路径（如 css/style.css）不会自动带过来；带图片、CSS、JS 的网页建议改为“引用文件夹”。
+。可以改用“选择文件 / HTML”再试。	。可以改用“选择文件 / HTML”再试。
+「$key」需要填写数字	「$key」需要填写数字
+「阻止其他设备 Ping 本机」目前只支持 Windows 系统防火墙；当前系统需要手动配置防火墙 ICMP 规则。	「阻止其他设备 Ping 本机」目前只支持 Windows 系统防火墙；当前系统需要手动配置防火墙 ICMP 规则。
+」不是数字	」不是数字
+」与第	」与第
+」与第 	」与第 
+」仅允许通过指定网卡 IP 访问（${opts.bindIps.joinToString(	」仅允许通过指定网卡 IP 访问（${opts.bindIps.joinToString(
+」关闭了文件下载或设置为强制单文件下载，不能在线打包下载。	」关闭了文件下载或设置为强制单文件下载，不能在线打包下载。
+」关闭了文件下载，只能直接预览网页、文本、图片或媒体内容。	」关闭了文件下载，只能直接预览网页、文本、图片或媒体内容。
+」到	」到
+」到 	」到 
+」到 Netlify 失败：	」到 Netlify 失败：
+」单文件下载上限为	」单文件下载上限为
+」单文件下载上限为 	」单文件下载上限为 
+」原地引用的文件或文件夹已被移动、删除或无法读取。请恢复原位置，或在后台删除后重新发布/引用。	」原地引用的文件或文件夹已被移动、删除或无法读取。请恢复原位置，或在后台删除后重新发布/引用。
+」吗？\n	」吗？\n
+」大小	」大小
+」大小 	」大小 
+」失败：	」失败：
+」失败：${berr ?:	」失败：${berr ?:
+」失败：${berr ?: 	」失败：${berr ?: 
+」对应的文件或文件夹不存在：	」对应的文件或文件夹不存在：
+」已存在，请直接编辑该账号	」已存在，请直接编辑该账号
+」已被其他后台账号使用，请先修改或删除该账号	」已被其他后台账号使用，请先修改或删除该账号
+」已被其他账号使用	」已被其他账号使用
+」已被占用，请换一个名称再试（例如	」已被占用，请换一个名称再试（例如
+」已被占用，请换一个名称再试（例如 	」已被占用，请换一个名称再试（例如 
+」已被管理员停用，请稍后再访问。	」已被管理员停用，请稍后再访问。
+」开启了防盗链，只允许本站页面或管理员放行的来源引用。	」开启了防盗链，只允许本站页面或管理员放行的来源引用。
+」正在维护中，请稍后再访问。	」正在维护中，请稍后再访问。
+」每天仅在	」每天仅在
+」每天仅在 	」每天仅在 
+」的 HTML / 文本 / Markdown 文件中查找・已索引	」的 HTML / 文本 / Markdown 文件中查找・已索引
+」的 HTML / 文本 / Markdown 文件中查找・已索引 	」的 HTML / 文本 / Markdown 文件中查找・已索引 
+」的 IP 黑名单包含这个地址。	」的 IP 黑名单包含这个地址。
+」的共享期限已于 ${java.text.SimpleDateFormat(	」的共享期限已于 ${java.text.SimpleDateFormat(
+」的内容，换个关键词试试。</div>	」的内容，换个关键词试试。</div>
+」的文件暂时不可用。	」的文件暂时不可用。
+」禁止访问 .	」禁止访问 .
+」设置了 IP 白名单（${opts.ipAllow.joinToString(	」设置了 IP 白名单（${opts.ipAllow.joinToString(
+」设置了总访问次数上限（	」设置了总访问次数上限（
+」设置了每日流量上限（	」设置了每日流量上限（
+」超过单个文件上限	」超过单个文件上限
+」超过单个文件上限 	」超过单个文件上限 
+」需要填写数字	」需要填写数字
+」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如	」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如
+」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如 	」，且不是由轻页创建的。为避免覆盖你现有的项目，请换一个项目名（例如 
+一次最多导入	一次最多导入
+一次最多导入 	一次最多导入 
+一次最多导入 $max 条记录	一次最多导入 $max 条记录
+一次最多导入 500 行	一次最多导入 500 行
+一般选「自动」即可	一般选「自动」即可
+一键上传并部署	一键上传并部署
+一键放行 Windows 防火墙，并扫描本机端口占用情况。	一键放行 Windows 防火墙，并扫描本机端口占用情况。
+一键放行防火墙	一键放行防火墙
+一键部署到	一键部署到
+一键部署到 	一键部署到 
+一键部署到 $label	一键部署到 $label
+一键部署到 GitHub	一键部署到 GitHub
+上一批内容还在导入，请稍候	上一批内容还在导入，请稍候
+上一批文件还在处理，请稍候	上一批文件还在处理，请稍候
+上一批文件还在导入，请稍候	上一批文件还在导入，请稍候
+上传	上传
+上传 	上传 
+上传 ${f.rel}（${formatBytes(bytes.size.toLong())}）…	上传 ${f.rel}（${formatBytes(bytes.size.toLong())}）…
+上传 ${files.size} 个文件到 Cloudflare Pages（${bytesByHash.size} 个唯一文件）…	上传 ${files.size} 个文件到 Cloudflare Pages（${bytesByHash.size} 个唯一文件）…
+上传二进制文件失败（	上传二进制文件失败（
+上传二进制文件失败（${r.code}）	上传二进制文件失败（${r.code}）
+上传到 Cloudflare Pages 失败：	上传到 Cloudflare Pages 失败：
+上传失败：	上传失败：
+上传失败：${t.message ?: t.javaClass.simpleName}	上传失败：${t.message ?: t.javaClass.simpleName}
+上传数据不完整	上传数据不完整
+上传数据不完整（	上传数据不完整（
+上传数据不完整（$read / $contentLength 字节）	上传数据不完整（$read / $contentLength 字节）
+上传文件	上传文件
+上传文件 	上传文件 
+上传文件 ${i + 1}/${toUpload.size}：${pair.first}	上传文件 ${i + 1}/${toUpload.size}：${pair.first}
+上传文件「	上传文件「
+上传文件「${f.rel}」失败：${berr ?: 	上传文件「${f.rel}」失败：${berr ?: 
+上传文件「${pair.first}」到 Netlify 失败：	上传文件「${pair.first}」到 Netlify 失败：
+上传文件大小需在 0 B–1 GB 之间	上传文件大小需在 0 B–1 GB 之间
+上传测速数据需为 1 B–256 MB	上传测速数据需为 1 B–256 MB
+上游 DNS 不合法	上游 DNS 不合法
+上游 DNS 最多填写 4 个	上游 DNS 最多填写 4 个
+上游 DNS 格式不正确：	上游 DNS 格式不正确：
+上游 DNS 格式不正确：$p	上游 DNS 格式不正确：$p
+上游 DNS 格式不正确：$p（请填写 IP，如 223.5.5.5）	上游 DNS 格式不正确：$p（请填写 IP，如 223.5.5.5）
+上游 DNS 端口不正确：	上游 DNS 端口不正确：
+上游 DNS 端口不正确：$p	上游 DNS 端口不正确：$p
+上行带宽需为 8–100000 Mbps（1–12500 MB/s）	上行带宽需为 8–100000 Mbps（1–12500 MB/s）
+下次启动生效	下次启动生效
+下载排队设置	下载排队设置
+不可达	不可达
+不复制文件、不占应用空间	不复制文件、不占应用空间
+不支持的导出类型	不支持的导出类型
+不支持的部署平台	不支持的部署平台
+不支持的部署平台：	不支持的部署平台：
+不支持的部署平台：$provider	不支持的部署平台：$provider
+不支持通配域名（*.example.com），请填写具体域名	不支持通配域名（*.example.com），请填写具体域名
+不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。	不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。
+不能删除当前登录的账号	不能删除当前登录的账号
+不能发布轻页的数据目录或站点副本目录	不能发布轻页的数据目录或站点副本目录
+不能封禁本机回环地址 127.0.0.1	不能封禁本机回环地址 127.0.0.1
+不限速	不限速
+与手机版 / 网页后台相同的全部功能内嵌在这里：站点发布与引用、NAS、聊天室、防火墙、测速、Ping 监测、文件查看、下载队列、用户管理等。	与手机版 / 网页后台相同的全部功能内嵌在这里：站点发布与引用、NAS、聊天室、防火墙、测速、Ping 监测、文件查看、下载队列、用户管理等。
+丢失\\s*=\\s*[0-9]+\\s*\\(\\s*([0-9.]+)%\\s*丢失	丢失\\s*=\\s*[0-9]+\\s*\\(\\s*([0-9.]+)%\\s*丢失
+两次输入的新密码不一致	两次输入的新密码不一致
+两步验证已开启；如需重新生成，请先关闭两步验证	两步验证已开启；如需重新生成，请先关闭两步验证
+两步验证码不正确	两步验证码不正确
+两步验证（TOTP）	两步验证（TOTP）
+个	个
+个 HTML	个 HTML
+个 HTML）· ${if (info.size > 0) formatBytes(info.size) else	个 HTML）· ${if (info.size > 0) formatBytes(info.size) else
+个 HTML，共	个 HTML，共
+个 ICMP Echo Request（	个 ICMP Echo Request（
+个其他设备上的会话	个其他设备上的会话
+个唯一文件）…	个唯一文件）…
+个字符	个字符
+个字符或包含控制字符	个字符或包含控制字符
+个字符，且不能包含控制字符	个字符，且不能包含控制字符
+个字符，且不能换行	个字符，且不能换行
+个文件	个文件
+个文件 ·	个文件 ·
+个文件</p>	个文件</p>
+个文件到 Cloudflare Pages（	个文件到 Cloudflare Pages（
+个文件未获得长期读取权限，已跳过。	个文件未获得长期读取权限，已跳过。
+个文件（	个文件（
+个文件）…	个文件）…
+个文件，上传	个文件，上传
+个文件，其中	个文件，其中
+个文件，部署	个文件，部署
+个文件：	个文件：
+个站点	个站点
+个站点</span></header>	个站点</span></header>
+个站点全部可用	个站点全部可用
+个站点的文件不可用（授权失效或被移除）	个站点的文件不可用（授权失效或被移除）
+个结果	个结果
+个隐藏或无法读取的文件	个隐藏或无法读取的文件
+个（数据目录：	个（数据目录：
+个）	个）
+个），一键部署最多支持	个），一键部署最多支持
+个，其余未导入	个，其余未导入
+个，总大小	个，总大小
+个，部署	个，部署
+个；序号 seq：	个；序号 seq：
+中（仅数量级参考，非精确距离；仍受系统与 Wi-Fi 排队影响）	中（仅数量级参考，非精确距离；仍受系统与 Wi-Fi 排队影响）
+临时封禁	临时封禁
+临时有效期需在 0–525600 分钟（365 天）之间	临时有效期需在 0–525600 分钟（365 天）之间
+临时访客	临时访客
+主管理员账号不能删除	主管理员账号不能删除
+主管理员账号不能在这里修改角色	主管理员账号不能在这里修改角色
+主管理员账号请在「主管理员账号与密码」中修改	主管理员账号请在「主管理员账号与密码」中修改
+主题=	主题=
+之后登录后台需要密码 + 6 位动态验证码	之后登录后台需要密码 + 6 位动态验证码
+也就是说，同一局域网里几米到数百米甚至更远的设备都可能给出这个 RTT；想要米级准确距离，需要 Wi-Fi RTT(802.11mc)、UWB 或双端 AR 协作，单靠 ping RTT 做不到。	也就是说，同一局域网里几米到数百米甚至更远的设备都可能给出这个 RTT；想要米级准确距离，需要 Wi-Fi RTT(802.11mc)、UWB 或双端 AR 协作，单靠 ping RTT 做不到。
+二维码生成失败	二维码生成失败
+二维码生成失败：	二维码生成失败：
+二维码生成失败：${t.message ?: t.javaClass.simpleName}	二维码生成失败：${t.message ?: t.javaClass.simpleName}
+仅 Cloudflare Pages 需要填写，可留空	仅 Cloudflare Pages 需要填写，可留空
+仅名单=	仅名单=
+仅名单设备可访问	仅名单设备可访问
+仅手动	仅手动
+仅指定 IP	仅指定 IP
+仅支持同一局域网地址（192.168.x / 10.x / 172.16–31.x / 169.254.x / 本机）；外部网络不估算距离	仅支持同一局域网地址（192.168.x / 10.x / 172.16–31.x / 169.254.x / 本机）；外部网络不估算距离
+仅支持普通文件或文件夹	仅支持普通文件或文件夹
+仅本机	仅本机
+仅本机     ${urlFor(	仅本机     ${urlFor(
+仅本机 127.0.0.1	仅本机 127.0.0.1
+仅本机可访问；同一 Wi‑Fi 下的其他设备打不开这个地址。	仅本机可访问；同一 Wi‑Fi 下的其他设备打不开这个地址。
+仅本机（127.0.0.1，其他设备访问不到）	仅本机（127.0.0.1，其他设备访问不到）
+仅清空内存中的最近完成请求	仅清空内存中的最近完成请求
+仅监听所选网卡地址；同一局域网下输入这个地址即可打开站点门户。	仅监听所选网卡地址；同一局域网下输入这个地址即可打开站点门户。
+今日访问次数已用完	今日访问次数已用完
+从网页后台停止局域网服务	从网页后台停止局域网服务
+仓库 / 项目名	仓库 / 项目名
+仓库名不合法：只能包含字母、数字、点、下划线和连字符	仓库名不合法：只能包含字母、数字、点、下划线和连字符
+仓库名不合法：只能包含字母、数字、点、下划线和连字符，例如 my-site	仓库名不合法：只能包含字母、数字、点、下划线和连字符，例如 my-site
+仓库名（同名的轻页仓库会更新为新版本，不会覆盖别人的仓库）	仓库名（同名的轻页仓库会更新为新版本，不会覆盖别人的仓库）
+代码已上传，但开启 GitHub Pages 失败：	代码已上传，但开启 GitHub Pages 失败：
+令牌	令牌
+令牌 	令牌 
+令牌 ${acct.hint} 只保存在本机 App 私有目录，不会显示在日志或备份里	令牌 ${acct.hint} 只保存在本机 App 私有目录，不会显示在日志或备份里
+令牌…	令牌…
+令牌只保存在这台手机的 App 私有目录，不会上传到别处。	令牌只保存在这台手机的 App 私有目录，不会上传到别处。
+令牌未通过验证	令牌未通过验证
+令牌里不应包含空格或换行，请检查是否复制完整	令牌里不应包含空格或换行，请检查是否复制完整
+令牌里没有可访问的 Cloudflare 账户：请确认令牌权限包含「Account → Cloudflare Pages → Edit」和「Account → Account Settings → Read」，或在下方填写 Account ID	令牌里没有可访问的 Cloudflare 账户：请确认令牌权限包含「Account → Cloudflare Pages → Edit」和「Account → Account Settings → Read」，或在下方填写 Account ID
+令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。	令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。
+会生成一个新的随机密码，所有已经登录后台的设备都会退出，需要用新密码重新登录。	会生成一个新的随机密码，所有已经登录后台的设备都会退出，需要用新密码重新登录。
+会话	会话
+会话 	会话 
+会话 $sid	会话 $sid
+会话不存在或已失效	会话不存在或已失效
+传播延迟（	传播延迟（
+传播延迟（${fmt(delta, 3)} ms）不大于测量抖动（${fmt(jitter, 3)} ms）。	传播延迟（${fmt(delta, 3)} ms）不大于测量抖动（${fmt(jitter, 3)} ms）。
+低存储告警阈值需在 0–102400 MB 之间（0 表示关闭）	低存储告警阈值需在 0–102400 MB 之间（0 表示关闭）
+低（仅数量级参考，非精确距离）	低（仅数量级参考，非精确距离）
+你的 IP 地址：	你的 IP 地址：
+你的 IP 地址：$ip 不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。	你的 IP 地址：$ip 不是局域网地址。NAS 文件服务器只允许同一个 Wi-Fi / 局域网内的设备访问。
+你的 IP 地址：$ip\n${fwDec.reason}\n如有疑问请联系管理员。	你的 IP 地址：$ip\n${fwDec.reason}\n如有疑问请联系管理员。
+你的 IP 地址：$ip\n当前后台访问白名单只允许：${tokens.joinToString(	你的 IP 地址：$ip\n当前后台访问白名单只允许：${tokens.joinToString(
+你的 IP 地址：$ip\n短时间内错误请求过多（${ban.reason}），已临时限制访问，请约 $left 秒后再试。	你的 IP 地址：$ip\n短时间内错误请求过多（${ban.reason}），已临时限制访问，请约 $left 秒后再试。
+你的 IP 地址：$ip\n站点「${mount.title}」的 IP 黑名单包含这个地址。	你的 IP 地址：$ip\n站点「${mount.title}」的 IP 黑名单包含这个地址。
+你的 IP 地址：$ip\n站点「${mount.title}」设置了 IP 白名单（${opts.ipAllow.joinToString(	你的 IP 地址：$ip\n站点「${mount.title}」设置了 IP 白名单（${opts.ipAllow.joinToString(
+你的 IP 地址：$ip\n该设备在管理后台的 IP 黑名单中（规则：${blocked.name} / ${blocked.pattern}）。如有疑问请联系管理员。	你的 IP 地址：$ip\n该设备在管理后台的 IP 黑名单中（规则：${blocked.name} / ${blocked.pattern}）。如有疑问请联系管理员。
+你的 IP 地址：$ip\n请让手机「轻页」的管理员登录管理后台 → 访问控制，把这个 IP 或所在网段（例如 192.168.1.*）加入访客名单，或生成一张临时通行券。	你的 IP 地址：$ip\n请让手机「轻页」的管理员登录管理后台 → 访问控制，把这个 IP 或所在网段（例如 192.168.1.*）加入访客名单，或生成一张临时通行券。
+你的 IP 地址：$ip\n请让管理员把这个 IP 加入访客名单，或使用临时通行券访问。	你的 IP 地址：$ip\n请让管理员把这个 IP 加入访客名单，或使用临时通行券访问。
+你的 IP 地址：$ip\n这个站点不接受当前浏览器 / 客户端（User-Agent 命中黑名单关键字：$blockedUa）。如有疑问请联系管理员。	你的 IP 地址：$ip\n这个站点不接受当前浏览器 / 客户端（User-Agent 命中黑名单关键字：$blockedUa）。如有疑问请联系管理员。
+你的IP	你的IP
+使用次数上限需为 0–1000（0 表示不限次数）	使用次数上限需为 0–1000（0 表示不限次数）
+例如 023e105f4ecef8ad9ca31a8372d0c353	例如 023e105f4ecef8ad9ca31a8372d0c353
+例如 192.168.1.23	例如 192.168.1.23
+例如 my-site	例如 my-site
+保存位置：${File(dataDir(),	保存位置：${File(dataDir(),
+保存后台账号	保存后台账号
+保存失败	保存失败
+保存失败：	保存失败：
+保存失败：$finalErr	保存失败：$finalErr
+保存文件失败：	保存文件失败：
+保存文件失败：${t.message ?: t.javaClass.simpleName}	保存文件失败：${t.message ?: t.javaClass.simpleName}
+保存本地 DNS 设置	保存本地 DNS 设置
+保存站点文件失败	保存站点文件失败
+保存站点文件失败：	保存站点文件失败：
+保存站点文件失败：${t.message ?: t.javaClass.simpleName}	保存站点文件失败：${t.message ?: t.javaClass.simpleName}
+保存设置失败：	保存设置失败：
+保存设置失败：$finalErr	保存设置失败：$finalErr
+保留账号、站点、访客与黑名单	保留账号、站点、访客与黑名单
+修改后台账号	修改后台账号
+修改后台账号密码	修改后台账号密码
+修改服务设置	修改服务设置
+修改示例：config --port 80 --title \"我的实验室\" --bind auto	修改示例：config --port 80 --title \"我的实验室\" --bind auto
+修改站点	修改站点
+修改站点高级设置	修改站点高级设置
+修改端口、监听网卡、门户标题和 HTTPS。修改后保存，运行中的服务会自动重启。	修改端口、监听网卡、门户标题和 HTTPS。修改后保存，运行中的服务会自动重启。
+修改访客	修改访客
+修改访问模式	修改访问模式
+修改账号密码	修改账号密码
+修改防火墙设置	修改防火墙设置
+修改高级设置	修改高级设置
+修改黑名单	修改黑名单
+停止	停止
+允许在站点没有入口文件时显示目录文件列表（单个站点可在「站点管理 → 设置」里强制打开或关闭）	允许在站点没有入口文件时显示目录文件列表（单个站点可在「站点管理 → 设置」里强制打开或关闭）
+允许的引用来源不合法：	允许的引用来源不合法：
+允许的引用来源不合法：$t（填域名或 *.example.com）	允许的引用来源不合法：$t（填域名或 *.example.com）
+允许的引用来源最多 10 个	允许的引用来源最多 10 个
+允许访问的 IP	允许访问的 IP
+先停止它：LanPage-CMD.exe stop    或换一个数据目录：--data <目录>	先停止它：LanPage-CMD.exe stop    或换一个数据目录：--data <目录>
+先设置再启动	先设置再启动
+光纤（约 0.67c）	光纤（约 0.67c）
+免限速 IP 不合法：	免限速 IP 不合法：
+免限速 IP 不合法：$t（填 192.168.1.5 或 192.168.1.*）	免限速 IP 不合法：$t（填 192.168.1.5 或 192.168.1.*）
+免限速 IP 最多 20 条	免限速 IP 最多 20 条
+入口文件不存在：	入口文件不存在：
+入口文件不存在：$rawEntryText	入口文件不存在：$rawEntryText
+入口文件直接下载	入口文件直接下载
+入口文件路径不合法，请选择站点目录内的文件	入口文件路径不合法，请选择站点目录内的文件
+入口文件：${site.entry ?:	入口文件：${site.entry ?:
+入站 ping 监听不可用：	入站 ping 监听不可用：
+入站 ping 监听不可用：$hint	入站 ping 监听不可用：$hint
+入站 ping 监听已停止。	入站 ping 监听已停止。
+全局响应头：	全局响应头：
+全局维护模式	全局维护模式
+全站并发连接上限需在 32–4096 之间	全站并发连接上限需在 32–4096 之间
+全站并发连接已达上限	全站并发连接已达上限
+全站并发连接已达上限 	全站并发连接已达上限 
+全站并发连接已达上限 ${cfg.maxTotalConnections}	全站并发连接已达上限 ${cfg.maxTotalConnections}
+全部 1–65535	全部 1–65535
+公开部署记录	公开部署记录
+公开部署（GitHub / Cloudflare / Netlify）	公开部署（GitHub / Cloudflare / Netlify）
+公网	公网
+公网链接	公网链接
+公网链接已生成：\n	公网链接已生成：\n
+公网链接已生成：\n$url\n\n${outcome.message ?: 	公网链接已生成：\n$url\n\n${outcome.message ?: 
+公网链接：	公网链接：
+共 	共 
+共 {list.Count} 个文件，点击选择	共 {list.Count} 个文件，点击选择
+共享仍在后台运行，可从通知栏停止	共享仍在后台运行，可从通知栏停止
+关闭	关闭
+关闭 NAS 模式	关闭 NAS 模式
+关闭两步验证	关闭两步验证
+关闭窗口会停止正在运行的轻页服务，确定退出吗？	关闭窗口会停止正在运行的轻页服务，确定退出吗？
+关闭：允许其他设备 Ping 本机	关闭：允许其他设备 Ping 本机
+其他	其他
+其他网卡   ${urlFor(it.ip, port,	其他网卡   ${urlFor(it.ip, port,
+其他网卡   ${urlFor(it.ip, snap.port,	其他网卡   ${urlFor(it.ip, snap.port,
+其他网卡地址：	其他网卡地址：
+其他网卡：	其他网卡：
+其它系统	其它系统
+其它设置（HTTPS / DNS / 访问控制等）请在管理后台或 GUI「设置」里修改。	其它设置（HTTPS / DNS / 访问控制等）请在管理后台或 GUI「设置」里修改。
+内容不是合法的 JSON	内容不是合法的 JSON
+内容超过	内容超过
+内容超过 	内容超过 
+内容超过 ${SiteData.MAX_VALUE_BYTES / 1024} KB 上限	内容超过 ${SiteData.MAX_VALUE_BYTES / 1024} KB 上限
+内置示例站点资源缺失	内置示例站点资源缺失
+内置示例：可保存聊天记录与用户信息的聊天室（本地数据接口演示）	内置示例：可保存聊天记录与用户信息的聊天室（本地数据接口演示）
+内置示例：多页面、Markdown 预览、站内搜索、文件索引	内置示例：多页面、Markdown 预览、站内搜索、文件索引
+内置聊天室示例资源缺失	内置聊天室示例资源缺失
+再次输入新密码	再次输入新密码
+再输入一次	再输入一次
+写入太频繁，请稍后再试	写入太频繁，请稍后再试
+写限速=	写限速=
+准备中…	准备中…
+准备就绪，现在启动共享？	准备就绪，现在启动共享？
+分	分
+分 会话=	分 会话=
+分 点击劫持防护=	分 点击劫持防护=
+分享	分享
+分钟没有访问，自动停止	分钟没有访问，自动停止
+分钟（	分钟（
+列	列
+列${i + 1}	列${i + 1}
+列${it + 1}	列${it + 1}
+创建 Cloudflare Pages 项目	创建 Cloudflare Pages 项目
+创建 Cloudflare Pages 项目 	创建 Cloudflare Pages 项目 
+创建 Cloudflare Pages 项目 $projectName …	创建 Cloudflare Pages 项目 $projectName …
+创建 Cloudflare Pages 项目失败：	创建 Cloudflare Pages 项目失败：
+创建 GitHub 仓库失败：	创建 GitHub 仓库失败：
+创建 Netlify 站点	创建 Netlify 站点
+创建 Netlify 站点 	创建 Netlify 站点 
+创建 Netlify 站点 $wantedName …	创建 Netlify 站点 $wantedName …
+创建 Netlify 站点失败：	创建 Netlify 站点失败：
+创建 Netlify 部署…	创建 Netlify 部署…
+创建 Netlify 部署失败：	创建 Netlify 部署失败：
+创建仓库	创建仓库
+创建仓库 	创建仓库 
+创建仓库 $repoName …	创建仓库 $repoName …
+创建仓库失败（	创建仓库失败（
+创建仓库失败（${r.code}）	创建仓库失败（${r.code}）
+创建分支失败（	创建分支失败（
+创建分支失败（${r.code}）	创建分支失败（${r.code}）
+创建初始提交失败	创建初始提交失败
+创建快捷方式失败：	创建快捷方式失败：
+创建快捷方式失败：${t.message ?: t.javaClass.simpleName}	创建快捷方式失败：${t.message ?: t.javaClass.simpleName}
+创建托盘图标失败：	创建托盘图标失败：
+创建提交失败	创建提交失败
+创建提交失败（	创建提交失败（
+创建提交失败（${r.code}）	创建提交失败（${r.code}）
+创建本地备份	创建本地备份
+创建目录树失败	创建目录树失败
+创建目录树失败（	创建目录树失败（
+创建目录树失败（${r.code}）	创建目录树失败（${r.code}）
+创建站点失败	创建站点失败
+初始化失败：	初始化失败：
+初始化失败：${t.message ?: t.javaClass.simpleName}	初始化失败：${t.message ?: t.javaClass.simpleName}
+删除一次性表单链接	删除一次性表单链接
+删除后台账号	删除后台账号
+删除失败	删除失败
+删除失败：	删除失败：
+删除失败：$err	删除失败：$err
+删除本地备份	删除本地备份
+删除本地数据记录	删除本地数据记录
+删除站点	删除站点
+删除站点只移除轻页里的副本与记录，不会删除源文件夹；来自「网站」目录的站点删除后不会再次自动导入。</html>	删除站点只移除轻页里的副本与记录，不会删除源文件夹；来自「网站」目录的站点删除后不会再次自动导入。</html>
+删除站点？	删除站点？
+删除记录	删除记录
+删除访客	删除访客
+删除选中站点	删除选中站点
+删除通行券	删除通行券
+删除部署记录	删除部署记录
+删除部署记录？	删除部署记录？
+删除黑名单	删除黑名单
+别名 /	别名 /
+别名 /$a/ 已被其他站点使用	别名 /$a/ 已被其他站点使用
+别名 /$a/ 已被其他站点用作访问路径	别名 /$a/ 已被其他站点用作访问路径
+别名不能和本站访问路径相同	别名不能和本站访问路径相同
+到期时间不合法	到期时间不合法
+到期时间格式应为 2026-12-31 或 2026-12-31 23:59	到期时间格式应为 2026-12-31 或 2026-12-31 23:59
+到达每日停止时间	到达每日停止时间
+到达每日停止时间 	到达每日停止时间 
+到达每日停止时间 $daily	到达每日停止时间 $daily
+刷新 Cloudflare 状态失败：	刷新 Cloudflare 状态失败：
+刷新 Netlify 状态失败：	刷新 Netlify 状态失败：
+刷新失败	刷新失败
+刷新失败：	刷新失败：
+刷新失败：${t.message ?: t.javaClass.simpleName}	刷新失败：${t.message ?: t.javaClass.simpleName}
+刷新文件信息	刷新文件信息
+刷新状态	刷新状态
+刷新状态失败：	刷新状态失败：
+刷新站点文件	刷新站点文件
+刷新部署状态与记录	刷新部署状态与记录
+剩余	剩余
+剩余 	剩余 
+剩余 ${formatBytes(dev.diskFreeBytes)} / 共 ${formatBytes(dev.diskTotalBytes)}	剩余 ${formatBytes(dev.diskFreeBytes)} / 共 ${formatBytes(dev.diskTotalBytes)}
+副本	副本
+单 IP 并发连接上限需在 0–64 之间（0 表示不限）	单 IP 并发连接上限需在 0–64 之间（0 表示不限）
+单 IP 每 10 秒新连接上限需在 10–2000 之间	单 IP 每 10 秒新连接上限需在 10–2000 之间
+单 IP 每 10 秒请求上限需在 20–5000 之间	单 IP 每 10 秒请求上限需在 20–5000 之间
+单个文件超过 512 MB 上限，请改用“引用文件夹/文件”原地引用	单个文件超过 512 MB 上限，请改用“引用文件夹/文件”原地引用
+单文件下载上限需为 0–1048576 的整数（单位 MB，0 表示不限）	单文件下载上限需为 0–1048576 的整数（单位 MB，0 表示不限）
+单程传播时间 = (RTT最小 − 基线) ÷ 2 = (	单程传播时间 = (RTT最小 − 基线) ÷ 2 = (
+单程传播时间 = (RTT最小 − 基线) ÷ 2 = (${fmt(min, 3)} − ${fmt(cleanBase, 3)}) ÷ 2 = $oneWayText ms；	单程传播时间 = (RTT最小 − 基线) ÷ 2 = (${fmt(min, 3)} − ${fmt(cleanBase, 3)}) ÷ 2 = $oneWayText ms；
+单程传播时间与距离无法计算：没有收到目标回复。	单程传播时间与距离无法计算：没有收到目标回复。
+单连接限速	单连接限速
+单连接限速需在 0–1000000 KB/s 之间（0 表示不限）	单连接限速需在 0–1000000 KB/s 之间（0 表示不限）
+压缩包不存在	压缩包不存在
+压缩包内不存在该文件	压缩包内不存在该文件
+原地引用	原地引用
+原地引用 · 不占空间	原地引用 · 不占空间
+原地引用的授权已失效（原文件夹被移动/删除或系统撤销了权限）。站点当前无法访问，请删除后重新“引用文件夹/文件”，或改用复制导入。	原地引用的授权已失效（原文件夹被移动/删除或系统撤销了权限）。站点当前无法访问，请删除后重新“引用文件夹/文件”，或改用复制导入。
+原地引用的站点不占用应用空间，也不支持直接复制；请用“复制导入”从原文件夹再导入一份	原地引用的站点不占用应用空间，也不支持直接复制；请用“复制导入”从原文件夹再导入一份
+原地引用站点不占空间、无需复制；如需副本请用“发布文件/文件夹”的复制模式重新添加	原地引用站点不占空间、无需复制；如需副本请用“发布文件/文件夹”的复制模式重新添加
+原生加速库（C++）	原生加速库（C++）
+参数不合法	参数不合法
+参数不足	参数不足
+参数错误：	参数错误：
+参数错误：$e	参数错误：$e
+参数错误：不认识的选项「	参数错误：不认识的选项「
+参数错误：不认识的选项「$a」	参数错误：不认识的选项「$a」
+参数错误：端口号「	参数错误：端口号「
+参数错误：端口号「$v」不是数字	参数错误：端口号「$v」不是数字
+参数错误：端口号「${args[i]}」不是数字	参数错误：端口号「${args[i]}」不是数字
+参数错误：缺少端口号，例如 -p 8080	参数错误：缺少端口号，例如 -p 8080
+发布「	发布「
+发布「${site.title}」→ /${site.slug}/（${if (out.linked) 	发布「${site.title}」→ /${site.slug}/（${if (out.linked) 
+发布失败	发布失败
+发布文件	发布文件
+发送	发送
+发送 	发送 
+发送 ${r.sent}，接收 ${r.received}，${r.error ?: 	发送 ${r.sent}，接收 ${r.received}，${r.error ?: 
+发送 ${r.sent}，接收 ${r.received}，丢包 ${fmtPct(r.lossPct)}，平均 ${fmtMs(r.avgMs)} ms（最小 ${fmtMs(r.minMs)} / 最大 ${fmtMs(r.maxMs)}）	发送 ${r.sent}，接收 ${r.received}，丢包 ${fmtPct(r.lossPct)}，平均 ${fmtMs(r.avgMs)} ms（最小 ${fmtMs(r.minMs)} / 最大 ${fmtMs(r.maxMs)}）
+发送 ${result.sent}，接收 ${result.received}，平均 ${String.format(Locale.ROOT, 	发送 ${result.sent}，接收 ${result.received}，平均 ${String.format(Locale.ROOT, 
+口令=	口令=
+口令操作不合法	口令操作不合法
+另一个访问地址	另一个访问地址
+另一个访问地址 地址不合法：	另一个访问地址 地址不合法：
+另一个访问地址格式不正确：	另一个访问地址格式不正确：
+只保存在本机 App 私有目录，不会显示在日志或备份里	只保存在本机 App 私有目录，不会显示在日志或备份里
+只删除这条历史记录，部署平台上的项目和已经部署的网站不会被删除，公网链接仍然可以访问。	只删除这条历史记录，部署平台上的项目和已经部署的网站不会被删除，公网链接仍然可以访问。
+只扫描这台电脑本机正在监听的端口：没有底色的数字 = 空闲，橙色高亮 = 已被占用。	只扫描这台电脑本机正在监听的端口：没有底色的数字 = 空闲，橙色高亮 = 已被占用。
+只看被占用的端口	只看被占用的端口
+可以换个端口试试：LanPage-CMD.exe serve -p 8080	可以换个端口试试：LanPage-CMD.exe serve -p 8080
+可以直接引用电脑上的任意文件夹或文件（不复制，原文件改动实时生效），也可以为每个站点指定入口文件或文件列表模式。	可以直接引用电脑上的任意文件夹或文件（不复制，原文件改动实时生效），也可以为每个站点指定入口文件或文件列表模式。
+可用地址：	可用地址：
+同名文件已存在：	同名文件已存在：
+同名文件已存在：$name	同名文件已存在：$name
+同名文件或文件夹已存在	同名文件或文件夹已存在
+同意并继续	同意并继续
+同时启用 HTTPS（自签名证书）	同时启用 HTTPS（自签名证书）
+同时开启 HTTPS（自签名证书）	同时开启 HTTPS（自签名证书）
+同步文件失败：	同步文件失败：
+同步文件失败：${t.message ?: t.javaClass.simpleName}	同步文件失败：${t.message ?: t.javaClass.simpleName}
+同步站点文件失败：	同步站点文件失败：
+同步站点文件失败：${t.message ?: t.javaClass.simpleName}	同步站点文件失败：${t.message ?: t.javaClass.simpleName}
+名称	名称
+名称不合法：只能包含小写字母、数字和连字符，例如 my-site	名称不合法：只能包含小写字母、数字和连字符，例如 my-site
+后台	后台
+后台会话超时需在 15–720 分钟之间	后台会话超时需在 15–720 分钟之间
+后台保活启动失败，回到前台时共享仍然可用	后台保活启动失败，回到前台时共享仍然可用
+后台内核响应超时（	后台内核响应超时（
+后台内核已退出	后台内核已退出
+后台内核未启动	后台内核未启动
+后台内核进程已退出	后台内核进程已退出
+后台内核连接失败	后台内核连接失败
+后台初始化失败：	后台初始化失败：
+后台地址	后台地址
+后台审计 CSV	后台审计 CSV
+后台审计日志 JSON	后台审计日志 JSON
+后台密码	后台密码
+后台密码已自动复制到剪贴板。到登录页后，点一下“密码”输入框 → 长按 → 粘贴，再点登录即可（需要你手动粘贴，不会自动填充）。	后台密码已自动复制到剪贴板。到登录页后，点一下“密码”输入框 → 长按 → 粘贴，再点登录即可（需要你手动粘贴，不会自动填充）。
+后台密码已自动复制到剪贴板：登录时在密码框长按 → 粘贴即可	后台密码已自动复制到剪贴板：登录时在密码框长按 → 粘贴即可
+后台密码已重置：	后台密码已重置：
+后台密码已重置：$fresh	后台密码已重置：$fresh
+后台已请求停止服务，程序退出。	后台已请求停止服务，程序退出。
+后台操作审计记录已清空	后台操作审计记录已清空
+后台登录密码	后台登录密码
+后台登录恢复为仅密码	后台登录恢复为仅密码
+后台访问白名单	后台访问白名单
+后台账号	后台账号
+后台账号密码	后台账号密码
+后台账号密码已更新，旧登录已全部退出	后台账号密码已更新，旧登录已全部退出
+后台账号已更新，所有会话已退出	后台账号已更新，所有会话已退出
+否	否
+启动=	启动=
+启动=${checked.startupMode} HTTPS=${checked.httpsEnabled}:${checked.httpsPort} 跳转=${checked.httpsRedirect} 主题=${checked.portalTheme} 限速=${checked.globalRateLimit} 写限速=${checked.storeWriteLimit} 锁定=${checked.loginMaxFails}次/${checked.loginLockMinutes}分 会话=${checked.sessionTimeoutMinutes}分 点击劫持防护=${checked.frameProtect}	启动=${checked.startupMode} HTTPS=${checked.httpsEnabled}:${checked.httpsPort} 跳转=${checked.httpsRedirect} 主题=${checked.portalTheme} 限速=${checked.globalRateLimit} 写限速=${checked.storeWriteLimit} 锁定=${checked.loginMaxFails}次/${checked.loginLockMinutes}分 会话=${checked.sessionTimeoutMinutes}分 点击劫持防护=${checked.frameProtect}
+启动共享	启动共享
+启动共享后，用局域网里任意设备的浏览器打开后台地址，输入账号密码登录，就能管理站点路径、首页、访问端口、监听 IP、自动启动和后台账号密码，也能停止服务。	启动共享后，用局域网里任意设备的浏览器打开后台地址，输入账号密码登录，就能管理站点路径、首页、访问端口、监听 IP、自动启动和后台账号密码，也能停止服务。
+启动前可调整	启动前可调整
+启动前请确认这个 IP 是本机当前网卡地址；同一 Wi‑Fi 下其他设备输入该地址即可打开。	启动前请确认这个 IP 是本机当前网卡地址；同一 Wi‑Fi 下其他设备输入该地址即可打开。
+启动图形界面失败：	启动图形界面失败：
+启动图形界面失败：${t.message ?: t.javaClass.simpleName}\n\n可以改用命令行：LanPage-CMD.exe serve	启动图形界面失败：${t.message ?: t.javaClass.simpleName}\n\n可以改用命令行：LanPage-CMD.exe serve
+启动失败：	启动失败：
+启动失败：$err	启动失败：$err
+启动失败：$err\n\n可以在「设置」里换一个端口（例如 8080）。	启动失败：$err\n\n可以在「设置」里换一个端口（例如 8080）。
+启动失败：$reason（端口可能已被占用，换一个端口再试）	启动失败：$reason（端口可能已被占用，换一个端口再试）
+启动失败：${t.message ?: t.javaClass.simpleName}	启动失败：${t.message ?: t.javaClass.simpleName}
+启动局域网共享后，同一 Wi‑Fi 下的设备用浏览器打开上面的地址，输入账号密码即可进入管理后台。	启动局域网共享后，同一 Wi‑Fi 下的设备用浏览器打开上面的地址，输入账号密码即可进入管理后台。
+启动局域网服务、复制访问地址，或一键进入全部管理功能。	启动局域网服务、复制访问地址，或一键进入全部管理功能。
+启动方式不合法	启动方式不合法
+启动方式：先设置再启动\n	启动方式：先设置再启动\n
+启动时间	启动时间
+启动服务   LanPage-CMD.exe serve	启动服务   LanPage-CMD.exe serve
+启动服务后，同一 Wi-Fi 下打开 http://电脑IP/	启动服务后，同一 Wi-Fi 下打开 http://电脑IP/
+启用=	启用=
+启用=${cfg.enabled} 请求=${cfg.perIpRequestsPer10s}/10秒 连接=${cfg.perIpConnectionsPer10s}/10秒 总并发=${cfg.maxTotalConnections} 封禁=${cfg.banMinutes}分	启用=${cfg.enabled} 请求=${cfg.perIpRequestsPer10s}/10秒 连接=${cfg.perIpConnectionsPer10s}/10秒 总并发=${cfg.maxTotalConnections} 封禁=${cfg.banMinutes}分
+启用=${enabled}，上行=${uplinkMbps}Mbps，阈值=${thresholdMb}MB	启用=${enabled}，上行=${uplinkMbps}Mbps，阈值=${thresholdMb}MB
+响应头	响应头
+响应头 	响应头 
+响应头 $name 的值不合法或超过 200 个字符	响应头 $name 的值不合法或超过 200 个字符
+响应头 $name 重复	响应头 $name 重复
+响应头 ${name} 由系统管理，不能自定义	响应头 ${name} 由系统管理，不能自定义
+响应头名称不合法：	响应头名称不合法：
+响应头名称不合法：$name（仅限字母、数字和短横线）	响应头名称不合法：$name（仅限字母、数字和短横线）
+回复	回复
+因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤	因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤
+因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤ 	因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤ 
+因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤ $maxText）。	因此只能作为数量级参考，不能当作精确距离（光速上限：全部 RTT 都算传播时距离 ≤ $maxText）。
+固定开销基线需在 0–1000 ms 之间（通常 0 或本机回环 RTT）	固定开销基线需在 0–1000 ms 之间（通常 0 或本机回环 RTT）
+图片	图片
+在 App 内直接修改不需要输入旧密码；修改后所有已登录后台的设备会被退出，网页端改密码仍需再次验证当前密码。	在 App 内直接修改不需要输入旧密码；修改后所有已登录后台的设备会被退出，网页端改密码仍需再次验证当前密码。
+在后台保持局域网网页服务运行	在后台保持局域网网页服务运行
+在手机 / 其他电脑的浏览器打开（需与本机在同一 Wi-Fi / 局域网）：	在手机 / 其他电脑的浏览器打开（需与本机在同一 Wi-Fi / 局域网）：
+在浏览器打开后台	在浏览器打开后台
+在浏览器打开管理后台「设置」（访问控制 / DNS / 主题 / 备份等高级项）	在浏览器打开管理后台「设置」（访问控制 / DNS / 主题 / 备份等高级项）
+在线打包最多 2000 个文件、合计 4 GB；请改为逐个下载文件。	在线打包最多 2000 个文件、合计 4 GB；请改为逐个下载文件。
+地址不合法：	地址不合法：
+地址：	地址：
+基础设置	基础设置
+填写本机网卡 IP 后再启动；可在下方“监听 IP 地址”里查看可用地址。	填写本机网卡 IP 后再启动；可在下方“监听 IP 地址”里查看可用地址。
+处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自	处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自
+处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自 	处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自 
+处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自 $dst 的回复…」。\n	处理：本机内核已自动回复 ICMP Echo Reply（类型 0），对方设备应显示「来自 $dst 的回复…」。\n
+备份保存在应用私有目录 backups/ 下	备份保存在应用私有目录 backups/ 下
+备份写入失败	备份写入失败
+备份文件不存在	备份文件不存在
+复制全部	复制全部
+复制发布失败：	复制发布失败：
+复制发布失败：${t.message ?: t.javaClass.simpleName}	复制发布失败：${t.message ?: t.javaClass.simpleName}
+复制后台地址	复制后台地址
+复制后台密码失败：	复制后台密码失败：
+复制后台密码失败：${t.message ?: t.javaClass.simpleName}（可在后台卡片手动查看密码）	复制后台密码失败：${t.message ?: t.javaClass.simpleName}（可在后台卡片手动查看密码）
+复制失败	复制失败
+复制失败：	复制失败：
+复制失败：${t.message ?: t.javaClass.simpleName}	复制失败：${t.message ?: t.javaClass.simpleName}
+复制导入内容超过 1 GB 上限，请改用“引用文件夹/文件”原地引用	复制导入内容超过 1 GB 上限，请改用“引用文件夹/文件”原地引用
+复制导入文件	复制导入文件
+复制导入文件夹	复制导入文件夹
+复制导入文件夹…	复制导入文件夹…
+复制导入（会占用应用存储空间，适合少量文件或需要独立保存的内容）	复制导入（会占用应用存储空间，适合少量文件或需要独立保存的内容）
+复制文件失败：	复制文件失败：
+复制文件失败：${t.message ?: t.javaClass.simpleName}	复制文件失败：${t.message ?: t.javaClass.simpleName}
+复制站点	复制站点
+复制结果	复制结果
+复制账号密码	复制账号密码
+复制选中站点链接	复制选中站点链接
+外部跳转地址需以 http:// 或 https:// 开头，不超过 300 个字符且不能有空格	外部跳转地址需以 http:// 或 https:// 开头，不超过 300 个字符且不能有空格
+大文件阈值需为 1–102400 MB	大文件阈值需为 1–102400 MB
+失败：	失败：
+失败：$err	失败：$err
+失败：$error	失败：$error
+失败：${error ?:	失败：${error ?:
+失败：${error ?: 	失败：${error ?: 
+失败：${outcome.error}	失败：${outcome.error}
+始终显示文件列表	始终显示文件列表
+姓名	姓名
+字节	字节
+字节\n	字节\n
+字节（含 IP/ICMP 头）；最小	字节（含 IP/ICMP 头）；最小
+字节）	字节）
+安全提示	安全提示
+安装根证书到本机	安装根证书到本机
+完整功能区	完整功能区
+完整地址：/	完整地址：/
+完整地址：/$current/	完整地址：/$current/
+完整地址：/${site.slug}/	完整地址：/${site.slug}/
+定时停止服务	定时停止服务
+实际监听	实际监听
+密码	密码
+密码不正确（该 IP 已连续输错	密码不正确（该 IP 已连续输错
+密码不正确（该 IP 已连续输错 	密码不正确（该 IP 已连续输错 
+密码不正确（该 IP 已连续输错 $failCount 次，还可尝试 $remaining 次）	密码不正确（该 IP 已连续输错 $failCount 次，还可尝试 $remaining 次）
+密码不正确，请重新输入	密码不正确，请重新输入
+密码已复制到剪贴板，粘贴（Ctrl+V）即可	密码已复制到剪贴板，粘贴（Ctrl+V）即可
+密码已复制，已打开管理后台——请手动粘贴密码登录	密码已复制，已打开管理后台——请手动粘贴密码登录
+密码已复制；请先启动服务	密码已复制；请先启动服务
+密码正确，已解锁进入站点	密码正确，已解锁进入站点
+密码错误	密码错误
+密码需为 4–32 位可见字符，且不能包含空格	密码需为 4–32 位可见字符，且不能包含空格
+密码：	密码：
+导入 ZIP 压缩包	导入 ZIP 压缩包
+导入 ZIP 失败	导入 ZIP 失败
+导入 ZIP 失败：${e.message ?:	导入 ZIP 失败：${e.message ?:
+导入 ZIP 失败：${e.message ?: 	导入 ZIP 失败：${e.message ?: 
+导入内容格式不正确	导入内容格式不正确
+导入内置示例	导入内置示例
+导入失败	导入失败
+导入失败：	导入失败：
+导入失败：${err ?:	导入失败：${err ?:
+导入失败：${err ?: 	导入失败：${err ?: 
+导入失败：${t.message ?: t.javaClass.simpleName}	导入失败：${t.message ?: t.javaClass.simpleName}
+导入本地数据	导入本地数据
+导入示例站点	导入示例站点
+导入示例站点失败	导入示例站点失败
+导入示例站点失败：${e.message ?:	导入示例站点失败：${e.message ?:
+导入示例站点失败：${e.message ?: 	导入示例站点失败：${e.message ?: 
+导入示例聊天室失败	导入示例聊天室失败
+导入示例聊天室（含聊天记录与用户存储）	导入示例聊天室（含聊天记录与用户存储）
+导入聊天室示例失败：	导入聊天室示例失败：
+导入聊天室示例失败：${e.message ?:	导入聊天室示例失败：${e.message ?:
+导入聊天室示例失败：${e.message ?: 	导入聊天室示例失败：${e.message ?: 
+导入聊天室示例失败：${t.message ?: t.javaClass.simpleName}	导入聊天室示例失败：${t.message ?: t.javaClass.simpleName}
+导出数据	导出数据
+封禁	封禁
+封禁 	封禁 
+封禁 $min 分钟（${reason.take(80)}）	封禁 $min 分钟（${reason.take(80)}）
+封禁 ${cfg.banMinutes} 分钟（$banReason）	封禁 ${cfg.banMinutes} 分钟（$banReason）
+封禁=	封禁=
+封禁时长需在 1–1440 分钟之间	封禁时长需在 1–1440 分钟之间
+将把站点「	将把站点「
+将把站点「${site.title}」（/${site.slug}/）的全部网页文件上传到 GitHub Pages，并生成任何人都能访问的公网链接（https://用户名.github.io/仓库名/）。\n当前账号：@${acct.login}	将把站点「${site.title}」（/${site.slug}/）的全部网页文件上传到 GitHub Pages，并生成任何人都能访问的公网链接（https://用户名.github.io/仓库名/）。\n当前账号：@${acct.login}
+将把站点「${site.title}」（/${site.slug}/）的全部网页文件以 Direct Upload 方式上传到 Cloudflare Pages，并生成任何人都能访问的公网链接（https://项目名.pages.dev/）。\n当前账号：${acct.login}	将把站点「${site.title}」（/${site.slug}/）的全部网页文件以 Direct Upload 方式上传到 Cloudflare Pages，并生成任何人都能访问的公网链接（https://项目名.pages.dev/）。\n当前账号：${acct.login}
+将把站点「${site.title}」（/${site.slug}/）的全部网页文件直接上传到 Netlify，并生成任何人都能访问的公网链接（https://站点名.netlify.app/）。\n当前账号：${acct.login}	将把站点「${site.title}」（/${site.slug}/）的全部网页文件直接上传到 Netlify，并生成任何人都能访问的公网链接（https://站点名.netlify.app/）。\n当前账号：${acct.login}
+尚未导入	尚未导入
+尚未开始构建，请稍后再试	尚未开始构建，请稍后再试
+尚未生成 HTTPS 根证书	尚未生成 HTTPS 根证书
+尚未返回发布状态，请稍后再试	尚未返回发布状态，请稍后再试
+尝试次数过多，已临时锁定	尝试次数过多，已临时锁定
+尝试次数过多，已临时锁定 	尝试次数过多，已临时锁定 
+尝试次数过多，已临时锁定 ${lockedSecs} 秒	尝试次数过多，已临时锁定 ${lockedSecs} 秒
+尝试次数过多，请	尝试次数过多，请
+尝试次数过多，请 	尝试次数过多，请 
+尝试次数过多，请 $lockedSecs 秒后再试	尝试次数过多，请 $lockedSecs 秒后再试
+尝试次数过多，请 $secs 秒后再试	尝试次数过多，请 $secs 秒后再试
+尝试次数过多，请 ${lockMs / 1000} 秒后再试	尝试次数过多，请 ${lockMs / 1000} 秒后再试
+局域网	局域网
+局域网共享	局域网共享
+局域网测距	局域网测距
+局域网链接只能在同一个 Wi‑Fi 下打开；连接任一公网部署平台后，可把站点一键上传成公开网站，得到 https://… 公网链接（GitHub Pages / Cloudflare Pages / Netlify），任何人在公网都能访问。	局域网链接只能在同一个 Wi‑Fi 下打开；连接任一公网部署平台后，可把站点一键上传成公开网站，得到 https://… 公网链接（GitHub Pages / Cloudflare Pages / Netlify），任何人在公网都能访问。
+局域网静态网站 · 桌面控制台	局域网静态网站 · 桌面控制台
+局域网静态网站 · 桌面控制台    	局域网静态网站 · 桌面控制台    
+局域网静态网站 · 桌面控制台    ${platformLabel()} v${DesktopBackend.APP_VERSION}    ·    与手机版同一套后台	局域网静态网站 · 桌面控制台    ${platformLabel()} v${DesktopBackend.APP_VERSION}    ·    与手机版同一套后台
+已上传，Cloudflare Pages 正在发布（通常几秒到 1 分钟生效）	已上传，Cloudflare Pages 正在发布（通常几秒到 1 分钟生效）
+已上传，Netlify 正在发布（通常几秒到 1 分钟生效）	已上传，Netlify 正在发布（通常几秒到 1 分钟生效）
+已上线	已上线
+已上线，公网可访问	已上线，公网可访问
+已临时限制访问	已临时限制访问
+已从 ZIP 导入：/	已从 ZIP 导入：/
+已从 ZIP 导入：/${site.slug}/	已从 ZIP 导入：/${site.slug}/
+已从「网站」目录同步	已从「网站」目录同步
+已从「网站」目录同步 	已从「网站」目录同步 
+已从「网站」目录同步 $synced 个站点	已从「网站」目录同步 $synced 个站点
+已保存	已保存
+已保存，启动服务后生效	已保存，启动服务后生效
+已保存，服务将按新设置自动重启…	已保存，服务将按新设置自动重启…
+已停止共享	已停止共享
+已停止局域网共享	已停止局域网共享
+已停止轻页服务（PID	已停止轻页服务（PID
+已关闭（访问者可读取 .git、.env 等文件）	已关闭（访问者可读取 .git、.env 等文件）
+已关闭：其他设备可以正常 Ping 本机。	已关闭：其他设备可以正常 Ping 本机。
+已写入：${File(dataDir(),	已写入：${File(dataDir(),
+已创建 Netlify 站点	已创建 Netlify 站点
+已创建 Pages 项目	已创建 Pages 项目
+已创建公开仓库	已创建公开仓库
+已创建站点「	已创建站点「
+已创建站点「${site.title}」	已创建站点「${site.title}」
+已删除站点：	已删除站点：
+已删除站点：${s.title}（/${s.slug}/）	已删除站点：${s.title}（/${s.slug}/）
+已删除站点：/	已删除站点：/
+已删除站点：/${site.slug}/	已删除站点：/${site.slug}/
+已删除部署记录	已删除部署记录
+已删除：	已删除：
+已删除：${s.title}	已删除：${s.title}
+已刷新	已刷新
+已刷新站点文件信息	已刷新站点文件信息
+已加载，MIME 识别与路径校验走原生实现	已加载，MIME 识别与路径校验走原生实现
+已发布 	已发布 
+已发布 {s.Sites.Count} 个站点（原地引用 {s.Sites.Count(x => x.IsDirect)} 个，复制导入 {s.Sites.Count(x => !x.IsDirect)} 个）	已发布 {s.Sites.Count} 个站点（原地引用 {s.Sites.Count(x => x.IsDirect)} 个，复制导入 {s.Sites.Count(x => !x.IsDirect)} 个）
+已发现	已发现
+已发现 	已发现 
+已取消管理员授权，系统防火墙规则未修改	已取消管理员授权，系统防火墙规则未修改
+已启动局域网共享	已启动局域网共享
+已启动（图形界面）。数据目录：	已启动（图形界面）。数据目录：
+已复制	已复制
+已复制后台密码并打开管理后台：	已复制后台密码并打开管理后台：
+已复制后台密码并打开管理后台：$url	已复制后台密码并打开管理后台：$url
+已复制后台密码（服务未启动，未打开管理后台）	已复制后台密码（服务未启动，未打开管理后台）
+已复制导入	已复制导入
+已复制：	已复制：
+已复制：$portal	已复制：$portal
+已复制：${siteUrlFor(s)}	已复制：${siteUrlFor(s)}
+已导入	已导入
+已导入 	已导入 
+已导入 / 同步站点：	已导入 / 同步站点：
+已导入 / 同步站点：${site.title} → /${site.slug}/（来源：${folder.absolutePath}）	已导入 / 同步站点：${site.title} → /${site.slug}/（来源：${folder.absolutePath}）
+已导入示例站点：/	已导入示例站点：/
+已导入示例站点：/${site.slug}/	已导入示例站点：/${site.slug}/
+已导入示例聊天室：/	已导入示例聊天室：/
+已导入示例聊天室：/${site.slug}/（已开启本地数据接口）	已导入示例聊天室：/${site.slug}/（已开启本地数据接口）
+已导入站点	已导入站点
+已导入站点     （还没有站点：把一个含 index.html 的网站文件夹放进上面的「网站」文件夹，再重启本程序）	已导入站点     （还没有站点：把一个含 index.html 的网站文件夹放进上面的「网站」文件夹，再重启本程序）
+已导入站点：	已导入站点：
+已导入：	已导入：
+已导入：${site.title} → /${site.slug}/	已导入：${site.title} → /${site.slug}/
+已开启 HTTP → HTTPS 自动跳转（/ca.crt 与 /trust 除外）。\n	已开启 HTTP → HTTPS 自动跳转（/ca.crt 与 /trust 除外）。\n
+已开启，启动后生效（端口	已开启，启动后生效（端口
+已开启，启动后生效（端口 	已开启，启动后生效（端口 
+已开启，启动后生效（端口 ${snap.httpsPort}）	已开启，启动后生效（端口 ${snap.httpsPort}）
+已开启，登录后台需要动态验证码	已开启，登录后台需要动态验证码
+已开启：其他设备 Ping 本机会被 Windows 防火墙直接丢弃，不会回复（对方会显示请求超时）。	已开启：其他设备 Ping 本机会被 Windows 防火墙直接丢弃，不会回复（对方会显示请求超时）。
+已引用	已引用
+已引用 	已引用 
+已引用站点「	已引用站点「
+已引用站点「${site.title}」	已引用站点「${site.title}」
+已弹出管理员授权（UAC）提示，请点击「是」允许监听入站 ICMP；授权后会自动开始监听（无需重启程序）。	已弹出管理员授权（UAC）提示，请点击「是」允许监听入站 ICMP；授权后会自动开始监听（无需重启程序）。
+已扫描	已扫描
+已扫描「网站」目录：新增 / 更新	已扫描「网站」目录：新增 / 更新
+已扫描「网站」目录：新增 / 更新 	已扫描「网站」目录：新增 / 更新 
+已扫描「网站」目录：新增 / 更新 $n 个站点	已扫描「网站」目录：新增 / 更新 $n 个站点
+已拦截 .git / .env / 私钥等敏感文件	已拦截 .git / .env / 私钥等敏感文件
+已按新设置重启完成	已按新设置重启完成
+已接收 = 0	已接收 = 0
+已推送，Pages 构建中（首次通常 1–3 分钟生效）	已推送，Pages 构建中（首次通常 1–3 分钟生效）
+已撤销	已撤销
+已收到请求：	已收到请求：
+已收到请求：$packets 个；序号 seq：$seqRange\n	已收到请求：$packets 个；序号 seq：$seqRange\n
+已断开	已断开
+已断开 	已断开 
+已断开 $label 账号	已断开 $label 账号
+已断开 ${DeployProviders.label(pv)}	已断开 ${DeployProviders.label(pv)}
+已断开 ${DeployProviders.label(pv)} 账号	已断开 ${DeployProviders.label(pv)} 账号
+已更新 Netlify 站点	已更新 Netlify 站点
+已更新 Pages 项目	已更新 Pages 项目
+已更新仓库	已更新仓库
+已更新站点：/	已更新站点：/
+已更新站点：/$slug/	已更新站点：/$slug/
+已注销	已注销
+已注销 	已注销 
+已注销 $removed 个其他设备上的会话	已注销 $removed 个其他设备上的会话
+已清空	已清空
+已清空 	已清空 
+已清空 $before 条输入密码 / 解锁记录	已清空 $before 条输入密码 / 解锁记录
+已清空 Ping 测试与入站 ping 记录	已清空 Ping 测试与入站 ping 记录
+已清空最近拦截事件（统计计数保留）	已清空最近拦截事件（统计计数保留）
+已清除本机保存的	已清除本机保存的
+已清除本机保存的 	已清除本机保存的 
+已清除本机保存的 $label 令牌	已清除本机保存的 $label 令牌
+已清除本机保存的 GitHub 令牌	已清除本机保存的 GitHub 令牌
+已清零访问计数、每日趋势、24 小时热力与热门文件排行（保留访客名单 / 黑名单 / 通行券 / 站点数据）	已清零访问计数、每日趋势、24 小时热力与热门文件排行（保留访客名单 / 黑名单 / 通行券 / 站点数据）
+已生成新的 TOTP 密钥（尚未启用）	已生成新的 TOTP 密钥（尚未启用）
+已生成新的本地证书	已生成新的本地证书
+已生效	已生效
+已用尽	已用尽
+已经在最前面了	已经在最前面了
+已经在最后面了	已经在最后面了
+已自动启动局域网共享	已自动启动局域网共享
+已被其他站点使用	已被其他站点使用
+已被其他站点使用（每个地址只能给一个站点）	已被其他站点使用（每个地址只能给一个站点）
+已被占用（鼠标悬停可看协议和监听地址）	已被占用（鼠标悬停可看协议和监听地址）
+已设为开启，但系统防火墙规则还没生效：打开下方开关并在管理员弹窗点「是」即可。	已设为开启，但系统防火墙规则还没生效：打开下方开关并在管理员弹窗点「是」即可。
+已设为：仅手动启动	已设为：仅手动启动
+已设为：打开应用时先确认设置再启动	已设为：打开应用时先确认设置再启动
+已设为：打开应用时自动启动共享	已设为：打开应用时自动启动共享
+已达上限（	已达上限（
+已过期	已过期
+已连接 	已连接 
+已连接 $connectedCount/${DeployProviders.ALL.size}	已连接 $connectedCount/${DeployProviders.ALL.size}
+已连接 $label 账号	已连接 $label 账号
+已连接 $label：${acct.login}$namePart$detailPart	已连接 $label：${acct.login}$namePart$detailPart
+已连接 ${DeployProviders.label(pv)}	已连接 ${DeployProviders.label(pv)}
+已连接 @	已连接 @
+已连接 Cloudflare 账号	已连接 Cloudflare 账号
+已连接 GitHub 账号 @	已连接 GitHub 账号 @
+已连接 Netlify 账号	已连接 Netlify 账号
+已连接 Netlify 账号 	已连接 Netlify 账号 
+已连接 Netlify 账号 $login	已连接 Netlify 账号 $login
+已连接 ·	已连接 ·
+已重置管理后台密码：	已重置管理后台密码：
+已重置管理后台密码：账号	已重置管理后台密码：账号
+已重置管理后台密码：账号 	已重置管理后台密码：账号 
+已重置管理后台密码：账号 ${c.user} / 密码 $pass	已重置管理后台密码：账号 ${c.user} / 密码 $pass
+常用设置（保存后：服务在运行会自动按新设置重启；未运行则下次启动生效）	常用设置（保存后：服务在运行会自动按新设置重启；未运行则下次启动生效）
+常见漏洞扫描	常见漏洞扫描
+并发线程数需在 4–32 之间	并发线程数需在 4–32 之间
+序号	序号
+序号 	序号 
+序号 $firstSeq	序号 $firstSeq
+序号 $firstSeq–$lastSeq	序号 $firstSeq–$lastSeq
+应用内打开后台（自动复制密码）	应用内打开后台（自动复制密码）
+应用并重启 →	应用并重启 →
+开启 GitHub Pages …	开启 GitHub Pages …
+开启 GitHub Pages 失败（	开启 GitHub Pages 失败（
+开启 GitHub Pages 失败（${r.code}）	开启 GitHub Pages 失败（${r.code}）
+开启 GitHub Pages 失败（${r2.code}）	开启 GitHub Pages 失败（${r2.code}）
+开启 NAS 模式	开启 NAS 模式
+开启两步验证	开启两步验证
+开启提取码访问前，请至少添加一条启用的提取码	开启提取码访问前，请至少添加一条启用的提取码
+开启，UDP 端口	开启，UDP 端口
+开启，UDP 端口 	开启，UDP 端口 
+开启，UDP 端口 $port，上游 ${ups.joinToString(	开启，UDP 端口 $port，上游 ${ups.joinToString(
+开启：阻止其他设备 Ping 本机	开启：阻止其他设备 Ping 本机
+开始扫描	开始扫描
+开始部署	开始部署
+开始部署：	开始部署：
+开始部署：${site.title} → ${DeployProviders.label(pv)}${if (target.isNotBlank()) 	开始部署：${site.title} → ${DeployProviders.label(pv)}${if (target.isNotBlank()) 
+开放时段的开始和结束时间不能相同（全天开放请都留空）	开放时段的开始和结束时间不能相同（全天开放请都留空）
+开放时段需同时填写开始和结束时间，格式 HH:mm（如 08:00 与 23:00）	开放时段需同时填写开始和结束时间，格式 HH:mm（如 08:00 与 23:00）
+开放，现在不在开放时段，请稍后再访问。	开放，现在不在开放时段，请稍后再访问。
+引用文件…	引用文件…
+引用文件失败	引用文件失败
+引用文件夹…	引用文件夹…
+引用文件夹失败	引用文件夹失败
+当前不在开放时间	当前不在开放时间
+当前不是 root，且系统没有 pkexec（polkit）可用来弹出授权框。请用命令行运行：sudo ./lanpage serve（Linux）或 sudo ./lanpage-gui；也可安装 tcpdump 并授予它 CAP_NET_RAW。	当前不是 root，且系统没有 pkexec（polkit）可用来弹出授权框。请用命令行运行：sudo ./lanpage serve（Linux）或 sudo ./lanpage-gui；也可安装 tcpdump 并授予它 CAP_NET_RAW。
+当前不是以管理员身份运行，无法监听别人 ping 本机。请点击「以管理员权限启用监听」并在系统弹出的 UAC 提示中点「是」（无需重启整个程序）。	当前不是以管理员身份运行，无法监听别人 ping 本机。请点击「以管理员权限启用监听」并在系统弹出的 UAC 提示中点「是」（无需重启整个程序）。
+当前不是局域网地址，其他设备无法扫码访问	当前不是局域网地址，其他设备无法扫码访问
+当前仅监听本机 127.0.0.1，只有这台手机能打开后台；要给别人用，请把监听 IP 改成“自动”。	当前仅监听本机 127.0.0.1，只有这台手机能打开后台；要给别人用，请把监听 IP 改成“自动”。
+当前客户端被禁止访问	当前客户端被禁止访问
+当前密码不正确，无法修改账号或密码	当前密码不正确，无法修改账号或密码
+当前密码验证失败	当前密码验证失败
+当前服务程序：	当前服务程序：
+当前未检测到局域网网卡 IP，请先连接 Wi‑Fi	当前未检测到局域网网卡 IP，请先连接 Wi‑Fi
+当前未检测到局域网网卡 IP，请先连接网络	当前未检测到局域网网卡 IP，请先连接网络
+当前未监听（可能处于仅后台管理状态）	当前未监听（可能处于仅后台管理状态）
+当前未连接	当前未连接
+当前没有检测到局域网网卡 IP。请先连接 Wi‑Fi 或开启热点后再试。	当前没有检测到局域网网卡 IP。请先连接 Wi‑Fi 或开启热点后再试。
+当前环境不支持 NAS 模式	当前环境不支持 NAS 模式
+当前环境不支持从本机路径发布；手机端请在 App 内用「引用文件夹/文件」或「复制导入」。	当前环境不支持从本机路径发布；手机端请在 App 内用「引用文件夹/文件」或「复制导入」。
+当前环境不支持复制站点	当前环境不支持复制站点
+当前环境不支持多账号管理	当前环境不支持多账号管理
+当前环境不支持导入内置示例站点	当前环境不支持导入内置示例站点
+当前环境不支持恢复默认设置	当前环境不支持恢复默认设置
+当前环境不支持批量操作	当前环境不支持批量操作
+当前环境不支持本地 DNS 设置	当前环境不支持本地 DNS 设置
+当前环境不支持本地 HTTPS 证书管理	当前环境不支持本地 HTTPS 证书管理
+当前环境不支持站点高级设置	当前环境不支持站点高级设置
+当前环境不支持调整下载排队设置	当前环境不支持调整下载排队设置
+当前环境不支持调整站点顺序	当前环境不支持调整站点顺序
+当前环境不支持防火墙设置	当前环境不支持防火墙设置
+当前环境不支持高级设置	当前环境不支持高级设置
+当前设置（	当前设置（
+当前账号：	当前账号：
+微信	微信
+快捷指令：回车=重新显示地址  o=打开后台  w=打开门户  p=显示密码  r=重启服务  q=退出	快捷指令：回车=重新显示地址  o=打开后台  w=打开门户  p=显示密码  r=重启服务  q=退出
+快捷方式文件内容无效：	快捷方式文件内容无效：
+快捷方式文件内容无效：${child.absolutePath}	快捷方式文件内容无效：${child.absolutePath}
+怎么用：	怎么用：
+总访问次数上限需为 0–1000000000 的整数（0 表示不限）	总访问次数上限需为 0–1000000000 的整数（0 表示不限）
+恢复默认高级设置	恢复默认高级设置
+恶意 IP 封禁时长需在 1–1440 分钟之间	恶意 IP 封禁时长需在 1–1440 分钟之间
+恶意扫描：	恶意扫描：
+恶意扫描：$attack	恶意扫描：$attack
+成功	成功
+成功 	成功 
+成功 $added 条，跳过 $skipped 条	成功 $added 条，跳过 $skipped 条
+我的站点	我的站点
+或执行：add <文件夹>	或执行：add <文件夹>
+所有网卡（0.0.0.0，推荐）	所有网卡（0.0.0.0，推荐）
+所有设备可访问	所有设备可访问
+所选站点不存在或已被删除	所选站点不存在或已被删除
+所选网卡当前不可用，请在“监听 IP 地址”里重新选择（推荐“自动”）	所选网卡当前不可用，请在“监听 IP 地址”里重新选择（推荐“自动”）
+所选网卡当前不可用，请重新选择监听 IP（推荐“自动”）	所选网卡当前不可用，请重新选择监听 IP（推荐“自动”）
+手动临时封禁	手动临时封禁
+手动填写路径…	手动填写路径…
+手动指定	手动指定
+手动指定 	手动指定 
+手动指定 $manual	手动指定 $manual
+手动指定 IP…	手动指定 IP…
+手机上的局域网小站 · 只读静态文件	手机上的局域网小站 · 只读静态文件
+手机可用存储空间不足（剩余约	手机可用存储空间不足（剩余约
+手机可用存储空间不足（剩余约 	手机可用存储空间不足（剩余约 
+手机可用存储空间不足（剩余约 ${freeBytes / (1024 * 1024)} MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。	手机可用存储空间不足（剩余约 ${freeBytes / (1024 * 1024)} MB）。复制导入需要额外空间，建议改用“引用文件夹/文件”，不会复制文件、不占空间。
+打开 Cloudflare 创建令牌（需已登录 / 注册）	打开 Cloudflare 创建令牌（需已登录 / 注册）
+打开 GitHub 生成令牌（需已登录 / 注册）	打开 GitHub 生成令牌（需已登录 / 注册）
+打开 Netlify 生成令牌（需已登录 / 注册）	打开 Netlify 生成令牌（需已登录 / 注册）
+打开「网站」文件夹	打开「网站」文件夹
+打开令牌生成页	打开令牌生成页
+打开受保护站点，显示密码输入页	打开受保护站点，显示密码输入页
+打开密码页	打开密码页
+打开应用时	打开应用时
+打开提取页	打开提取页
+打开提取页，等待输入提取码	打开提取页，等待输入提取码
+打开日志文件（lanpage-gui.log）	打开日志文件（lanpage-gui.log）
+打开测速页	打开测速页
+打开站点	打开站点
+打开站点：	打开站点：
+打开站点：${s.title} → $url	打开站点：${s.title} → $url
+打开选中站点	打开选中站点
+打开门户首页	打开门户首页
+打开页面不存在或不是具体文件：	打开页面不存在或不是具体文件：
+打开页面不存在或不是具体文件：$landing（留空表示站点首页）	打开页面不存在或不是具体文件：$landing（留空表示站点首页）
+打开页面路径不合法	打开页面路径不合法
+托盘图标注册失败，稍后会自动重试	托盘图标注册失败，稍后会自动重试
+扫描「网站」目录	扫描「网站」目录
+扫描完成：新增或更新 	扫描完成：新增或更新 
+扫描完成：新增或更新 {n} 个站点	扫描完成：新增或更新 {n} 个站点
+扫码打开站点门户	扫码打开站点门户
+批量导入访客	批量导入访客
+批量操作不合法	批量操作不合法
+批量操作站点	批量操作站点
+找不到主机	找不到主机
+找不到后台内核 app\\lanpage.jar	找不到后台内核 app\\lanpage.jar
+拒绝	拒绝
+拦截	拦截
+指定 IP（仅「仅指定 IP」时使用）	指定 IP（仅「仅指定 IP」时使用）
+指定入口：	指定入口：
+指定网卡：	指定网卡：
+指定网卡：${i.name}（${i.ip}）	指定网卡：${i.name}（${i.ip}）
+按 Ctrl+C 停止服务。	按 Ctrl+C 停止服务。
+按公式估算约	按公式估算约
+按公式估算约 	按公式估算约 
+按公式估算约 $distText，但由抖动折算的误差约 ±$errText；RTT 还包含网卡/协议栈/Wi-Fi 排队开销，	按公式估算约 $distText，但由抖动折算的误差约 ±$errText；RTT 还包含网卡/协议栈/Wi-Fi 排队开销，
+按回车键退出…	按回车键退出…
+按步骤安装。注意必须装进「CA 证书」分类，不能装成「VPN 和应用」，装完要把浏览器彻底关掉重开；\n	按步骤安装。注意必须装进「CA 证书」分类，不能装成「VPN 和应用」，装完要把浏览器彻底关掉重开；\n
+按钮文字最多	按钮文字最多
+按钮文字最多 	按钮文字最多 
+按钮文字最多 ${ExtractCodesRules.MAX_BUTTON_LEN} 个字符，且不能换行	按钮文字最多 ${ExtractCodesRules.MAX_BUTTON_LEN} 个字符，且不能换行
+排队中	排队中
+排队中，马上开始构建	排队中，马上开始构建
+接口不存在	接口不存在
+接口不存在，用法：/api/store/<站点路径>/<集合名>	接口不存在，用法：/api/store/<站点路径>/<集合名>
+提交说明	提交说明
+提取成功	提取成功
+提取文件	提取文件
+提取码=	提取码=
+提取码「	提取码「
+提取码「${ec.code}」对应的文件或文件夹不存在：${ec.target}	提取码「${ec.code}」对应的文件或文件夹不存在：${ec.target}
+提取码不正确（该 IP 已连续输错	提取码不正确（该 IP 已连续输错
+提取码不正确（该 IP 已连续输错 	提取码不正确（该 IP 已连续输错 
+提取码不正确（该 IP 已连续输错 $failCount 次，还可尝试 $remaining 次）	提取码不正确（该 IP 已连续输错 $failCount 次，还可尝试 $remaining 次）
+提取码不正确，请重新输入	提取码不正确，请重新输入
+提取码正确：	提取码正确：
+提取码错误	提取码错误
+提取页主标题最多	提取页主标题最多
+提取页主标题最多 	提取页主标题最多 
+提取页主标题最多 ${ExtractCodesRules.MAX_HEADING_LEN} 个字符，且不能换行	提取页主标题最多 ${ExtractCodesRules.MAX_HEADING_LEN} 个字符，且不能换行
+提取页浏览器标题最多	提取页浏览器标题最多
+提取页浏览器标题最多 	提取页浏览器标题最多 
+提取页浏览器标题最多 ${ExtractCodesRules.MAX_TITLE_LEN} 个字符，且不能换行	提取页浏览器标题最多 ${ExtractCodesRules.MAX_TITLE_LEN} 个字符，且不能换行
+提取页说明最多	提取页说明最多
+提取页说明最多 	提取页说明最多 
+提取页说明最多 ${ExtractCodesRules.MAX_MESSAGE_LEN} 个字符	提取页说明最多 ${ExtractCodesRules.MAX_MESSAGE_LEN} 个字符
+提示：${if (running)	提示：${if (running)
+提示：隐藏文件（.git、.env 等）和密钥文件会自动跳过；单文件最大 20MB，总计最大 45MB。上传完成后通常几秒到 1 分钟生效。	提示：隐藏文件（.git、.env 等）和密钥文件会自动跳过；单文件最大 20MB，总计最大 45MB。上传完成后通常几秒到 1 分钟生效。
+提示：隐藏文件（.git、.env 等）和密钥文件会自动跳过；单文件最大 20MB，总计最大 45MB。首次部署后通常 1–3 分钟生效。	提示：隐藏文件（.git、.env 等）和密钥文件会自动跳过；单文件最大 20MB，总计最大 45MB。首次部署后通常 1–3 分钟生效。
+撤销一次性表单链接	撤销一次性表单链接
+撤销通行券	撤销通行券
+操作人	操作人
+操作人 	操作人 
+操作人 $curUser · 目标 $target · $summary	操作人 $curUser · 目标 $target · $summary
+操作出错：	操作出错：
+操作出错：${t.message ?: t.javaClass.simpleName}	操作出错：${t.message ?: t.javaClass.simpleName}
+操作失败	操作失败
+支持 22 种语言 · 22 languages	支持 22 种语言 · 22 languages
+支持直接“引用文件夹/文件”（不复制、不占空间，几十 GB 也能用），也支持“复制导入”。每次加入都会成为一个独立站点，自动分配 /home/、/game/ 这样的路径；HTML 优先作为首页，带图片、CSS、JS 的网页建议引用整个文件夹。	支持直接“引用文件夹/文件”（不复制、不占空间，几十 GB 也能用），也支持“复制导入”。每次加入都会成为一个独立站点，自动分配 /home/、/game/ 这样的路径；HTML 优先作为首页，带图片、CSS、JS 的网页建议引用整个文件夹。
+收到来自	收到来自
+收到来自 	收到来自 
+收到来自 $src 的 ICMP Echo Request（对方正在 ping 本机）\n	收到来自 $src 的 ICMP Echo Request（对方正在 ping 本机）\n
+收起复制导入	收起复制导入
+改用复制导入（会占用应用空间）	改用复制导入（会占用应用空间）
+敏感文件防护	敏感文件防护
+敏感路径扫描（	敏感路径扫描（
+敏感路径扫描（$p）	敏感路径扫描（$p）
+数据接口写入上限需在 0–600 之间（0 表示不限）	数据接口写入上限需在 0–600 之间（0 表示不限）
+数据目录	数据目录
+数据目录：	数据目录：
+数据：	数据：
+整个站点	整个站点
+文件	文件
+文件${index + 1}	文件${index + 1}
+文件「	文件「
+文件「${f.rel}」超过单个文件上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}	文件「${f.rel}」超过单个文件上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}
+文件「${tooBig.rel}」大小 ${formatBytes(tooBig.size)} 超过单个文件上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}	文件「${tooBig.rel}」大小 ${formatBytes(tooBig.size)} 超过单个文件上限 ${formatBytes(DeployLimits.MAX_SINGLE_BYTES)}
+文件不存在	文件不存在
+文件不存在：	文件不存在：
+文件不存在：${file.absolutePath}	文件不存在：${file.absolutePath}
+文件分享	文件分享
+文件列表	文件列表
+文件名不可导入	文件名不可导入
+文件名不合法	文件名不合法
+文件名不合法（不能包含斜杠或 ..）	文件名不合法（不能包含斜杠或 ..）
+文件夹	文件夹
+文件夹不存在：	文件夹不存在：
+文件夹不存在：${folder.absolutePath}	文件夹不存在：${folder.absolutePath}
+文件夹名不合法	文件夹名不合法
+文件夹层级过深，已跳过：	文件夹层级过深，已跳过：
+文件夹层级过深，已跳过：$prefix	文件夹层级过深，已跳过：$prefix
+文件夹授权未生效	文件夹授权未生效
+文件夹里没有可发布的文件	文件夹里没有可发布的文件
+文件夹里没有可导入的文件：	文件夹里没有可导入的文件：
+文件夹里没有可导入的文件：${folder.absolutePath}	文件夹里没有可导入的文件：${folder.absolutePath}
+文件授权未生效	文件授权未生效
+文件提取	文件提取
+文件数量超过	文件数量超过
+文件数量超过 	文件数量超过 
+文件数量超过 $MAX_FILES 个，其余未导入	文件数量超过 $MAX_FILES 个，其余未导入
+文件超过站点下载上限	文件超过站点下载上限
+文件：	文件：
+文本	文本
+断开 	断开 
+断开 $label 账号	断开 $label 账号
+断开 $label 账号？	断开 $label 账号？
+断开 GitHub 账号	断开 GitHub 账号
+断开后会删除本机保存的	断开后会删除本机保存的
+断开后会删除本机保存的 	断开后会删除本机保存的 
+断开后会删除本机保存的 $label 令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。	断开后会删除本机保存的 $label 令牌，下次部署需要重新粘贴；已经部署出去的网站不受影响，仍可正常访问。
+断开当前平台账号	断开当前平台账号
+断开连接	断开连接
+断开部署账号	断开部署账号
+新名称不合法	新名称不合法
+新增后台账号	新增后台账号
+新增：accounts add <用户名> <密码> [admin|user]；改角色：accounts role <用户名> <admin|user>；改密码：accounts passwd <用户名> <新密码>；删除：accounts delete <用户名>	新增：accounts add <用户名> <密码> [admin|user]；改角色：accounts role <用户名> <admin|user>；改密码：accounts passwd <用户名> <新密码>；删除：accounts delete <用户名>
+新密码已写入：${File(dataDir(),	新密码已写入：${File(dataDir(),
+新密码已写入：${File(dataDir(), 	新密码已写入：${File(dataDir(), 
+新密码（4–32 位）	新密码（4–32 位）
+新建文件夹失败	新建文件夹失败
+无效，应为 1–65535	无效，应为 1–65535
+无数据	无数据
+无法分辨真实距离：RTT 最小	无法分辨真实距离：RTT 最小
+无法分辨真实距离：RTT 最小 	无法分辨真实距离：RTT 最小 
+无法分辨真实距离：RTT 最小 ${fmt(min, 3)} ms、抖动 ${fmt(jitter, 3)} ms、基线 ${fmt(cleanBase, 3)} ms，	无法分辨真实距离：RTT 最小 ${fmt(min, 3)} ms、抖动 ${fmt(jitter, 3)} ms、基线 ${fmt(cleanBase, 3)} ms，
+无法分辨（抖动 ≥ 传播延迟）	无法分辨（抖动 ≥ 传播延迟）
+无法创建 NAS 文件夹	无法创建 NAS 文件夹
+无法创建 NAS 文件夹：	无法创建 NAS 文件夹：
+无法创建 NAS 文件夹：${f.absolutePath}	无法创建 NAS 文件夹：${f.absolutePath}
+无法创建临时目录	无法创建临时目录
+无法创建临时目录：	无法创建临时目录：
+无法创建临时目录：${cleanMessage(t)}	无法创建临时目录：${cleanMessage(t)}
+无法创建子目录：	无法创建子目录：
+无法创建子目录：$relative	无法创建子目录：$relative
+无法创建快捷方式	无法创建快捷方式
+无法创建目录	无法创建目录
+无法创建站点目录	无法创建站点目录
+无法发起管理员授权监听：	无法发起管理员授权监听：
+无法发起管理员授权监听：${e.message ?: e.javaClass.simpleName}	无法发起管理员授权监听：${e.message ?: e.javaClass.simpleName}
+无法发送命令到后台内核：	无法发送命令到后台内核：
+无法启动 PowerShell	无法启动 PowerShell
+无法启动 tcpdump 入站监听：	无法启动 tcpdump 入站监听：
+无法启动 tcpdump 入站监听：${e.message ?: e.javaClass.simpleName}	无法启动 tcpdump 入站监听：${e.message ?: e.javaClass.simpleName}
+无法启动入站 ping 监听（Windows PowerShell 不可用）：	无法启动入站 ping 监听（Windows PowerShell 不可用）：
+无法启动入站 ping 监听（Windows PowerShell 不可用）：${e.message ?: e.javaClass.simpleName}	无法启动入站 ping 监听（Windows PowerShell 不可用）：${e.message ?: e.javaClass.simpleName}
+无法启动后台内核进程	无法启动后台内核进程
+无法启动管理员进程	无法启动管理员进程
+无法打开修改窗口：	无法打开修改窗口：
+无法打开修改窗口：${t.message ?: t.javaClass.simpleName}	无法打开修改窗口：${t.message ?: t.javaClass.simpleName}
+无法打开图形界面：	无法打开图形界面：
+无法打开图形界面：${t.message ?: t.javaClass.simpleName}	无法打开图形界面：${t.message ?: t.javaClass.simpleName}
+无法打开应用内浏览器：	无法打开应用内浏览器：
+无法打开应用内浏览器：${t.message ?: t.javaClass.simpleName}	无法打开应用内浏览器：${t.message ?: t.javaClass.simpleName}
+无法打开文件	无法打开文件
+无法打开浏览器：	无法打开浏览器：
+无法打开浏览器：${t.message ?: t.javaClass.simpleName}	无法打开浏览器：${t.message ?: t.javaClass.simpleName}
+无法打开系统文件夹选择器：	无法打开系统文件夹选择器：
+无法打开系统文件夹选择器：${t.message ?: t.javaClass.simpleName}	无法打开系统文件夹选择器：${t.message ?: t.javaClass.simpleName}
+无法打开系统文件夹选择器：${t.message ?: t.javaClass.simpleName}。可以改用“选择文件 / HTML”再试。	无法打开系统文件夹选择器：${t.message ?: t.javaClass.simpleName}。可以改用“选择文件 / HTML”再试。
+无法打开系统文件选择器：	无法打开系统文件选择器：
+无法打开系统文件选择器：${t2.message ?: t2.javaClass.simpleName}	无法打开系统文件选择器：${t2.message ?: t2.javaClass.simpleName}
+无法打开系统证书安装界面：	无法打开系统证书安装界面：
+无法打开结果窗口：	无法打开结果窗口：
+无法打开结果窗口：${t.message ?: t.javaClass.simpleName}	无法打开结果窗口：${t.message ?: t.javaClass.simpleName}
+无法打开编辑窗口：	无法打开编辑窗口：
+无法打开编辑窗口：${t.message ?: t.javaClass.simpleName}	无法打开编辑窗口：${t.message ?: t.javaClass.simpleName}
+无法打开连接窗口：	无法打开连接窗口：
+无法打开连接窗口：${t.message ?: t.javaClass.simpleName}	无法打开连接窗口：${t.message ?: t.javaClass.simpleName}
+无法打开部署窗口：	无法打开部署窗口：
+无法打开部署窗口：${t.message ?: t.javaClass.simpleName}	无法打开部署窗口：${t.message ?: t.javaClass.simpleName}
+无法执行系统 ping 命令：	无法执行系统 ping 命令：
+无法执行系统 ping 命令：${e.message ?: e.javaClass.simpleName}	无法执行系统 ping 命令：${e.message ?: e.javaClass.simpleName}
+无法监听	无法监听
+无法监听 	无法监听 
+无法监听 $bindIp:$port（端口可能已被其他程序占用），设置未保存	无法监听 $bindIp:$port（端口可能已被其他程序占用），设置未保存
+无法监听 $bindIp:$port（端口可能已被占用），设置未保存	无法监听 $bindIp:$port（端口可能已被占用），设置未保存
+无法监听 UDP	无法监听 UDP
+无法监听 UDP 	无法监听 UDP 
+无法监听 UDP $port 端口：$msg（可能被其他应用占用，或系统限制 1024 以下端口；标准 DNS 端口为 53）	无法监听 UDP $port 端口：$msg（可能被其他应用占用，或系统限制 1024 以下端口；标准 DNS 端口为 53）
+无法监听 UDP $port 端口：$msg（可能被其他程序占用；Linux 下 1024 以下端口需要管理员权限，标准 DNS 端口为 53）	无法监听 UDP $port 端口：$msg（可能被其他程序占用；Linux 下 1024 以下端口需要管理员权限，标准 DNS 端口为 53）
+无法解析目标地址	无法解析目标地址
+无法访问目标主机	无法访问目标主机
+无法读取压缩包（仅支持 ZIP 格式）	无法读取压缩包（仅支持 ZIP 格式）
+无法读取所选的 ZIP 文件	无法读取所选的 ZIP 文件
+无法读取文件夹，请换一个文件管理器重试	无法读取文件夹，请换一个文件管理器重试
+无法通过 pkexec 启动 tcpdump 入站监听：	无法通过 pkexec 启动 tcpdump 入站监听：
+无法通过 pkexec 启动 tcpdump 入站监听：${e.message ?: e.javaClass.simpleName}	无法通过 pkexec 启动 tcpdump 入站监听：${e.message ?: e.javaClass.simpleName}
+日志同时写入 数据目录\\lanpage-gui.log	日志同时写入 数据目录\\lanpage-gui.log
+日本語	日本語
+时间,IP,动作,详情,成功\r\n	时间,IP,动作,详情,成功\r\n
+时间,IP,访客,站点,方法,路径,状态,字节,类型,UA\r\n	时间,IP,访客,站点,方法,路径,状态,字节,类型,UA\r\n
+是	是
+显示主窗口	显示主窗口
+显示文件列表	显示文件列表
+普通用户账号不能删除文件	普通用户账号不能删除文件
+普通用户账号不能重命名文件	普通用户账号不能重命名文件
+普通用户账号仅可浏览、下载和上传，不能新建文件夹	普通用户账号仅可浏览、下载和上传，不能新建文件夹
+普通用户运行时 80 端口会被拒绝并自动改用 8080（地址带 :8080）。	普通用户运行时 80 端口会被拒绝并自动改用 8080（地址带 :8080）。
+普通用户（只读）	普通用户（只读）
+暂不启动	暂不启动
+暂不支持刷新该平台的部署状态	暂不支持刷新该平台的部署状态
+更新于	更新于
+更新于 	更新于 
+更新分支失败（	更新分支失败（
+更新分支失败（${r.code}）	更新分支失败（${r.code}）
+更新分支失败：仓库刚刚有了新提交（409），请重新点一次部署	更新分支失败：仓库刚刚有了新提交（409），请重新点一次部署
+最多	最多
+最短\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*最长\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*平均\\s*=\\s*([0-9]+)ms	最短\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*最长\\s*=\\s*([0-9]+)ms\\s*[，,]\\s*平均\\s*=\\s*([0-9]+)ms
+最近一个包大小：	最近一个包大小：
+最近一个包大小：$lastSize 字节（含 IP/ICMP 头）；最小 $minS / 最大 $maxS 字节\n	最近一个包大小：$lastSize 字节（含 IP/ICMP 头）；最小 $minS / 最大 $maxS 字节\n
+最近到达：	最近到达：
+最近到达：${tf.format(Date(lastAt))}\n	最近到达：${tf.format(Date(lastAt))}\n
+最近部署记录：	最近部署记录：
+有人 ping 本机：来源	有人 ping 本机：来源
+有人 ping 本机：来源 	有人 ping 本机：来源 
+有人 ping 本机：来源 $src → 本机 $dst，共收到 $packets 个 ICMP Echo Request（$seqTxt，$sizeTxt$span），本机系统已自动回复 Echo Reply	有人 ping 本机：来源 $src → 本机 $dst，共收到 $packets 个 ICMP Echo Request（$seqTxt，$sizeTxt$span），本机系统已自动回复 Echo Reply
+有改动 · 应用后生效	有改动 · 应用后生效
+有效	有效
+有效期不合法	有效期不合法
+有效期必须晚于现在	有效期必须晚于现在
+有效期格式不正确	有效期格式不正确
+有效期需为 0–525600 分钟（0 表示首次打开前永久有效）	有效期需为 0–525600 分钟（0 表示首次打开前永久有效）
+有效期需在 10 分钟到 7 天（10080 分钟）之间	有效期需在 10 分钟到 7 天（10080 分钟）之间
+有效通行券最多 50 张，请先撤销不再使用的券	有效通行券最多 50 张，请先撤销不再使用的券
+服务器当前连接已满，请稍后再试	服务器当前连接已满，请稍后再试
+服务已停止。	服务已停止。
+服务已启动 · {(string.IsNullOrEmpty(st.PrimaryIp) ? 	服务已启动 · {(string.IsNullOrEmpty(st.PrimaryIp) ? 
+服务已启动：门户	服务已启动：门户
+服务已启动：门户 	服务已启动：门户 
+服务已启动：门户 $portal   后台 $admin	服务已启动：门户 $portal   后台 $admin
+服务已重启。	服务已重启。
+服务未启动	服务未启动
+服务未启动 · v	服务未启动 · v
+服务未启动 · v{snap.Version}	服务未启动 · v{snap.Version}
+服务未启动：请先点「启动服务」	服务未启动：请先点「启动服务」
+服务未在运行。	服务未在运行。
+服务设置	服务设置
+服务运行中 · 	服务运行中 · 
+服务运行中 · {snap.PrimaryIp}:{snap.Port} · v{snap.Version}	服务运行中 · {snap.PrimaryIp}:{snap.Port} · v{snap.Version}
+服务还没启动。点一下右上角的「启动服务」，这里就会加载完整管理功能。	服务还没启动。点一下右上角的「启动服务」，这里就会加载完整管理功能。
+未加载，已回退到纯 Kotlin 实现	未加载，已回退到纯 Kotlin 实现
+未填写	未填写
+未处理异常：	未处理异常：
+未开启 HTTPS（局域网 HTTP 也可以用，只是浏览器不显示安全锁）	未开启 HTTPS（局域网 HTTP 也可以用，只是浏览器不显示安全锁）
+未开启，仅使用账号密码登录	未开启，仅使用账号密码登录
+未找到 tcpdump，无法监听别人 ping 本机。请先安装 tcpdump（例如 sudo apt install tcpdump 或 sudo dnf install tcpdump），	未找到 tcpdump，无法监听别人 ping 本机。请先安装 tcpdump（例如 sudo apt install tcpdump 或 sudo dnf install tcpdump），
+未找到 tcpdump，请先安装（sudo apt install tcpdump）	未找到 tcpdump，请先安装（sudo apt install tcpdump）
+未找到「网站/示例网站」文件夹；桌面版示例站随安装包提供，请查看安装目录	未找到「网站/示例网站」文件夹；桌面版示例站随安装包提供，请查看安装目录
+未收到回复	未收到回复
+未检测到局域网 IP：请先连接 Wi‑Fi 或开启热点。当前只有这台手机自己能打开。	未检测到局域网 IP：请先连接 Wi‑Fi 或开启热点。当前只有这台手机自己能打开。
+未检测到局域网 IP：请先连接 Wi‑Fi 或开启热点；连接后这里会显示局域网地址。	未检测到局域网 IP：请先连接 Wi‑Fi 或开启热点；连接后这里会显示局域网地址。
+未知	未知
+未知命令：	未知命令：
+未知命令：$cmd	未知命令：$cmd
+未知命令：$first	未知命令：$first
+未知指令。回车=刷新地址，o=打开后台，w=打开门户，p=显示密码，r=重启，q=退出	未知指令。回车=刷新地址，o=打开后台，w=打开门户，p=显示密码，r=重启，q=退出
+未知的 NAS 接口	未知的 NAS 接口
+未知的 accounts 子命令：	未知的 accounts 子命令：
+未知的 accounts 子命令：$action	未知的 accounts 子命令：$action
+未知的 deploy 子命令：	未知的 deploy 子命令：
+未知的 deploy 子命令：$action	未知的 deploy 子命令：$action
+未知设备	未知设备
+未知错误	未知错误
+未知错误，请稍后重试	未知错误，请稍后重试
+未能获取管理员授权或防火墙规则命令执行失败	未能获取管理员授权或防火墙规则命令执行失败
+未能获得管理员权限：${err.ifEmpty {	未能获得管理员权限：${err.ifEmpty {
+未能获得管理员权限：${err.ifEmpty { 	未能获得管理员权限：${err.ifEmpty { 
+未设置默认入口，打开时显示文件列表；文本/图片/PDF/音视频点击可直接打开，其他文件点击下载。	未设置默认入口，打开时显示文件列表；文本/图片/PDF/音视频点击可直接打开，其他文件点击下载。
+本地 DNS	本地 DNS
+本地 DNS    ${if (dns.enabled)	本地 DNS    ${if (dns.enabled)
+本地 DNS   ${dns.ip.ifBlank { primaryIp ?:	本地 DNS   ${dns.ip.ifBlank { primaryIp ?:
+本地 DNS   未启动：	本地 DNS   未启动：
+本地 HTTPS  ${if (snap.httpsEnabled)	本地 HTTPS  ${if (snap.httpsEnabled)
+本地备份目录可写	本地备份目录可写
+本地存储不可用	本地存储不可用
+本地存储不可用或目录不可写	本地存储不可用或目录不可写
+本地数据 JSON	本地数据 JSON
+本地端口扫描	本地端口扫描
+本机	本机
+本机服务端口：	本机服务端口：
+本机服务端口：${r.boundPort}	本机服务端口：${r.boundPort}
+本机（回环地址，0 米）	本机（回环地址，0 米）
+本次回环 RTT 最小	本次回环 RTT 最小
+本次回环 RTT 最小 	本次回环 RTT 最小 
+本次回环 RTT 最小 ${fmt(min ?: 0.0, 3)} ms，可作为「固定开销基线」参考。	本次回环 RTT 最小 ${fmt(min ?: 0.0, 3)} ms，可作为「固定开销基线」参考。
+本次回环 ping 没有回复。	本次回环 ping 没有回复。
+本次抖动折算距离误差约 ±	本次抖动折算距离误差约 ±
+本次抖动折算距离误差约 ±$errText，按光速上限「即使零处理开销距离也 ≤ $maxText」。	本次抖动折算距离误差约 ±$errText，按光速上限「即使零处理开销距离也 ≤ $maxText」。
+权限不足	权限不足
+条	条
+条提取码	条提取码
+条本地行为数据	条本地行为数据
+条目路径不合法	条目路径不合法
+条记录	条记录
+条输入密码 / 解锁记录	条输入密码 / 解锁记录
+条），请先在后台清理	条），请先在后台清理
+条）：	条）：
+条，跳过	条，跳过
+条：${err ?:	条：${err ?:
+来源：	来源：
+来源：$src\n	来源：$src\n
+来源：原地引用（不复制文件，不占用 App 空间）\n	来源：原地引用（不复制文件，不占用 App 空间）\n
+构建中	构建中
+构建失败	构建失败
+构建失败，请打开 GitHub 仓库检查是否有超大文件或非法文件名	构建失败，请打开 GitHub 仓库检查是否有超大文件或非法文件名
+构建状态：	构建状态：
+查询 Pages 失败（	查询 Pages 失败（
+查询 Pages 失败（${r.code}）	查询 Pages 失败（${r.code}）
+查询仓库失败（	查询仓库失败（
+查询仓库失败（${r.code}）	查询仓库失败（${r.code}）
+查询构建状态失败（	查询构建状态失败（
+查询构建状态失败（${r.code}）	查询构建状态失败（${r.code}）
+标签=${cur.label.ifBlank {	标签=${cur.label.ifBlank {
+标签=${cur?.label ?:	标签=${cur?.label ?:
+标签=${label.ifBlank {	标签=${label.ifBlank {
+标签不能超过 24 个字，且不能包含控制字符	标签不能超过 24 个字，且不能包含控制字符
+标签最多	标签最多
+标签最多 	标签最多 
+标签最多 ${FormLinkStore.MAX_LABEL_LEN} 个字符，且不能包含控制字符	标签最多 ${FormLinkStore.MAX_LABEL_LEN} 个字符，且不能包含控制字符
+桌面壳 0.0.1 · 内核 	桌面壳 0.0.1 · 内核 
+桌面壳 0.0.1 · 内核 {s.KernelVersion} · 数据目录：{s.DataDir}	桌面壳 0.0.1 · 内核 {s.KernelVersion} · 数据目录：{s.DataDir}
+桌面壳和后台内核的实时日志。	桌面壳和后台内核的实时日志。
+检查 Cloudflare Pages 项目	检查 Cloudflare Pages 项目
+检查 Cloudflare Pages 项目 	检查 Cloudflare Pages 项目 
+检查 Cloudflare Pages 项目 $projectName …	检查 Cloudflare Pages 项目 $projectName …
+检查 Cloudflare Pages 项目失败：	检查 Cloudflare Pages 项目失败：
+检查 GitHub 仓库失败：	检查 GitHub 仓库失败：
+检查仓库	检查仓库
+检查仓库 	检查仓库 
+检查仓库 $owner/$repoName …	检查仓库 $owner/$repoName …
+次	次
+次/	次/
+次密码，已临时锁定	次密码，已临时锁定
+次提取码，已临时锁定	次提取码，已临时锁定
+次访问</span>	次访问</span>
+次请求，请	次请求，请
+次错误请求（最后状态	次错误请求（最后状态
+次）	次）
+次），已达到上限。	次），已达到上限。
+次，你的设备今天已达到上限（IP：	次，你的设备今天已达到上限（IP：
+次，请约	次，请约
+次，超过上限	次，超过上限
+次，还可尝试	次，还可尝试
+次：	次：
+正在保存…	正在保存…
+正在共享 · 访问地址	正在共享 · 访问地址
+正在关闭阻止 Ping，但防火墙规则还在：请重新关闭并允许管理员授权。	正在关闭阻止 Ping，但防火墙规则还在：请重新关闭并允许管理员授权。
+正在准备入站 ping 监听…	正在准备入站 ping 监听…
+正在启动…	正在启动…
+正在启动服务…	正在启动服务…
+正在处理中，请稍候…	正在处理中，请稍候…
+正在处理所选内容并创建站点，请稍候…	正在处理所选内容并创建站点，请稍候…
+正在导入…	正在导入…
+正在应用…	正在应用…
+正在构建，通常 1–3 分钟	正在构建，通常 1–3 分钟
+正在检测本机 IP 与端口…	正在检测本机 IP 与端口…
+正在检测本机各 IP 的通道与端口（最多约	正在检测本机各 IP 的通道与端口（最多约
+正在检测防火墙规则…	正在检测防火墙规则…
+正在监听	正在监听
+正在监听 	正在监听 
+正在监听 ${boundPort} 端口（${if (isTls) 	正在监听 ${boundPort} 端口（${if (isTls) 
+正在监听入站 ICMP（Windows 抓包模式，管理员权限）。有人 ping 本机时会自动出现在下方列表。	正在监听入站 ICMP（Windows 抓包模式，管理员权限）。有人 ping 本机时会自动出现在下方列表。
+正在监听入站 ICMP（tcpdump -i any）。有人 ping 本机时会自动出现在下方列表。	正在监听入站 ICMP（tcpdump -i any）。有人 ping 本机时会自动出现在下方列表。
+正在监听入站 ICMP（管理员权限 Windows 抓包模式）。有人 ping 本机时会自动出现在下方列表。	正在监听入站 ICMP（管理员权限 Windows 抓包模式）。有人 ping 本机时会自动出现在下方列表。
+正在等待管理员授权，请在系统弹出的 UAC 提示里点「是」…	正在等待管理员授权，请在系统弹出的 UAC 提示里点「是」…
+正在请求管理员授权运行 tcpdump（如系统弹出密码/授权框请确认）。授权后有人 ping 本机时会自动出现在下方列表。	正在请求管理员授权运行 tcpdump（如系统弹出密码/授权框请确认）。授权后有人 ping 本机时会自动出现在下方列表。
+正在运行 · {(string.IsNullOrEmpty(PrimaryIp) ? 	正在运行 · {(string.IsNullOrEmpty(PrimaryIp) ? 
+正在连接	正在连接
+正在连接 	正在连接 
+正在连接 ${DeployProviders.label(pv)} …	正在连接 ${DeployProviders.label(pv)} …
+正在连接后台内核…	正在连接后台内核…
+正在部署「	正在部署「
+正在部署中，请稍候…	正在部署中，请稍候…
+正在部署到	正在部署到
+正在部署到 	正在部署到 
+正在部署到 $label…	正在部署到 $label…
+正在部署到 ${DeployProviders.label(pv)}…	正在部署到 ${DeployProviders.label(pv)}…
+正在重启服务…	正在重启服务…
+正在验证	正在验证
+正在验证…	正在验证…
+正在验证令牌…	正在验证令牌…
+正常运行	正常运行
+每 IP 每分钟请求上限需在 0–600 之间（0 表示不限）	每 IP 每分钟请求上限需在 0–600 之间（0 表示不限）
+每 IP 每日请求上限需在 0–1000000 之间（0 表示不限）	每 IP 每日请求上限需在 0–1000000 之间（0 表示不限）
+每个站点最多设置	每个站点最多设置
+每个站点最多设置 	每个站点最多设置 
+每个站点最多设置 $MAX_CODES 条提取码	每个站点最多设置 $MAX_CODES 条提取码
+每个站点最多设置 10 个自定义域名	每个站点最多设置 10 个自定义域名
+每个站点最多设置 3 个别名	每个站点最多设置 3 个别名
+每个设备每天最多请求	每个设备每天最多请求
+每个设备每天最多请求 	每个设备每天最多请求 
+每个设备每天最多请求 $dailyIpCap 次，你的设备今天已达到上限（IP：$ip），请明天再试。	每个设备每天最多请求 $dailyIpCap 次，你的设备今天已达到上限（IP：$ip），请明天再试。
+每分钟最多	每分钟最多
+每分钟最多 	每分钟最多 
+每分钟最多 $globalLimit 次请求，请 $retry 秒后再试。	每分钟最多 $globalLimit 次请求，请 $retry 秒后再试。
+每小时请求上限需为 0–100000 的整数	每小时请求上限需为 0–100000 的整数
+每日定时停止时间格式应为 HH:mm（如 23:30），留空表示关闭	每日定时停止时间格式应为 HH:mm（如 23:30），留空表示关闭
+每日流量上限需为 0–1048576 的整数（单位 MB）	每日流量上限需为 0–1048576 的整数（单位 MB）
+没有 ping 输出	没有 ping 输出
+没有与指定标准	没有与指定标准
+没有与指定标准相匹配的规则	没有与指定标准相匹配的规则
+没有可导入的数据行	没有可导入的数据行
+没有可导入的数据行（只发现了表头）	没有可导入的数据行（只发现了表头）
+没有可导入的文件	没有可导入的文件
+没有响应 ping（${ping.error ?:	没有响应 ping（${ping.error ?:
+没有导入任何内容	没有导入任何内容
+没有导入任何文件，原因：\n	没有导入任何文件，原因：\n
+没有收到 ping 回复（目标可能禁 ping，或被防火墙拦截）	没有收到 ping 回复（目标可能禁 ping，或被防火墙拦截）
+没有收到所选内容	没有收到所选内容
+没有收到文件夹授权	没有收到文件夹授权
+没有收到文件授权	没有收到文件授权
+没有选中 ZIP 文件	没有选中 ZIP 文件
+没有选中文件	没有选中文件
+没有选中文件夹	没有选中文件夹
+注销后台会话	注销后台会话
+测速页未开启：请在「网页管理后台 → 设置 → 高级设置」或「网络工具」里一键开启 /speedtest	测速页未开启：请在「网页管理后台 → 设置 → 高级设置」或「网络工具」里一键开启 /speedtest
+浏览器打开	浏览器打开
+添加访客	添加访客
+添加黑名单	添加黑名单
+清理其他后台会话	清理其他后台会话
+清空 Ping 日志	清空 Ping 日志
+清空全部站点数据	清空全部站点数据
+清空实时请求列表	清空实时请求列表
+清空审计日志	清空审计日志
+清空日志	清空日志
+清空显示	清空显示
+清空本地数据	清空本地数据
+清空站点密码记录	清空站点密码记录
+清空访问记录	清空访问记录
+清空请求分析数据	清空请求分析数据
+清空防火墙记录	清空防火墙记录
+点击打开或下载文件 →	点击打开或下载文件 →
+点击打开站点 →	点击打开站点 →
+点击查看证书与信任引导 ›	点击查看证书与信任引导 ›
+点击直接下载文件 →	点击直接下载文件 →
+点按打开应用	点按打开应用
+然后以 root / sudo 运行本程序，或在桌面环境点击「以管理员权限启用监听」授权。Windows 版以管理员运行即可。	然后以 root / sudo 运行本程序，或在桌面环境点击「以管理员权限启用监听」授权。Windows 版以管理员运行即可。
+状态已刷新	状态已刷新
+独立入口 IP	独立入口 IP
+独立入口 IP 	独立入口 IP 
+独立入口 IP $eip 已被其他站点使用	独立入口 IP $eip 已被其他站点使用
+现在手机连同一个 WiFi，浏览器打开 	现在手机连同一个 WiFi，浏览器打开 
+现在手机连同一个 WiFi，浏览器打开 {snap.PortalUrl} 即可访问。	现在手机连同一个 WiFi，浏览器打开 {snap.PortalUrl} 即可访问。
+生成一次性表单链接	生成一次性表单链接
+生成失败	生成失败
+生成失败，请重试	生成失败，请重试
+生成文件快照（	生成文件快照（
+生成文件快照（${files.size} 个文件）…	生成文件快照（${files.size} 个文件）…
+生成证书失败：	生成证书失败：
+生成证书失败：${t.message ?: t.javaClass.simpleName}	生成证书失败：${t.message ?: t.javaClass.simpleName}
+生成通行券	生成通行券
+用户名「	用户名「
+用户名「$cleanUser」已被其他后台账号使用，请先修改或删除该账号	用户名「$cleanUser」已被其他后台账号使用，请先修改或删除该账号
+用户名「$name」已被其他账号使用	用户名「$name」已被其他账号使用
+用户名「$user」已被其他后台账号使用，请先修改或删除该账号	用户名「$user」已被其他后台账号使用，请先修改或删除该账号
+用户名或密码不正确	用户名或密码不正确
+用法：accounts [list | add <用户名> <密码> [admin|user] | role <用户名> <admin|user> | passwd <用户名> <新密码> | delete <用户名>]	用法：accounts [list | add <用户名> <密码> [admin|user] | role <用户名> <admin|user> | passwd <用户名> <新密码> | delete <用户名>]
+用法：accounts add <用户名> <密码> [admin|user]	用法：accounts add <用户名> <密码> [admin|user]
+用法：accounts passwd <用户名> <新密码>	用法：accounts passwd <用户名> <新密码>
+用法：add <网站文件夹> [--name 站点名称]	用法：add <网站文件夹> [--name 站点名称]
+用法：deploy [list | connect <平台> <令牌> [账户ID] | run <站点> ... | disconnect <平台> | history]	用法：deploy [list | connect <平台> <令牌> [账户ID] | run <站点> ... | disconnect <平台> | history]
+用法：deploy connect <github|cloudflare|netlify> <访问令牌> [Cloudflare 账户ID（可选）]	用法：deploy connect <github|cloudflare|netlify> <访问令牌> [Cloudflare 账户ID（可选）]
+用法：deploy disconnect <github|cloudflare|netlify>	用法：deploy disconnect <github|cloudflare|netlify>
+用法：deploy run <站点名|访问路径|ID> [--provider github|cloudflare|netlify] [--target 仓库/项目名] [--private] [--message 提交说明]	用法：deploy run <站点名|访问路径|ID> [--provider github|cloudflare|netlify] [--target 仓库/项目名] [--private] [--message 提交说明]
+用法：remove <站点名 | 访问路径 | 站点ID>	用法：remove <站点名 | 访问路径 | 站点ID>
+由手机「轻页」在局域网共享 · 只读静态文件	由手机「轻页」在局域网共享 · 只读静态文件
+由系统管理，不能自定义	由系统管理，不能自定义
+申请管理员权限启用监听	申请管理员权限启用监听
+留空默认用 <站点路径>-site；同名轻页仓库会更新为新版本，不会覆盖别人的仓库。	留空默认用 <站点路径>-site；同名轻页仓库会更新为新版本，不会覆盖别人的仓库。
+登录失败	登录失败
+登录失败锁定次数需在 3–10 之间	登录失败锁定次数需在 3–10 之间
+登录成功	登录成功
+登录时请自己点一下「密码」输入框 → 粘贴（Ctrl+V）→ 点登录，<b>不会自动填充</b>。</body></html>	登录时请自己点一下「密码」输入框 → 粘贴（Ctrl+V）→ 点登录，<b>不会自动填充</b>。</body></html>
+登录锁定时长需在 1–30 分钟之间	登录锁定时长需在 1–30 分钟之间
+的 ICMP Echo Request（对方正在 ping 本机）\n	的 ICMP Echo Request（对方正在 ping 本机）\n
+的值不合法或超过 200 个字符	的值不合法或超过 200 个字符
+的回复…」。\n	的回复…」。\n
+的访问令牌	的访问令牌
+监听	监听
+监听 	监听 
+监听 $bindIp:$port	监听 $bindIp:$port
+监听 IP 地址	监听 IP 地址
+监听地址不可用	监听地址不可用
+监听方式	监听方式
+监听方式不合法	监听方式不合法
+监听端口：	监听端口：
+监听端口：{s.Port}	监听端口：{s.Port}
+监听网卡	监听网卡
+监听网卡：	监听网卡：
+监听网卡：{s.BindMode} {(string.IsNullOrEmpty(s.ManualIp) ? 	监听网卡：{s.BindMode} {(string.IsNullOrEmpty(s.ManualIp) ? 
+监听进程已退出	监听进程已退出
+目录不存在	目录不存在
+目录列表已关闭，请直接访问具体文件	目录列表已关闭，请直接访问具体文件
+目录太大，无法在线打包	目录太大，无法在线打包
+目录最多显示条数需为 50–5000 的整数	目录最多显示条数需为 50–5000 的整数
+目录路径不合法	目录路径不合法
+目标	目标
+目标 	目标 
+目标 ${target} 没有响应 ping（${ping.error ?: 	目标 ${target} 没有响应 ping（${ping.error ?: 
+目标不可达	目标不可达
+目标不合法	目标不合法
+目标不合法：请输入 IP 地址或域名（例如 192.168.1.1）	目标不合法：请输入 IP 地址或域名（例如 192.168.1.1）
+目标就是本机回环地址，距离 = 0 米（同一台设备内部，不经过任何网线或无线链路）。	目标就是本机回环地址，距离 = 0 米（同一台设备内部，不经过任何网线或无线链路）。
+目标目录不存在	目标目录不存在
+目标：	目标：
+目标：$dst\n	目标：$dst\n
+直链下载	直链下载
+知道了	知道了
+确定删除「	确定删除「
+确定删除「{site.Title}」吗？\n	确定删除「{site.Title}」吗？\n
+确定删除站点「	确定删除站点「
+确定删除站点「${s.title}」（/${s.slug}/）吗？\n\n· 只删除轻页里的站点副本与记录，不会删除你的源文件夹。\n· 如果它来自「网站」目录，删除后不会再次自动导入（想恢复可重新用「导入网站文件夹」）。	确定删除站点「${s.title}」（/${s.slug}/）吗？\n\n· 只删除轻页里的站点副本与记录，不会删除你的源文件夹。\n· 如果它来自「网站」目录，删除后不会再次自动导入（想恢复可重新用「导入网站文件夹」）。
+确定断开	确定断开
+确定断开 	确定断开 
+确定断开 ${DeployProviders.label(pv)} 账号（${acc.login}）吗？\n令牌会从本机删除，已部署的网站不受影响。	确定断开 ${DeployProviders.label(pv)} 账号（${acc.login}）吗？\n令牌会从本机删除，已部署的网站不受影响。
+示例	示例
+示例网站	示例网站
+示例聊天室	示例聊天室
+禁止其他网站引用本站资源	禁止其他网站引用本站资源
+禁止名单最多保存 200 条	禁止名单最多保存 200 条
+禁止扩展名最多 30 个	禁止扩展名最多 30 个
+禁止访问的 IP	禁止访问的 IP
+禁止访问的扩展名不合法：	禁止访问的扩展名不合法：
+禁止访问的扩展名不合法：$t（仅限字母数字，不带点）	禁止访问的扩展名不合法：$t（仅限字母数字，不带点）
+秒	秒
+秒后再试	秒后再试
+秒后再试。	秒后再试。
+秒）…	秒）…
+移除了	移除了
+移除了 	移除了 
+移除了 $removed 条本地行为数据	移除了 $removed 条本地行为数据
+空闲停止服务	空闲停止服务
+空闲自动停止需在 0–1440 分钟之间（0 表示关闭）	空闲自动停止需在 0–1440 分钟之间（0 表示关闭）
+空闲（未占用）	空闲（未占用）
+窗口保持打开即服务可用；关闭窗口会停止服务并退出。	窗口保持打开即服务可用；关闭窗口会停止服务并退出。
+站点 	站点 
+站点 ${rec.repo} · 部署 ${rec.commit.take(8)}	站点 ${rec.repo} · 部署 ${rec.commit.take(8)}
+站点 ${site.slug} 本地数据 JSON	站点 ${site.slug} 本地数据 JSON
+站点 ${site.slug} 集合 $col CSV（${records.size} 行）	站点 ${site.slug} 集合 $col CSV（${records.size} 行）
+站点「	站点「
+站点「${mount.title}」仅允许通过指定网卡 IP 访问（${opts.bindIps.joinToString(	站点「${mount.title}」仅允许通过指定网卡 IP 访问（${opts.bindIps.joinToString(
+站点「${mount.title}」关闭了文件下载或设置为强制单文件下载，不能在线打包下载。	站点「${mount.title}」关闭了文件下载或设置为强制单文件下载，不能在线打包下载。
+站点「${mount.title}」关闭了文件下载，只能直接预览网页、文本、图片或媒体内容。	站点「${mount.title}」关闭了文件下载，只能直接预览网页、文本、图片或媒体内容。
+站点「${mount.title}」单文件下载上限为 ${opts.maxFileMb} MB，这个文件（${formatBytes(stat.size)}）超过上限。	站点「${mount.title}」单文件下载上限为 ${opts.maxFileMb} MB，这个文件（${formatBytes(stat.size)}）超过上限。
+站点「${mount.title}」原地引用的文件或文件夹已被移动、删除或无法读取。请恢复原位置，或在后台删除后重新发布/引用。	站点「${mount.title}」原地引用的文件或文件夹已被移动、删除或无法读取。请恢复原位置，或在后台删除后重新发布/引用。
+站点「${mount.title}」已被管理员停用，请稍后再访问。	站点「${mount.title}」已被管理员停用，请稍后再访问。
+站点「${mount.title}」开启了防盗链，只允许本站页面或管理员放行的来源引用。	站点「${mount.title}」开启了防盗链，只允许本站页面或管理员放行的来源引用。
+站点「${mount.title}」正在维护中，请稍后再访问。	站点「${mount.title}」正在维护中，请稍后再访问。
+站点「${mount.title}」每天仅在 ${opts.openFrom}–${opts.openTo} 开放，现在不在开放时段，请稍后再访问。	站点「${mount.title}」每天仅在 ${opts.openFrom}–${opts.openTo} 开放，现在不在开放时段，请稍后再访问。
+站点「${mount.title}」的共享期限已于 ${java.text.SimpleDateFormat(	站点「${mount.title}」的共享期限已于 ${java.text.SimpleDateFormat(
+站点「${mount.title}」的文件暂时不可用。	站点「${mount.title}」的文件暂时不可用。
+站点「${mount.title}」禁止访问 .$ext 类型的文件。	站点「${mount.title}」禁止访问 .$ext 类型的文件。
+站点「${mount.title}」设置了总访问次数上限（${opts.totalLimit} 次），已达到上限。	站点「${mount.title}」设置了总访问次数上限（${opts.totalLimit} 次），已达到上限。
+站点「${mount.title}」设置了每日流量上限（${opts.dailyBytesLimit / (1024L * 1024L)} MB），今日已用完，明天会自动恢复。	站点「${mount.title}」设置了每日流量上限（${opts.dailyBytesLimit / (1024L * 1024L)} MB），今日已用完，明天会自动恢复。
+站点「${site.title}」（/${site.slug}/）\n\n删除后这个路径会立即无法访问，App 私有目录里该站点已复制导入的网页文件也会被清除，不会影响手机里原来的文件。	站点「${site.title}」（/${site.slug}/）\n\n删除后这个路径会立即无法访问，App 私有目录里该站点已复制导入的网页文件也会被清除，不会影响手机里原来的文件。
+站点「${site.title}」（/${site.slug}/）是原地引用站点。\n\n删除后这个路径会立即无法访问，App 只会移除授权记录，不会删除或修改手机里原来的文件夹和文件。	站点「${site.title}」（/${site.slug}/）是原地引用站点。\n\n删除后这个路径会立即无法访问，App 只会移除授权记录，不会删除或修改手机里原来的文件夹和文件。
+站点不存在	站点不存在
+站点不存在或已被删除	站点不存在或已被删除
+站点不存在或当前域名未绑定站点	站点不存在或当前域名未绑定站点
+站点与文件	站点与文件
+站点分类最多 8 个字，且不能包含控制字符	站点分类最多 8 个字，且不能包含控制字符
+站点别名不能使用系统保留名：	站点别名不能使用系统保留名：
+站点别名不能使用系统保留名：$a	站点别名不能使用系统保留名：$a
+站点别名只能包含小写字母、数字、- 和 _，长度 1–32：	站点别名只能包含小写字母、数字、- 和 _，长度 1–32：
+站点别名只能包含小写字母、数字、- 和 _，长度 1–32：$a	站点别名只能包含小写字母、数字、- 和 _，长度 1–32：$a
+站点副本	站点副本
+站点名不合法：Netlify 站点名只能包含小写字母、数字和连字符（例如 my-site）	站点名不合法：Netlify 站点名只能包含小写字母、数字和连字符（例如 my-site）
+站点名称（显示在门户和后台里）：	站点名称（显示在门户和后台里）：
+站点已不存在	站点已不存在
+站点已停用	站点已停用
+站点已到期	站点已到期
+站点徽标最多 4 个字符，且不能包含控制字符	站点徽标最多 4 个字符，且不能包含控制字符
+站点总大小	站点总大小
+站点总大小 	站点总大小 
+站点总大小 ${formatBytes(totalBytes)} 超过一键部署上限 ${formatBytes(DeployLimits.MAX_TOTAL_BYTES)}，请删除大视频等文件后再试	站点总大小 ${formatBytes(totalBytes)} 超过一键部署上限 ${formatBytes(DeployLimits.MAX_TOTAL_BYTES)}，请删除大视频等文件后再试
+站点数量：	站点数量：
+站点文件不可用	站点文件不可用
+站点文件不可用（原地引用授权可能已失效，请重新选择文件夹/文件）	站点文件不可用（原地引用授权可能已失效，请重新选择文件夹/文件）
+站点文件可用性	站点文件可用性
+站点文件当前不可用，请检查原文件夹是否还在	站点文件当前不可用，请检查原文件夹是否还在
+站点文件授权不可用，请重新选择文件夹/文件	站点文件授权不可用，请重新选择文件夹/文件
+站点文件暂时不可用	站点文件暂时不可用
+站点文件目录不存在：	站点文件目录不存在：
+站点文件目录不存在：${dir.absolutePath}	站点文件目录不存在：${dir.absolutePath}
+站点文件过多（	站点文件过多（
+站点文件过多（${files.size} 个），一键部署最多支持 ${DeployLimits.MAX_FILES} 个文件	站点文件过多（${files.size} 个），一键部署最多支持 ${DeployLimits.MAX_FILES} 个文件
+站点正在维护中	站点正在维护中
+站点目录不存在	站点目录不存在
+站点简介不能超过 80 个字符，且不能包含换行或控制字符	站点简介不能超过 80 个字符，且不能包含换行或控制字符
+站点管理	站点管理
+站点管理员已开启维护模式，所有站点暂时停止访问，请稍后再来。	站点管理员已开启维护模式，所有站点暂时停止访问，请稍后再来。
+站点绑定的本机 IP	站点绑定的本机 IP
+站点维护中	站点维护中
+站点设置不合法	站点设置不合法
+站点访问口令需为 4–32 位可见字符，且不能包含空格	站点访问口令需为 4–32 位可见字符，且不能包含空格
+站点里没有可上传的文件（隐藏文件和密钥文件会被自动跳过）	站点里没有可上传的文件（隐藏文件和密钥文件会被自动跳过）
+站点链接	站点链接
+站点门户已关闭，请直接访问站点路径或打开 /admin/ 管理后台	站点门户已关闭，请直接访问站点路径或打开 /admin/ 管理后台
+端口	端口
+端口 	端口 
+端口 $port，监听 $bindMode，门户 ${if (portalEnabled) 	端口 $port，监听 $bindMode，门户 ${if (portalEnabled) 
+端口 {p} · 已被占用\n	端口 {p} · 已被占用\n
+端口 {p} · 空闲（本机未监听）	端口 {p} · 空闲（本机未监听）
+端口号	端口号
+端口号 	端口号 
+端口号 $port 无效，应为 1–65535	端口号 $port 无效，应为 1–65535
+端口开放（其他服务）	端口开放（其他服务）
+端口未开放或被防火墙拦截	端口未开放或被防火墙拦截
+端口被占用或没有权限监听	端口被占用或没有权限监听
+端口请填写 1024–65535 之间的数字	端口请填写 1024–65535 之间的数字
+端口请填写 1–65535 之间的数字（80 表示直接输入 IP 访问）	端口请填写 1–65535 之间的数字（80 表示直接输入 IP 访问）
+端口需要在 1–65535 之间	端口需要在 1–65535 之间
+端口需要是 1024–65535 的整数	端口需要是 1024–65535 的整数
+端口（${if (isTls)	端口（${if (isTls)
+端口：	端口：
+第	第
+第 	第 
+第 $lineNo 行备注超过 $MAX_NOTE_LEN 个字符或包含控制字符	第 $lineNo 行备注超过 $MAX_NOTE_LEN 个字符或包含控制字符
+第 $lineNo 行对应文件/文件夹路径不合法：$targetRaw	第 $lineNo 行对应文件/文件夹路径不合法：$targetRaw
+第 $lineNo 行对方姓名超过 $MAX_NAME_LEN 个字符或包含控制字符	第 $lineNo 行对方姓名超过 $MAX_NAME_LEN 个字符或包含控制字符
+第 $lineNo 行提取码「$code」与第 $prev 行重复	第 $lineNo 行提取码「$code」与第 $prev 行重复
+第 $lineNo 行提取码为空或超过 $MAX_CODE_LEN 个字符	第 $lineNo 行提取码为空或超过 $MAX_CODE_LEN 个字符
+第 $lineNo 行身份 ID 超过 $MAX_ID_LEN 个字符或包含控制字符	第 $lineNo 行身份 ID 超过 $MAX_ID_LEN 个字符或包含控制字符
+第 ${idx + 1} 条：${err ?: 	第 ${idx + 1} 条：${err ?: 
+第 ${index + 1} 行：${error ?: 	第 ${index + 1} 行：${error ?: 
+第 ${index + 1} 行：缺少 IP 或网段（格式：名称, IP, 说明）	第 ${index + 1} 行：缺少 IP 或网段（格式：名称, IP, 说明）
+等	等
+简体中文	简体中文
+管理后台   ${urlFor(	管理后台   ${urlFor(
+管理后台   ${urlFor(primaryIp, port,	管理后台   ${urlFor(primaryIp, port,
+管理后台仅允许白名单设备访问	管理后台仅允许白名单设备访问
+管理后台密码	管理后台密码
+管理后台密码：	管理后台密码：
+管理后台账号	管理后台账号
+管理后台账号：	管理后台账号：
+管理后台（应用内）	管理后台（应用内）
+管理员	管理员
+管理员密码.txt	管理员密码.txt
+管理员手动封禁	管理员手动封禁
+管理员授权被取消或未获授权（可再次点击「以管理员权限启用监听」）	管理员授权被取消或未获授权（可再次点击「以管理员权限启用监听」）
+管理员监听出错：	管理员监听出错：
+管理员监听已启动但未产生输出文件（可能被系统策略拦截）	管理员监听已启动但未产生输出文件（可能被系统策略拦截）
+管理员监听进程已结束。可点击「以管理员权限启用监听」重新开启。	管理员监听进程已结束。可点击「以管理员权限启用监听」重新开启。
+管理员账号 	管理员账号 
+管理员账号 ${c.user} · 密码 ${c.pass}	管理员账号 ${c.user} · 密码 ${c.pass}
+管理员账号需为 2–24 位字母、数字、点、下划线或短横线	管理员账号需为 2–24 位字母、数字、点、下划线或短横线
+管理员账号：	管理员账号：
+管理员账号：{s.Username}    密码：{s.Password}	管理员账号：{s.Username}    密码：{s.Password}
+管理员：—	管理员：—
+管理站点	管理站点
+类型,名称,规则,说明,创建时间,过期时间,次数上限,已用次数,绑定站点,最后使用\r\n	类型,名称,规则,说明,创建时间,过期时间,次数上限,已用次数,绑定站点,最后使用\r\n
+类型的文件。	类型的文件。
+粘贴 Cloudflare API Token	粘贴 Cloudflare API Token
+粘贴 Cloudflare API 令牌	粘贴 Cloudflare API 令牌
+粘贴 GitHub 令牌	粘贴 GitHub 令牌
+粘贴 Netlify 令牌	粘贴 Netlify 令牌
+粘贴 Netlify 访问令牌	粘贴 Netlify 访问令牌
+系统命令退出码 	系统命令退出码 
+系统命令退出码 {proc.ExitCode}	系统命令退出码 {proc.ExitCode}
+系统没有授予长期读取权限，无法原地引用。可以改用“复制导入文件”，或重新选择一次。	系统没有授予长期读取权限，无法原地引用。可以改用“复制导入文件”，或重新选择一次。
+系统没有授予长期读取权限，无法原地引用。可以改用“复制导入文件夹”，或重新选择一次。	系统没有授予长期读取权限，无法原地引用。可以改用“复制导入文件夹”，或重新选择一次。
+繁體中文	繁體中文
+绑定的站点不存在	绑定的站点不存在
+绑定站点路径不合法	绑定站点路径不合法
+统计	统计
+维护=	维护=
+维护中：除本机、访客名单与通行券外全部暂停访问	维护中：除本机、访客名单与通行券外全部暂停访问
+维护提示不能超过 200 个字符	维护提示不能超过 200 个字符
+维护模式提示不能超过 200 个字符，且不能包含控制字符	维护模式提示不能超过 200 个字符，且不能包含控制字符
+缓存时长不合法	缓存时长不合法
+缓存时长仅支持 0（不缓存）、300、3600、86400 秒	缓存时长仅支持 0（不缓存）、300、3600、86400 秒
+编辑站点	编辑站点
+编辑路径/首页	编辑路径/首页
+缺少 Cloudflare Account ID，请断开后重新连接并填写 Account ID	缺少 Cloudflare Account ID，请断开后重新连接并填写 Account ID
+缺少 Cloudflare Account ID，请重新连接	缺少 Cloudflare Account ID，请重新连接
+缺少内置聊天室示例资源：	缺少内置聊天室示例资源：
+缺少内置聊天室示例资源：$name	缺少内置聊天室示例资源：$name
+缺少后台资源 admin/	缺少后台资源 admin/
+缺少后台资源 admin/$name	缺少后台资源 admin/$name
+缺少平台	缺少平台
+缺少站点 ID	缺少站点 ID
+网段	网段
+网站	网站
+网站来源       ${File(home,	网站来源       ${File(home,
+网站页面是公开的只读静态文件：同一局域网内知道地址的人都能打开，请只共享愿意公开的内容。管理后台（/admin/）和其中的设置受账号密码保护；密码请妥善保管，忘记可在本页重置。	网站页面是公开的只读静态文件：同一局域网内知道地址的人都能打开，请只共享愿意公开的内容。管理后台（/admin/）和其中的设置受账号密码保护；密码请妥善保管，忘记可在本页重置。
+网线 / 双绞线（约 0.67c）	网线 / 双绞线（约 0.67c）
+网络工具	网络工具
+网络检测失败：	网络检测失败：
+网络检测失败：${t.message ?: t.javaClass.simpleName}	网络检测失败：${t.message ?: t.javaClass.simpleName}
+网络检测结果	网络检测结果
+网页	网页
+网页文件组	网页文件组
+网页管理后台	网页管理后台
+聊天	聊天
+自动 0.0.0.0（所有网卡）	自动 0.0.0.0（所有网卡）
+自动 · 所有网卡（推荐）	自动 · 所有网卡（推荐）
+自动·所有网卡（推荐）	自动·所有网卡（推荐）
+自动启动	自动启动
+自动启动失败：${bindError ?:	自动启动失败：${bindError ?:
+自动启动失败：${bindError ?: 	自动启动失败：${bindError ?: 
+自动启动失败：端口请填写 1024–65535 之间的数字	自动启动失败：端口请填写 1024–65535 之间的数字
+自动备份保留份数需在 1–30 之间	自动备份保留份数需在 1–30 之间
+自动备份时间格式应为 HH:mm（如 03:00）	自动备份时间格式应为 HH:mm（如 03:00）
+自动封禁时长需在 1–1440 分钟之间	自动封禁时长需在 1–1440 分钟之间
+自动封禁阈值需在 5–200 之间	自动封禁阈值需在 5–200 之间
+自动选择（${siteInfo.resolvedEntry ?:	自动选择（${siteInfo.resolvedEntry ?:
+自动选择（${siteInfo.resolvedEntry ?: 	自动选择（${siteInfo.resolvedEntry ?: 
+自动（index.html 优先）	自动（index.html 优先）
+自动（index.html 优先，否则文件列表）	自动（index.html 优先，否则文件列表）
+自动（index.html）	自动（index.html）
+自动（所有网卡 0.0.0.0，推荐）	自动（所有网卡 0.0.0.0，推荐）
+自定义 404 页面不存在：	自定义 404 页面不存在：
+自定义 404 页面不存在：${next.custom404}	自定义 404 页面不存在：${next.custom404}
+自定义 404 页面路径不合法	自定义 404 页面路径不合法
+自定义 MIME 映射最多 20 条	自定义 MIME 映射最多 20 条
+自定义响应头最多 5 条	自定义响应头最多 5 条
+自定义响应头格式应为“名称: 值”，每行一条	自定义响应头格式应为“名称: 值”，每行一条
+自定义域名	自定义域名
+自定义域名 	自定义域名 
+自定义域名 $d 已被其他站点使用	自定义域名 $d 已被其他站点使用
+自定义域名最多 10 个	自定义域名最多 10 个
+自定义域名格式不正确，请填写如 lan.home、nas.lan 的域名（不含 http:// 与端口）	自定义域名格式不正确，请填写如 lan.home、nas.lan 的域名（不含 http:// 与端口）
+自定义域名格式不正确：	自定义域名格式不正确：
+自定义域名格式不正确：$d（只填域名，如 nas.home，不要带 http:// 或端口）	自定义域名格式不正确：$d（只填域名，如 nas.home，不要带 http:// 或端口）
+自签名证书，首次开启会生成 CA	自签名证书，首次开启会生成 CA
+至少需要保留一个管理员账号	至少需要保留一个管理员账号
+若要提高可信度，请把「固定开销基线」设为你用已知距离设备校准出的 RTT，并保持局域网空闲。	若要提高可信度，请把「固定开销基线」设为你用已知距离设备校准出的 RTT，并保持局域网空闲。
+范围 	范围 
+范围 {start}–{end} · 已占用 {result.OccupiedCount} 个	范围 {start}–{end} · 已占用 {result.OccupiedCount} 个
+行${if (siteFilter.isEmpty())	行${if (siteFilter.isEmpty())
+行备注超过	行备注超过
+行对应文件/文件夹路径不合法：	行对应文件/文件夹路径不合法：
+行对方姓名超过	行对方姓名超过
+行提取码「	行提取码「
+行提取码为空或超过	行提取码为空或超过
+行身份 ID 超过	行身份 ID 超过
+行重复	行重复
+行）	行）
+行：${error ?:	行：${error ?:
+行：缺少 IP 或网段（格式：名称, IP, 说明）	行：缺少 IP 或网段（格式：名称, IP, 说明）
+被临时锁定	被临时锁定
+规则不存在或已被删除	规则不存在或已被删除
+视频	视频
+角色只能是 admin 或 user	角色只能是 admin 或 user
+角色只能选择管理员或普通用户	角色只能选择管理员或普通用户
+解锁成功	解锁成功
+解除临时封禁	解除临时封禁
+计算哈希失败	计算哈希失败
+计算文件指纹（	计算文件指纹（
+计算文件指纹（${files.size} 个文件）…	计算文件指纹（${files.size} 个文件）…
+让同一 Wi‑Fi 下的人用浏览器打开上面的地址，输入账号密码登录，就能修改站点路径（如 /home/、/game/）、首页、端口、监听 IP、自动启动和后台账号密码，也能停止服务。新增或替换站点文件仍需回到本页导入。	让同一 Wi‑Fi 下的人用浏览器打开上面的地址，输入账号密码登录，就能修改站点路径（如 /home/、/game/）、首页、端口、监听 IP、自动启动和后台账号密码，也能停止服务。新增或替换站点文件仍需回到本页导入。
+让对方连接同一个 Wi‑Fi，在浏览器输入这个地址会打开站点门户；管理后台入口在 /admin/，账号密码见下方卡片。	让对方连接同一个 Wi‑Fi，在浏览器输入这个地址会打开站点门户；管理后台入口在 /admin/，账号密码见下方卡片。
+让对方连接同一个 Wi‑Fi，在浏览器里输入这个地址会打开站点门户；下方卡片里有管理后台地址和账号密码。	让对方连接同一个 Wi‑Fi，在浏览器里输入这个地址会打开站点门户；下方卡片里有管理后台地址和账号密码。
+让对方连接同一个 Wi‑Fi，用相机或微信扫一扫打开；页面底部有管理后台入口。	让对方连接同一个 Wi‑Fi，用相机或微信扫一扫打开；页面底部有管理后台入口。
+记录不存在或已被删除	记录不存在或已被删除
+记录编号不合法	记录编号不合法
+记录里的仓库名不合法	记录里的仓库名不合法
+设备存储空间	设备存储空间
+设备未上报存储信息	设备未上报存储信息
+设置不合法	设置不合法
+设置两步验证	设置两步验证
+设置已保存	设置已保存
+设置已保存：端口	设置已保存：端口
+设置已保存：端口 	设置已保存：端口 
+设置已保存：端口 $port，监听 $mode${if (manualIp.isNotEmpty()) 	设置已保存：端口 $port，监听 $mode${if (manualIp.isNotEmpty()) 
+访客	访客
+访客,	访客,
+访客/黑名单/通行券 CSV	访客/黑名单/通行券 CSV
+访客不存在或已被删除	访客不存在或已被删除
+访客名单 / 黑名单 / 通行券 JSON	访客名单 / 黑名单 / 通行券 JSON
+访客名单最多保存	访客名单最多保存
+访客名单最多保存 	访客名单最多保存 
+访客名单最多保存 ${Visitors.count()} 条	访客名单最多保存 ${Visitors.count()} 条
+访客访问地址	访客访问地址
+访问地址 	访问地址 
+访问地址 $eip 已被其他站点使用（每个地址只能给一个站点）	访问地址 $eip 已被其他站点使用（每个地址只能给一个站点）
+访问地址格式不正确	访问地址格式不正确
+访问地址：http://	访问地址：http://
+访问太频繁了	访问太频繁了
+访问日志保留天数需在 0–365 之间（0 表示不自动清理）	访问日志保留天数需在 0–365 之间（0 表示不自动清理）
+访问日志保留条数需在 50–2000 之间	访问日志保留条数需在 50–2000 之间
+访问模式不合法	访问模式不合法
+访问端口	访问端口
+访问记录 CSV（	访问记录 CSV（
+访问记录 CSV（${logRows.size} 行${if (siteFilter.isEmpty()) 	访问记录 CSV（${logRows.size} 行${if (siteFilter.isEmpty()) 
+访问记录 JSON	访问记录 JSON
+访问路径 /	访问路径 /
+访问路径 /$slug/ 已被其他站点使用	访问路径 /$slug/ 已被其他站点使用
+访问路径 /$slug/ 已被其他站点用作别名	访问路径 /$slug/ 已被其他站点用作别名
+访问路径不合法：请使用 1–32 位小写字母、数字、- 或 _，以字母或数字开头，且不能使用 admin、api 等保留名	访问路径不合法：请使用 1–32 位小写字母、数字、- 或 _，以字母或数字开头，且不能使用 admin、api 等保留名
+访问路径（IP 后缀）	访问路径（IP 后缀）
+访问路径：/	访问路径：/
+诊断包 JSON	诊断包 JSON
+该 IP 已被防火墙临时封禁：	该 IP 已被防火墙临时封禁：
+该 IP 已被防火墙临时封禁：${ban.reason}	该 IP 已被防火墙临时封禁：${ban.reason}
+该文件受到保护	该文件受到保护
+该站点不允许下载文件	该站点不允许下载文件
+该站点仅允许指定设备访问	该站点仅允许指定设备访问
+该站点仅限访客名单设备访问	该站点仅限访客名单设备访问
+该站点今日流量已用完	该站点今日流量已用完
+该站点已禁止下载文件	该站点已禁止下载文件
+该站点未开启本地数据接口，请在管理后台的站点编辑里开启	该站点未开启本地数据接口，请在管理后台的站点编辑里开启
+该站点未绑定到当前 IP	该站点未绑定到当前 IP
+该站点未绑定到当前访问的本机 IP	该站点未绑定到当前访问的本机 IP
+该站点禁止你的设备访问	该站点禁止你的设备访问
+该站点访问次数已用完	该站点访问次数已用完
+该站点访问次数已达上限	该站点访问次数已达上限
+该站点需要访问口令，请先在浏览器里打开站点并输入口令解锁	该站点需要访问口令，请先在浏览器里打开站点并输入口令解锁
+该类型文件禁止访问	该类型文件禁止访问
+说明：Linux 下监听 80 端口需要 root 或给 java 授予 CAP_NET_BIND_SERVICE 能力；	说明：Linux 下监听 80 端口需要 root 或给 java 授予 CAP_NET_BIND_SERVICE 能力；
+说明：对方设备屏幕上的 ping 输出文字在对方设备本地，本机无法读取；以上是本机实际收到的请求包解码内容。	说明：对方设备屏幕上的 ping 输出文字在对方设备本地，本机无法读取；以上是本机实际收到的请求包解码内容。
+说明：首次运行如弹出 Windows 防火墙提示，请勾选「专用网络」并点「允许访问」。	说明：首次运行如弹出 Windows 防火墙提示，请勾选「专用网络」并点「允许访问」。
+请使用 GET 或 POST	请使用 GET 或 POST
+请使用 POST	请使用 POST
+请使用 POST 发布文件	请使用 POST 发布文件
+请使用 POST 登录	请使用 POST 登录
+请先启动局域网共享	请先启动局域网共享
+请先启动局域网共享，再打开管理后台	请先启动局域网共享，再打开管理后台
+请先启动服务	请先启动服务
+请先启动服务，再打开管理后台	请先启动服务，再打开管理后台
+请先在上方连接	请先在上方连接
+请先在上方连接 	请先在上方连接 
+请先在上方连接 ${DeployProviders.label(pv)} 账号	请先在上方连接 ${DeployProviders.label(pv)} 账号
+请先在下方“监听 IP 地址”里填写本机当前网卡 IP；启动后同一 Wi‑Fi 下的设备即可在浏览器打开后台。	请先在下方“监听 IP 地址”里填写本机当前网卡 IP；启动后同一 Wi‑Fi 下的设备即可在浏览器打开后台。
+请先在列表里选中一个站点	请先在列表里选中一个站点
+请先在列表里选中要删除的站点	请先在列表里选中要删除的站点
+请先填写本机网卡 IP	请先填写本机网卡 IP
+请先生成两步验证密钥	请先生成两步验证密钥
+请先登录 NAS	请先登录 NAS
+请先粘贴	请先粘贴
+请先粘贴 	请先粘贴 
+请先粘贴 $label 的访问令牌	请先粘贴 $label 的访问令牌
+请先粘贴 ${DeployProviders.label(pv)} 的访问令牌	请先粘贴 ${DeployProviders.label(pv)} 的访问令牌
+请先粘贴访问令牌	请先粘贴访问令牌
+请先连接	请先连接
+请先连接 	请先连接 
+请先连接 ${DeployProviders.label(provider)} 账号	请先连接 ${DeployProviders.label(provider)} 账号
+请先选择一个要部署的站点（还没有站点就先在「站点」页导入）	请先选择一个要部署的站点（还没有站点就先在「站点」页导入）
+请先选择要操作的站点	请先选择要操作的站点
+请在登录页<b>自己点一下密码输入框 → 粘贴（Ctrl+V）→ 点登录</b>（不会自动填充）。账号：	请在登录页<b>自己点一下密码输入框 → 粘贴（Ctrl+V）→ 点登录</b>（不会自动填充）。账号：
+请在登录页<b>自己点一下密码输入框 → 粘贴（Ctrl+V）→ 点登录</b>（不会自动填充）。账号：${c.user}</body></html>	请在登录页<b>自己点一下密码输入框 → 粘贴（Ctrl+V）→ 点登录</b>（不会自动填充）。账号：${c.user}</body></html>
+请在系统弹窗里确认安装（必须是“CA 证书”）	请在系统弹窗里确认安装（必须是“CA 证书”）
+请填写初始密码（4–32 位可见字符）	请填写初始密码（4–32 位可见字符）
+请填写名称（1–24 个字）	请填写名称（1–24 个字）
+请填写局域网内的 IPv4 地址，例如 192.168.1.20	请填写局域网内的 IPv4 地址，例如 192.168.1.20
+请填写正确的 IPv4 地址	请填写正确的 IPv4 地址
+请填写正确的 IPv4 地址，例如 192.168.1.23	请填写正确的 IPv4 地址，例如 192.168.1.23
+请填写正确的 IPv4 地址，例如 192.168.1.50	请填写正确的 IPv4 地址，例如 192.168.1.50
+请填写站点名称（1–40 个字）	请填写站点名称（1–40 个字）
+请填写要发布的文件或文件夹路径	请填写要发布的文件或文件夹路径
+请填写访客名称（1–24 个字）	请填写访客名称（1–24 个字）
+请求=	请求=
+请求体不是合法的 JSON	请求体不是合法的 JSON
+请求失败	请求失败
+请求已被防火墙拦截	请求已被防火墙拦截
+请求已被防火墙拦截：	请求已被防火墙拦截：
+请求已被防火墙拦截：$attack	请求已被防火墙拦截：$attack
+请求已被防火墙拦截：${dec.reason}	请求已被防火墙拦截：${dec.reason}
+请求方式不支持	请求方式不支持
+请求超时	请求超时
+请求超时（目标可能禁 ping 或不在线）	请求超时（目标可能禁 ping 或不在线）
+请粘贴	请粘贴
+请粘贴 	请粘贴 
+请粘贴 GitHub 令牌（Personal Access Token）	请粘贴 GitHub 令牌（Personal Access Token）
+请粘贴要导入的 JSON 数组或 CSV 文本	请粘贴要导入的 JSON 数组或 CSV 文本
+请粘贴要导入的名单，每行格式：名称, IP, 说明（支持逗号 / 制表符 / 分号）	请粘贴要导入的名单，每行格式：名称, IP, 说明（支持逗号 / 制表符 / 分号）
+请输入合法的 IP 地址或域名，例如 192.168.1.1	请输入合法的 IP 地址或域名，例如 192.168.1.1
+请输入手机上当前有效的 6 位验证码以关闭两步验证	请输入手机上当前有效的 6 位验证码以关闭两步验证
+请输入提取码	请输入提取码
+请输入提取码后获取文件	请输入提取码后获取文件
+请阅读并同意以下安全声明与免责声明后再使用本应用。	请阅读并同意以下安全声明与免责声明后再使用本应用。
+读取 Cloudflare 账户列表失败（	读取 Cloudflare 账户列表失败（
+读取 Cloudflare 账户列表失败（${r.code}）：	读取 Cloudflare 账户列表失败（${r.code}）：
+读取仓库分支失败：	读取仓库分支失败：
+读取分支失败（	读取分支失败（
+读取分支失败（${r.code}）	读取分支失败（${r.code}）
+读取文件失败	读取文件失败
+读取文件夹失败	读取文件夹失败
+读取概览失败：	读取概览失败：
+读取站点失败：	读取站点失败：
+读取站点文件失败	读取站点文件失败
+读取设置失败：	读取设置失败：
+读取部署状态失败：	读取部署状态失败：
+读取部署状态失败：${t.message ?: t.javaClass.simpleName}	读取部署状态失败：${t.message ?: t.javaClass.simpleName}
+调整方向不合法	调整方向不合法
+调整站点顺序	调整站点顺序
+账号	账号
+账号「	账号「
+账号「$name」已存在，请直接编辑该账号	账号「$name」已存在，请直接编辑该账号
+账号不存在或已被删除	账号不存在或已被删除
+账号不存在：	账号不存在：
+账号不存在：$user	账号不存在：$user
+账号已复制	账号已复制
+账号或密码不正确	账号或密码不正确
+账号（	账号（
+账号，令牌已从本机删除。	账号，令牌已从本机删除。
+账号，请先执行：deploy connect	账号，请先执行：deploy connect
+账号：	账号：
+账号？	账号？
+账户 ID	账户 ID
+超过	超过
+超过 	超过 
+超过 $idle 分钟没有访问，自动停止	超过 $idle 分钟没有访问，自动停止
+超过一键部署上限	超过一键部署上限
+超过单个文件上限	超过单个文件上限
+距离 = 信号速度 × 单程传播时间 =	距离 = 信号速度 × 单程传播时间 =
+距离 = 信号速度 × 单程传播时间 = 	距离 = 信号速度 × 单程传播时间 = 
+距离 = 信号速度 × 单程传播时间 = ${fmtSpeed(v)} × ${oneWayText} ms = $distText	距离 = 信号速度 × 单程传播时间 = ${fmtSpeed(v)} × ${oneWayText} ms = $distText
+路径不合法	路径不合法
+路径不合法：	路径不合法：
+路径不合法：$rawPath	路径不合法：$rawPath
+路径不存在：	路径不存在：
+路径不存在：${canonical.absolutePath}	路径不存在：${canonical.absolutePath}
+路径不存在：${target.absolutePath}	路径不存在：${target.absolutePath}
+路径穿越探测	路径穿越探测
+跳转=	跳转=
+轻页 LanPage	轻页 LanPage
+轻页 LanPage 	轻页 LanPage 
+轻页 LanPage ${ServerController.VERSION} · Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台	轻页 LanPage ${ServerController.VERSION} · Kotlin + C++ · 原地引用 + HTTPS + 网页管理后台
+轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION} 已启动（图形界面）。数据目录：${dataDir.absolutePath}	轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION} 已启动（图形界面）。数据目录：${dataDir.absolutePath}
+轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}（命令行版；服务端内核 ${DesktopBackend.KERNEL_VERSION}）	轻页 LanPage ${platformLabel()} ${DesktopBackend.APP_VERSION}（命令行版；服务端内核 ${DesktopBackend.KERNEL_VERSION}）
+轻页 LanPage ${platformLabel()} · 桌面控制台  v${DesktopBackend.APP_VERSION}	轻页 LanPage ${platformLabel()} · 桌面控制台  v${DesktopBackend.APP_VERSION}
+轻页 LanPage · 	轻页 LanPage · 
+轻页 LanPage · 服务未启动	轻页 LanPage · 服务未启动
+轻页 LanPage 服务	轻页 LanPage 服务
+轻页 LanPage 服务：○ 未在运行	轻页 LanPage 服务：○ 未在运行
+轻页 LanPage 服务：● 运行中（PID	轻页 LanPage 服务：● 运行中（PID
+轻页 LanPage 本地根证书	轻页 LanPage 本地根证书
+轻页 · 我的局域网小站	轻页 · 我的局域网小站
+轻页后台密码	轻页后台密码
+轻页正在共享局域网网页	轻页正在共享局域网网页
+轻页示例站	轻页示例站
+轻页管理后台\n	轻页管理后台\n
+输入新密码	输入新密码
+输入框提示最多	输入框提示最多
+输入框提示最多 	输入框提示最多 
+输入框提示最多 ${ExtractCodesRules.MAX_PLACEHOLDER_LEN} 个字符，且不能换行	输入框提示最多 ${ExtractCodesRules.MAX_PLACEHOLDER_LEN} 个字符，且不能换行
+运行中 https://	运行中 https://
+运行中 https://${currentBaseIp()}:$hp	运行中 https://${currentBaseIp()}:$hp
+运行日志	运行日志
+返回上一级	返回上一级
+返回门户	返回门户
+还没有根证书：请先开启 HTTPS 并保存，或点“重签服务器证书”	还没有根证书：请先开启 HTTPS 并保存，或点“重签服务器证书”
+还没有站点	还没有站点
+还没有站点。把含 index.html 的网站文件夹放进：${File(homeDir(),	还没有站点。把含 index.html 的网站文件夹放进：${File(homeDir(),
+还没有站点。点击「引用文件夹…」选一个文件夹，或者把文件夹放进「网站」目录后点「扫描」。	还没有站点。点击「引用文件夹…」选一个文件夹，或者把文件夹放进「网站」目录后点「扫描」。
+还没有站点：先在上方导入 HTML 文件或文件夹，再回来一键部署。	还没有站点：先在上方导入 HTML 文件或文件夹，再回来一键部署。
+还没有连接 Cloudflare 账号。连接后站点会以 Direct Upload 方式直接上传到 Cloudflare Pages，公网链接形如 https://项目名.pages.dev/ 。	还没有连接 Cloudflare 账号。连接后站点会以 Direct Upload 方式直接上传到 Cloudflare Pages，公网链接形如 https://项目名.pages.dev/ 。
+还没有连接 Cloudflare 账号，请先粘贴 API 令牌连接	还没有连接 Cloudflare 账号，请先粘贴 API 令牌连接
+还没有连接 GitHub 账号。连接后站点会推送到 GitHub 仓库并开启 GitHub Pages，公网链接形如 https://用户名.github.io/仓库名/ 。	还没有连接 GitHub 账号。连接后站点会推送到 GitHub 仓库并开启 GitHub Pages，公网链接形如 https://用户名.github.io/仓库名/ 。
+还没有连接 GitHub 账号，请先粘贴令牌连接	还没有连接 GitHub 账号，请先粘贴令牌连接
+还没有连接 Netlify 账号。连接后站点会直接上传到 Netlify 站点，公网链接形如 https://站点名.netlify.app/ 。	还没有连接 Netlify 账号。连接后站点会直接上传到 Netlify 站点，公网链接形如 https://站点名.netlify.app/ 。
+还没有连接 Netlify 账号，请先粘贴访问令牌连接	还没有连接 Netlify 账号，请先粘贴访问令牌连接
+还没有部署记录。	还没有部署记录。
+还没有部署记录。连接平台并部署一次后，这里会记录每次部署的时间、平台、站点、状态和公网链接。	还没有部署记录。连接平台并部署一次后，这里会记录每次部署的时间、平台、站点、状态和公网链接。
+还没有部署链接	还没有部署链接
+这个 IP / 网段已经在名单里了	这个 IP / 网段已经在名单里了
+这个 IP / 网段已经在禁止名单里了	这个 IP / 网段已经在禁止名单里了
+这个 IP 不是本机当前网卡地址。	这个 IP 不是本机当前网卡地址。
+这个 IP 不是本机当前网卡地址。$available	这个 IP 不是本机当前网卡地址。$available
+这个一次性表单链接已经使用过或已失效。刷新页面、离开页面或再次打开都会使链接失效；如仍需要填写，请联系分享人重新生成。	这个一次性表单链接已经使用过或已失效。刷新页面、离开页面或再次打开都会使链接失效；如仍需要填写，请联系分享人重新生成。
+这个站点保存的数据已达上限（	这个站点保存的数据已达上限（
+这个站点保存的数据已达上限（${SiteData.MAX_RECORDS_PER_SITE} 条），请先在后台清理	这个站点保存的数据已达上限（${SiteData.MAX_RECORDS_PER_SITE} 条），请先在后台清理
+这个站点每小时最多访问	这个站点每小时最多访问
+这个站点每小时最多访问 	这个站点每小时最多访问 
+这个站点每小时最多访问 ${opts.hourlyLimit} 次，请约 $retry 秒后再试。	这个站点每小时最多访问 ${opts.hourlyLimit} 次，请约 $retry 秒后再试。
+这个路径已经在「网站」文件夹里，点“刷新文件”或等待自动扫描即可。若要原地引用其他位置，请填写外部路径。	这个路径已经在「网站」文件夹里，点“刷新文件”或等待自动扫描即可。若要原地引用其他位置，请填写外部路径。
+这台设备已被禁止访问	这台设备已被禁止访问
+这台设备暂时不在访问名单中	这台设备暂时不在访问名单中
+这张临时通行券无效、已过期、已撤销或使用次数已用尽。请联系管理员重新生成。	这张临时通行券无效、已过期、已撤销或使用次数已用尽。请联系管理员重新生成。
+这是可保存聊天记录与用户信息的示例聊天室（后台数据集合 messages / users）。	这是可保存聊天记录与用户信息的示例聊天室（后台数据集合 messages / users）。
+这条记录缺少 Cloudflare 部署 ID，无法刷新	这条记录缺少 Cloudflare 部署 ID，无法刷新
+这条记录缺少 Netlify 部署 ID，无法刷新	这条记录缺少 Netlify 部署 ID，无法刷新
+这里还没有站点	这里还没有站点
+进入完整功能区	进入完整功能区
+连接 	连接 
+连接 $label 账号	连接 $label 账号
+连接 GitHub 账号	连接 GitHub 账号
+连接后部署	连接后部署
+连接失败	连接失败
+连接失败（	连接失败（
+连接失败（${DeployProviders.label(pv)}）：${out.error ?: 	连接失败（${DeployProviders.label(pv)}）：${out.error ?: 
+连续输错	连续输错
+连续输错 	连续输错 
+连续输错 $maxFails 次密码，已临时锁定 ${lockMs / 1000} 秒	连续输错 $maxFails 次密码，已临时锁定 ${lockMs / 1000} 秒
+连续输错 $maxFails 次提取码，已临时锁定 ${lockMs / 1000} 秒	连续输错 $maxFails 次提取码，已临时锁定 ${lockMs / 1000} 秒
+退出	退出
+退出 LanPage	退出 LanPage
+退出登录	退出登录
+退出轻页	退出轻页
+选中的内容里没有可读取的文件，或文件太大超出单次导入限制。	选中的内容里没有可读取的文件，或文件太大超出单次导入限制。
+选择 ZIP 文件	选择 ZIP 文件
+选择一个文件夹，或一个 / 多个 HTML 文件（如 /home/、/game/）：默认原地引用，只记录系统授权，不复制文件、不占应用空间，几十 GB 的网站文件夹也能直接用。文本/图片/PDF/音视频直接打开，其他文件点击下载；路径、名称、入口和下载方式之后都能修改。	选择一个文件夹，或一个 / 多个 HTML 文件（如 /home/、/game/）：默认原地引用，只记录系统授权，不复制文件、不占应用空间，几十 GB 的网站文件夹也能直接用。文本/图片/PDF/音视频直接打开，其他文件点击下载；路径、名称、入口和下载方式之后都能修改。
+选择了「仅指定 IP」时需要填写 IP 地址	选择了「仅指定 IP」时需要填写 IP 地址
+选择文件	选择文件
+选择文件 / HTML	选择文件 / HTML
+选择文件夹	选择文件夹
+选择站点	选择站点
+选择网站 ZIP 压缩包	选择网站 ZIP 压缩包
+选择网站文件夹（里面应有 index.html 等文件）	选择网站文件夹（里面应有 index.html 等文件）
+选择要公开的站点（将部署到	选择要公开的站点（将部署到
+选择要公开的站点（将部署到 	选择要公开的站点（将部署到 
+选择要公开的站点（将部署到 $label）	选择要公开的站点（将部署到 $label）
+选择要原地引用的文件	选择要原地引用的文件
+选择部署平台	选择部署平台
+通常几秒到 1 分钟生效；可在部署记录里点“刷新状态”查看是否已上线。	通常几秒到 1 分钟生效；可在部署记录里点“刷新状态”查看是否已上线。
+通行券,	通行券,
+通行券不可用	通行券不可用
+通行券不存在	通行券不存在
+部署为私有仓库（GitHub Pages 私有仓库通常需要付费套餐，默认不勾选）	部署为私有仓库（GitHub Pages 私有仓库通常需要付费套餐，默认不勾选）
+部署为私有仓库（仅 GitHub；Pages 在私有仓库通常需要付费套餐）	部署为私有仓库（仅 GitHub；Pages 在私有仓库通常需要付费套餐）
+部署出错：	部署出错：
+部署出错：${t.message ?: t.javaClass.simpleName}	部署出错：${t.message ?: t.javaClass.simpleName}
+部署到公网	部署到公网
+部署失败	部署失败
+部署失败：	部署失败：
+部署失败：$why	部署失败：$why
+部署成功	部署成功
+部署成功后的公网访问链接	部署成功后的公网访问链接
+部署成功：	部署成功：
+部署成功：${site.title}	部署成功：${site.title}
+部署模块不可用	部署模块不可用
+部署模块不可用：无法写入数据目录（	部署模块不可用：无法写入数据目录（
+部署模块不可用：无法写入数据目录（${dataDir.absolutePath}）。	部署模块不可用：无法写入数据目录（${dataDir.absolutePath}）。
+部署模块不可用：无法写入数据目录（请检查 LanPage数据 文件夹权限或磁盘空间）	部署模块不可用：无法写入数据目录（请检查 LanPage数据 文件夹权限或磁盘空间）
+部署记录不存在	部署记录不存在
+部署记录（	部署记录（
+部署记录：暂无	部署记录：暂无
+部署账号连接状态：	部署账号连接状态：
+配置备份 JSON	配置备份 JSON
+重启失败：	重启失败：
+重启失败：$err	重启失败：$err
+重命名失败	重命名失败
+重复	重复
+重新 serve 后生效：站内访问 http://电脑IP/	重新 serve 后生效：站内访问 http://电脑IP/
+重新扫描「网站」目录	重新扫描「网站」目录
+重新检测	重新检测
+重新读取	重新读取
+重新运行 serve 后生效。	重新运行 serve 后生效。
+重签 HTTPS 证书	重签 HTTPS 证书
+重置	重置
+重置 HTTPS 根证书	重置 HTTPS 根证书
+重置后台密码？	重置后台密码？
+重置密码	重置密码
+重置密码：password --reset	重置密码：password --reset
+重置访问统计	重置访问统计
+链接不存在或已被删除	链接不存在或已被删除
+链接已复制：	链接已复制：
+链接已复制：$u	链接已复制：$u
+链接已失效	链接已失效
+链接编号不合法	链接编号不合法
+锁定=	锁定=
+门户主题色需为 #RRGGBB 格式（如 #1E6B58），留空使用配色方案	门户主题色需为 #RRGGBB 格式（如 #1E6B58），留空使用配色方案
+门户公告不能超过 200 个字符，且不能包含控制字符	门户公告不能超过 200 个字符，且不能包含控制字符
+门户副标题不能超过 80 个字符，且不能包含控制字符	门户副标题不能超过 80 个字符，且不能包含控制字符
+门户地址已复制	门户地址已复制
+门户标题需为 1–40 个字符，且不能包含控制字符	门户标题需为 1–40 个字符，且不能包含控制字符
+门户配色不合法	门户配色不合法
+门户页脚不能超过 80 个字符，且不能包含控制字符	门户页脚不能超过 80 个字符，且不能包含控制字符
+门户首页	门户首页
+防火墙放行	防火墙放行
+防火墙解除封禁	防火墙解除封禁
+阻止被 Ping	阻止被 Ping
+限速=	限速=
+隐藏	隐藏
+隐藏文件规则不合法（不含 / \\ 与控制字符，最长 48 字）：	隐藏文件规则不合法（不含 / \\ 与控制字符，最长 48 字）：
+隐藏文件规则不合法（不含 / \\ 与控制字符，最长 48 字）：$t	隐藏文件规则不合法（不含 / \\ 与控制字符，最长 48 字）：$t
+隐藏文件规则最多 20 条	隐藏文件规则最多 20 条
+集合	集合
+集合 	集合 
+集合 $collection 已达上限（${SiteData.MAX_RECORDS_PER_COLLECTION} 条），请先在后台清理	集合 $collection 已达上限（${SiteData.MAX_RECORDS_PER_COLLECTION} 条），请先在后台清理
+集合 $collection：成功 $added 条，跳过 $skipped 条	集合 $collection：成功 $added 条，跳过 $skipped 条
+集合名不合法	集合名不合法
+集合名称不合法：请使用 1–24 位小写字母、数字、_ 或 -	集合名称不合法：请使用 1–24 位小写字母、数字、_ 或 -
+集合名需为 1–24 位小写字母、数字、- 或 _	集合名需为 1–24 位小写字母、数字、- 或 _
+需填写本机当前网卡地址：	需填写本机当前网卡地址：
+需要 root 或 CAP_NET_RAW 权限：请用 sudo ./lanpage serve，或在桌面点击「以管理员权限启用监听」授权	需要 root 或 CAP_NET_RAW 权限：请用 sudo ./lanpage serve，或在桌面点击「以管理员权限启用监听」授权
+需要以管理员身份运行 LanPage 才能监听别人 ping 本机	需要以管理员身份运行 LanPage 才能监听别人 ping 本机
+音频	音频
+页脚/横幅 HTML 不能超过 4096 个字符（脚本与事件属性会被移除）	页脚/横幅 HTML 不能超过 4096 个字符（脚本与事件属性会被移除）
+项不是合法的对象或值	项不是合法的对象或值
+项目	项目
+项目 	项目 
+项目 ${rec.repo} · 部署 ${rec.commit.take(8)}	项目 ${rec.repo} · 部署 ${rec.commit.take(8)}
+项目名不合法：Cloudflare Pages 项目名只能包含小写字母、数字和连字符（例如 my-site）	项目名不合法：Cloudflare Pages 项目名只能包含小写字母、数字和连字符（例如 my-site）
+项（可在管理后台调大「目录最多显示条数」）。</p>	项（可在管理后台调大「目录最多显示条数」）。</p>
+项）：\n	项）：\n
+项，按当前限制只显示前	项，按当前限制只显示前
+首次到达：	首次到达：
+首次到达：${tf.format(Date(firstAt))}\n	首次到达：${tf.format(Date(firstAt))}\n
+首次部署通常 1–3 分钟生效；可在部署记录里点“刷新状态”查看是否已上线。	首次部署通常 1–3 分钟生效；可在部署记录里点“刷新状态”查看是否已上线。
+首页	首页
+首页：	首页：
+首页：${resolved ?:	首页：${resolved ?:
+首页：${resolved ?: 	首页：${resolved ?: 
+验证 Cloudflare 令牌失败（	验证 Cloudflare 令牌失败（
+验证 Cloudflare 令牌失败（${r.code}）：	验证 Cloudflare 令牌失败（${r.code}）：
+验证 Cloudflare 令牌失败：	验证 Cloudflare 令牌失败：
+验证 GitHub 账号失败（	验证 GitHub 账号失败（
+验证 GitHub 账号失败（${r.code}）：	验证 GitHub 账号失败（${r.code}）：
+验证 Netlify 令牌失败（	验证 Netlify 令牌失败（
+验证 Netlify 令牌失败（${r.code}）：	验证 Netlify 令牌失败（${r.code}）：
+验证并连接	验证并连接
+验证码不正确，请核对手机上的 6 位数字	验证码不正确，请核对手机上的 6 位数字
+高级设置不合法	高级设置不合法
+黑名单,	黑名单,
+黑名单规则不存在或已被删除	黑名单规则不存在或已被删除
+默认 80：别人直接输入 http://电脑IP 就能访问，不用输端口号	默认 80：别人直接输入 http://电脑IP 就能访问，不用输端口号
+默认“先设置再启动”：打开 App 后先确认端口、IP 和站点，再决定是否启动；也可以在网页后台的高级设置里修改。	默认“先设置再启动”：打开 App 后先确认端口、IP 和站点，再决定是否启动；也可以在网页后台的高级设置里修改。
+默认入口（访问站点根路径时打开，可选任意文件）	默认入口（访问站点根路径时打开，可选任意文件）
+（80 = 直接输入 IP 访问）	（80 = 直接输入 IP 访问）
+（临时至	（临时至
+（临时至 	（临时至 
+（临时至 ${AdminJson.timeText(rule.expiresAt)}）	（临时至 ${AdminJson.timeText(rule.expiresAt)}）
+（仅限字母、数字和短横线）	（仅限字母、数字和短横线）
+（仅限字母数字，不带点）	（仅限字母数字，不带点）
+（信任根证书后不弹警告）\n	（信任根证书后不弹警告）\n
+（分支	（分支
+（分支 	（分支 
+（只填 IP，例如 192.168.1.50，不要带 http:// 或 /路径/）	（只填 IP，例如 192.168.1.50，不要带 http:// 或 /路径/）
+（只填域名，如 nas.home，不要带 http:// 或端口）	（只填域名，如 nas.home，不要带 http:// 或端口）
+（可在后台卡片手动查看密码）	（可在后台卡片手动查看密码）
+（可能被其他应用占用，或系统限制 1024 以下端口；标准 DNS 端口为 53）	（可能被其他应用占用，或系统限制 1024 以下端口；标准 DNS 端口为 53）
+（可能被其他程序占用；Linux 下 1024 以下端口需要管理员权限，标准 DNS 端口为 53）	（可能被其他程序占用；Linux 下 1024 以下端口需要管理员权限，标准 DNS 端口为 53）
+（可选 github / cloudflare / netlify）	（可选 github / cloudflare / netlify）
+（同步到「管理员密码.txt」）	（同步到「管理员密码.txt」）
+（启动服务后在控制台查看地址）	（启动服务后在控制台查看地址）
+（命令行版；服务端内核	（命令行版；服务端内核
+（命令行版；服务端内核 	（命令行版；服务端内核 
+（和手机版同一个后台：站点、访问记录、访问密码与输密记录、一键部署、本地 DNS、HTTPS 等都能用）	（和手机版同一个后台：站点、访问记录、访问密码与输密记录、一键部署、本地 DNS、HTTPS 等都能用）
+（填 192.168.1.5 或 192.168.1.*）	（填 192.168.1.5 或 192.168.1.*）
+（填域名或 *.example.com）	（填域名或 *.example.com）
+（如使用私有仓库，GitHub Pages 需要付费套餐；可改用公开仓库再部署）	（如使用私有仓库，GitHub Pages 需要付费套餐；可改用公开仓库再部署）
+（已保存到：${File(dataDir,	（已保存到：${File(dataDir,
+（已失效）	（已失效）
+（当前会话）	（当前会话）
+（无变化）	（无变化）
+（显示前	（显示前
+（显示前 	（显示前 
+（显示前 ${top.size} 个）	（显示前 ${top.size} 个）
+（普通用户）尝试执行	（普通用户）尝试执行
+（普通用户）尝试执行 	（普通用户）尝试执行 
+（最近	（最近
+（最近 	（最近 
+（最近 ${formatVisitTime(info.lastAt)}）	（最近 ${formatVisitTime(info.lastAt)}）
+（服务未在运行；以下为按当前设置计算的地址，启动后生效）	（服务未在运行；以下为按当前设置计算的地址，启动后生效）
+（服务正在运行：新密码立即生效；旧的后台登录会话可点「退出」后重新登录）	（服务正在运行：新密码立即生效；旧的后台登录会话可点「退出」后重新登录）
+（服务端内核	（服务端内核
+（未能自动打开浏览器，请手动访问：	（未能自动打开浏览器，请手动访问：
+（本次新增/更新	（本次新增/更新
+（本次新增/更新 	（本次新增/更新 
+（本次新增/更新 $lastSynced 个）	（本次新增/更新 $lastSynced 个）
+（检测到文件变化：	（检测到文件变化：
+（检测到文件变化：$note）	（检测到文件变化：$note）
+（用 sites 命令查看列表）	（用 sites 命令查看列表）
+（用 sites 查看列表）	（用 sites 查看列表）
+（留空表示站点首页）	（留空表示站点首页）
+（疑似请求洪水）	（疑似请求洪水）
+（疑似连接洪水）	（疑似连接洪水）
+（端口可能已被其他程序占用），设置未保存	（端口可能已被其他程序占用），设置未保存
+（端口可能已被占用），设置未保存	（端口可能已被占用），设置未保存
+（端口可能已被占用，换一个端口再试）	（端口可能已被占用，换一个端口再试）
+（请填写 IP，如 223.5.5.5）	（请填写 IP，如 223.5.5.5）
+（阶段：	（阶段：
+（阶段：$stageName）	（阶段：$stageName）
+（首次部署可能需要 1–3 分钟生效；可复制到手机浏览器访问）	（首次部署可能需要 1–3 分钟生效；可复制到手机浏览器访问）
+）\n可在网页后台“高级设置 / HTTPS”里开启，同开 HTTP 与 HTTPS。	）\n可在网页后台“高级设置 / HTTPS”里开启，同开 HTTP 与 HTTPS。
+）。公网链接：	）。公网链接：
+）。如有疑问请联系管理员。	）。如有疑问请联系管理员。
+）不能与 HTTP 端口相同	）不能与 HTTP 端口相同
+）及本机局域网 IP 签发服务器证书；\n	）及本机局域网 IP 签发服务器证书；\n
+）吗？\n令牌会从本机删除，已部署的网站不受影响。	）吗？\n令牌会从本机删除，已部署的网站不受影响。
+）相同	）相同
+）超过上限。	）超过上限。
+），已临时限制访问，请约	），已临时限制访问，请约
+），已临时限制访问，请约 	），已临时限制访问，请约 
+），本机系统已自动回复 Echo Reply	），本机系统已自动回复 Echo Reply
+），标题「	），标题「
+），请明天再试。	），请明天再试。
+），请重新生成并粘贴	），请重新生成并粘贴
+＋ 导入网站文件夹…	＋ 导入网站文件夹…
+，上游 ${ups.joinToString(	，上游 ${ups.joinToString(
+，上行=	，上行=
+，与手机版同一套服务端与后台页面）	，与手机版同一套服务端与后台页面）
+，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如	，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如
+，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如 	，且不是由轻页创建的。为避免覆盖你现有的代码，请换一个仓库名（例如 
+，丢包	，丢包
+，丢包 	，丢包 
+，但由抖动折算的误差约 ±	，但由抖动折算的误差约 ±
+，共	，共
+，共 	，共 
+，共收到	，共收到
+，共收到 	，共收到 
+，已跳过	，已跳过
+，已跳过 	，已跳过 
+，已跳过 $skippedUnreadable 个隐藏或无法读取的文件	，已跳过 $skippedUnreadable 个隐藏或无法读取的文件
+，平均	，平均
+，平均 	，平均 
+，平均 ${String.format(Locale.ROOT,	，平均 ${String.format(Locale.ROOT,
+，平均 ${String.format(Locale.ROOT, 	，平均 ${String.format(Locale.ROOT, 
+，持续	，持续
+，持续 	，持续 
+，持续 ${fmtSec(lastAt - firstAt)}	，持续 ${fmtSec(lastAt - firstAt)}
+，按光速上限「即使零处理开销距离也 ≤	，按光速上限「即使零处理开销距离也 ≤
+，按光速上限「即使零处理开销距离也 ≤ 	，按光速上限「即使零处理开销距离也 ≤ 
+，接收	，接收
+，接收 	，接收 
+，提交	，提交
+，提交 	，提交 
+，监听	，监听
+，监听 	，监听 
+，请删除大视频等文件后再试	，请删除大视频等文件后再试
+，请手动结束它。	，请手动结束它。
+，请稍后再试	，请稍后再试
+，门户 ${if (portalEnabled)	，门户 ${if (portalEnabled)
+，门户 ${if (portalEnabled) 	，门户 ${if (portalEnabled) 
+：启用=	：启用=
+：已连接 ·	：已连接 ·
+：已连接 · 	：已连接 · 
+：成功	：成功
+：成功 	：成功 
+：文件	：文件
+：文件 	：文件 
+：文件 ${before.first} → ${after.first} 个，总大小 ${formatBytes(before.second)} → ${formatBytes(after.second)}	：文件 ${before.first} → ${after.first} 个，总大小 ${formatBytes(before.second)} → ${formatBytes(after.second)}
+：新增/更新	：新增/更新
+：新增/更新 	：新增/更新 
+：未连接\n	：未连接\n
+；RTT 还包含网卡/协议栈/Wi-Fi 排队开销，	；RTT 还包含网卡/协议栈/Wi-Fi 排队开销，
+；请用浏览器打开 /trust 按步骤安装	；请用浏览器打开 /trust 按步骤安装

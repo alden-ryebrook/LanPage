@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN" data-lanpage-lang="__LANPAGE_LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#163F34">
+<title>轻页 NAS · 局域网文件服务器</title>
+<link rel="stylesheet" href="/_lanpage/viewer.css">
+<link rel="stylesheet" href="/nas/nas.css">
+</head>
+<body>
+<div class="nas-bg" aria-hidden="true"></div>
+
+<!-- 登录 -->
+<main id="nasLogin" class="nas-login">
+  <section class="nas-login-card">
+    <div class="nas-brand">
+      <span class="nas-logo">NAS</span>
+      <div>
+        <h1>轻页 <span>LANPAGE NAS</span></h1>
+        <p>局域网文件服务器 · 仅限同一 Wi-Fi 内的设备访问</p>
+      </div>
+    </div>
+    <form id="nasLoginForm" class="nas-form" autocomplete="on">
+      <label>
+        <span>用户名</span>
+        <input id="nasUser" name="user" type="text" autocomplete="username" placeholder="后台账号（主管理员或已添加的账号）" required>
+      </label>
+      <label>
+        <span>密码</span>
+        <input id="nasPass" name="pass" type="password" autocomplete="current-password" placeholder="账号密码" required>
+      </label>
+      <p id="nasLoginErr" class="nas-err" role="alert" hidden></p>
+      <button id="nasLoginBtn" class="nas-btn primary block" type="submit">登录 NAS</button>
+    </form>
+    <p class="nas-login-tip">使用轻页后台的账号和密码登录（主管理员可在后台「设置」里自定义用户名并添加账号）。<br>管理员可上传、新建文件夹、重命名、删除；普通用户账号可浏览、下载与上传。NAS 模式只在局域网内可用，公网 IP 会被拒绝。</p>
+  </section>
+  <p class="nas-foot">LanPage · 局域网 NAS 模式</p>
+</main>
+
+<!-- 文件管理器 -->
+<div id="nasApp" class="nas-app" hidden>
+  <header class="nas-top">
+    <div class="nas-top-brand">
+      <span class="nas-logo sm">NAS</span>
+      <div class="nas-top-title"><strong>轻页 NAS</strong><em id="nasHostLine">局域网文件服务器</em></div>
+    </div>
+    <div class="nas-top-right">
+      <span id="nasUserChip" class="nas-chip">—</span>
+      <button id="nasRefresh" class="nas-btn" type="button" title="刷新">刷新</button>
+      <button id="nasLogout" class="nas-btn" type="button">退出</button>
+    </div>
+  </header>
+
+  <div class="nas-toolbar">
+    <div class="nas-crumb" id="nasCrumb"></div>
+    <div class="nas-actions">
+      <input id="nasSearch" class="nas-search" type="search" placeholder="筛选当前目录文件名…" aria-label="筛选文件名">
+      <label class="nas-btn primary" for="nasFileInput">⬆ 上传文件</label>
+      <input id="nasFileInput" type="file" multiple hidden>
+      <button id="nasMkdir" class="nas-btn" type="button">＋ 新建文件夹</button>
+    </div>
+  </div>
+
+  <div id="nasUploadPanel" class="nas-upload-panel" hidden>
+    <div class="nas-upload-text" id="nasUploadText">准备上传…</div>
+    <div class="nas-progress"><i id="nasProgressBar"></i></div>
+  </div>
+
+  <main class="nas-main">
+    <div class="nas-card" id="dirCard" data-allow-download="1">
+      <div id="nasRows"></div>
+    </div>
+    <p class="nas-hint">点击文件可在线预览（图片 / 音频歌单 / 视频边下边播 / PDF / 文本 / 压缩包目录），右键或点 ⋯ 可查看 MD5 / SHA-1 / SHA-256 哈希。普通文件直接点「下载」也可保存到本机。</p>
+  </main>
+  <footer class="nas-bottom">LanPage NAS · 共享文件夹：<code id="nasPathHint">NAS</code></footer>
+</div>
+
+<div id="nasMenu" class="nas-menu" hidden></div>
+
+<script>
+window.__LP_ALLOW_DOWNLOAD__ = true;
+window.__LP_VIEWER_API__ = '/nas/api/';
+window.__LP_DOWNLOAD_HREF__ = function (it) { return '/nas/api/download?path=' + encodeURIComponent(it.path || ''); };
+</script>
+<script src="/_lanpage/viewer.js"></script>
+<script src="/nas/nas.js"></script>
+<script src="/admin/i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<Page
+    x:Class="LanPageWinUI3.FullAdminPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid RowSpacing="0">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid Padding="28,16,28,10" ColumnSpacing="12">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel>
+                <TextBlock Text="完整功能区" FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="与手机版 / 网页后台相同的全部功能内嵌在这里：站点发布与引用、NAS、聊天室、防火墙、测速、Ping 监测、文件查看、下载队列、用户管理等。"
+                           TextWrapping="Wrap" Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,3,0,0"/>
+            </StackPanel>
+            <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Top">
+                <Button x:Name="StartBtn" Style="{StaticResource AccentButtonStyle}" Content="启动服务" Click="StartBtn_Click"/>
+                <Button Content="刷新" Click="RefreshBtn_Click"/>
+                <Button Content="浏览器打开" Click="OpenBrowser_Click"/>
+            </StackPanel>
+        </Grid>
+        <InfoBar x:Name="MsgBar" Grid.Row="1" IsOpen="False" IsClosable="True" Margin="28,0,28,8"/>
+        <WebView2 x:Name="Web" Grid.Row="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                  NavigationCompleted="Web_NavigationCompleted"/>
+    </Grid>
+</Page>

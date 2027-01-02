@@ -1,0 +1,30 @@
+# 构建产物
+**/build/
+**/dist/
+*.jar
+*.apk
+*.idsig
+*.class
+*.dex
+
+# 本地运行数据与用户内容
+LanPage数据/
+网站/
+NAS/
+*.dat
+*.log
+
+# 本地环境与 IDE
+.gradle/
+.kotlin/
+local.properties
+.idea/
+.vscode/
+*.iml
+*.user
+
+# 操作系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+

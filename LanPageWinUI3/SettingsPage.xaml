@@ -1,0 +1,77 @@
+<Page
+    x:Class="LanPageWinUI3.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Padding="28,20,28,28" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
+            <StackPanel>
+                <TextBlock Text="服务设置" FontSize="26" FontWeight="SemiBold"/>
+                <TextBlock Text="修改端口、监听网卡、门户标题和 HTTPS。修改后保存，运行中的服务会自动重启。"
+                           Foreground="{ThemeResource TextFillColorSecondaryBrush}" Margin="0,4,0,0" TextWrapping="Wrap"/>
+            </StackPanel>
+
+            <InfoBar x:Name="MsgBar" IsOpen="False" IsClosable="True"/>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                <StackPanel Spacing="10">
+                    <TextBlock Text="语言" FontSize="16" FontWeight="SemiBold"/>
+                    <ComboBox x:Name="LanguageCombo" HorizontalAlignment="Stretch" SelectionChanged="LanguageCombo_SelectionChanged"/>
+                    <Button Content="查看安全声明与免责声明" Click="DisclaimerBtn_Click"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="基础设置" FontSize="16" FontWeight="SemiBold"/>
+                    <Grid ColumnSpacing="12" RowSpacing="10">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="6">
+                            <TextBlock Text="HTTP 端口（80 可直接用 IP 访问，无需输端口）"/>
+                            <TextBox x:Name="PortBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="0" Grid.Column="1" Spacing="6">
+                            <TextBlock Text="监听网卡"/>
+                            <ComboBox x:Name="BindCombo" HorizontalAlignment="Stretch" SelectionChanged="BindCombo_SelectionChanged">
+                                <ComboBoxItem Content="所有网卡（0.0.0.0，推荐）" Tag="auto"/>
+                                <ComboBoxItem Content="仅指定 IP" Tag="manual"/>
+                            </ComboBox>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="0" Spacing="6">
+                            <TextBlock Text="门户标题"/>
+                            <TextBox x:Name="TitleBox"/>
+                        </StackPanel>
+                        <StackPanel Grid.Row="1" Grid.Column="1" Spacing="6">
+                            <TextBlock x:Name="ManualIpLabel" Text="指定 IP（仅「仅指定 IP」时使用）"/>
+                            <TextBox x:Name="ManualIpBox"/>
+                        </StackPanel>
+                    </Grid>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="门户副标题"/>
+                        <TextBox x:Name="SubtitleBox"/>
+                    </StackPanel>
+                    <CheckBox x:Name="DirListCheck" Content="允许在站点没有入口文件时显示目录文件列表（单个站点可在「站点管理 → 设置」里强制打开或关闭）"/>
+                </StackPanel>
+            </Border>
+
+            <Border Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                    BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="10" Padding="20">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="HTTPS（可选）" FontSize="16" FontWeight="SemiBold"/>
+                    <CheckBox x:Name="HttpsCheck" Content="同时启用 HTTPS（自签名证书）"/>
+                    <StackPanel Spacing="6">
+                        <TextBlock Text="HTTPS 端口"/>
+                        <TextBox x:Name="HttpsPortBox"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button x:Name="SaveBtn" Style="{StaticResource AccentButtonStyle}" Content="保存设置" Click="SaveBtn_Click"/>
+                <Button Content="重新读取" Click="ReloadBtn_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

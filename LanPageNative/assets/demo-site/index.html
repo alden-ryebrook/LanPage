@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻页示例站 · 首页</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="hero">
+  <h1>轻页示例站</h1>
+  <p>这是内置在 App 里的示例网站，用来演示 2.5.0 的站内搜索、Markdown 渲染、分类与自动 sitemap。</p>
+  <nav>
+    <a href="index.html">首页</a>
+    <a href="game.html">小游戏</a>
+    <a href="guide.md">Markdown 指南</a>
+    <a href="notes.txt">文本笔记</a>
+  </nav>
+</header>
+<main>
+  <section class="cards">
+    <a class="card" href="game.html"><strong>猜数字小游戏</strong><span>纯前端 HTML + JS，手机浏览器直接玩</span></a>
+    <a class="card" href="guide.md"><strong>Markdown 指南</strong><span>.md 文件自动渲染成网页</span></a>
+    <a class="card" href="notes.txt"><strong>文本笔记</strong><span>.txt 直接在浏览器里打开</span></a>
+  </section>
+  <section class="panel">
+    <h2>站内搜索试试看</h2>
+    <form action="_lanpage/search" method="get" class="search">
+      <input type="search" name="q" placeholder="输入关键词，例如：游戏 / Markdown">
+      <button type="submit">搜索本站</button>
+    </form>
+    <p class="muted">接口示例：<a href="_lanpage/index.json">/_lanpage/index.json</a> · <a href="robots.txt">robots.txt</a> · <a href="sitemap.xml">sitemap.xml</a></p>
+  </section>
+</main>
+<footer>由 轻页 LanPage 提供局域网访问</footer>
+</body>
+</html>

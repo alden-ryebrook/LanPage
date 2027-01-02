@@ -1,0 +1,12 @@
+보안 및 면책 고지
+
+이 프로젝트는 "있는 그대로" 제공되며 명시적 또는 묵시적 보증이 없습니다. 법적으로 허용된 네트워크와 기기에서만 사용하고, 무단 접근·공격·타인 권리 침해에 사용하지 마세요. 사용으로 인한 위험과 결과는 사용자 책임이며, 법이 허용하는 최대 범위에서 개발자와 기여자는 책임을 지지 않습니다. 전체 약관은 DISCLAIMER.md 및 SECURITY.md를 참조하세요.
+
+LanPage Security Statement & Disclaimer
+
+1. This software and source code are provided "AS IS", without any express or implied warranty, including but not limited to availability, security, stability, error-free operation, non-infringement, or fitness for a particular purpose.
+2. Use this software only on networks, devices, and websites that you own or are legally authorized to manage, for static-file sharing, file management, and network diagnostics. Unauthorized access, scanning, attacks, bypassing access controls, data theft, privacy violations, or any unlawful activity are strictly prohibited.
+3. You are solely responsible for complying with applicable laws and regulations, ISP terms, and organizational policies, and for the content you publish, credentials, ports, firewall rules, HTTPS certificates, and public deployments.
+4. All risks, data loss, service interruption, device damage, information disclosure, network attacks, administrative penalties, civil liability, or criminal liability arising from use are borne by the user. To the maximum extent permitted by law, the developers and contributors accept no liability for direct, indirect, incidental, special, or punitive damages.
+5. Nothing in this notice excludes or limits liability that cannot be excluded or limited by law; if any provision is held invalid, the remaining provisions remain in effect.
+6. By downloading, installing, running, or using this software, you acknowledge that you have read, understood, and agree to this notice. Full terms are in the repository's DISCLAIMER.md and SECURITY.md.
